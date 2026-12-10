@@ -31,7 +31,8 @@ npm ci
 npm run dev                      # http://localhost:3000  (Node 20.9 or later)
 ```
 
-Rebuild the data from the archived official files (tested with Python 3.13; needs poppler-utils for `pdftotext`):
+Rebuild the data from the archived official files (tested with Python 3.13; needs poppler-utils for `pdftotext`.
+The committed outputs are reproduced byte-for-byte with poppler 24.02 and 26.01; CI pins the second):
 
 ```bash
 pip install -r pipeline/requirements.txt
