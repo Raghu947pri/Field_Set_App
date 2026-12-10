@@ -1,0 +1,31 @@
+{
+ "national": [],
+ "state": [],
+ "metrics": {
+  "pcc": {
+   "label": "PMUY per-capita consumption (refills per year)",
+   "unit": "refills/year",
+   "direction": "up"
+  },
+  "refills_lakh": {
+   "label": "Refills taken by PMUY beneficiaries",
+   "unit": "lakh refills",
+   "direction": "neutral"
+  },
+  "targeted_subsidy_rs_crore": {
+   "label": "Targeted subsidy paid to PMUY beneficiaries",
+   "unit": "Rs crore",
+   "direction": "neutral"
+  },
+  "connections_released": {
+   "label": "PMUY connections released in the year",
+   "unit": "connections",
+   "direction": "neutral"
+  },
+  "zero_refill_beneficiaries": {
+   "label": "PMUY beneficiaries with no refill in the year",
+   "unit": "beneficiaries",
+   "direction": "down"
+  }
+ }
+}

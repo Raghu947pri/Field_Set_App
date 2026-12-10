@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+.coverage
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+# Local database clusters used for tests
+.pgdata/

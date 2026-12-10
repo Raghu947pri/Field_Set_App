@@ -1,0 +1,506 @@
+[
+ {
+  "id": "ppac_lpg_profile_h1.pmuy_connections.coverage",
+  "dataset": "ppac_lpg_profile_h1.pmuy_connections",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.pmuy_connections.nonneg",
+  "dataset": "ppac_lpg_profile_h1.pmuy_connections",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'pmuy_connections': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.pmuy_connections.pmuy_connections.total",
+  "dataset": "ppac_lpg_profile_h1.pmuy_connections",
+  "description": "Sum of States equals published All-India total (pmuy_connections)",
+  "status": "pass",
+  "details": "sum=105,717,531.00 published=105,717,531.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.pmuy_connections.pmuy_connections.regions",
+  "dataset": "ppac_lpg_profile_h1.pmuy_connections",
+  "description": "Regional sub-totals reproduce from States (pmuy_connections)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.active_domestic_customers.coverage",
+  "dataset": "ppac_lpg_profile_h1.active_domestic_customers",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.active_domestic_customers.nonneg",
+  "dataset": "ppac_lpg_profile_h1.active_domestic_customers",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'active_domestic_customers_lakh': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.active_domestic_customers.active_domestic_customers_lakh.total",
+  "dataset": "ppac_lpg_profile_h1.active_domestic_customers",
+  "description": "Sum of States equals published All-India total (active_domestic_customers_lakh)",
+  "status": "pass",
+  "details": "sum=3,266.60 published=3,266.70 diff=-0.10 (tolerance 0.5)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.active_domestic_customers.active_domestic_customers_lakh.regions",
+  "dataset": "ppac_lpg_profile_h1.active_domestic_customers",
+  "description": "Regional sub-totals reproduce from States (active_domestic_customers_lakh)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.coverage",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.nonneg",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'sheheri': 0, 'rurban': 0, 'gramin': 0, 'durgam': 0, 'total': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.sheheri.total",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Sum of States equals published All-India total (sheheri)",
+  "status": "pass",
+  "details": "sum=7,926.00 published=7,926.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.sheheri.regions",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Regional sub-totals reproduce from States (sheheri)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.rurban.total",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Sum of States equals published All-India total (rurban)",
+  "status": "pass",
+  "details": "sum=3,796.00 published=3,796.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.rurban.regions",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Regional sub-totals reproduce from States (rurban)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.gramin.total",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Sum of States equals published All-India total (gramin)",
+  "status": "pass",
+  "details": "sum=11,852.00 published=11,852.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.gramin.regions",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Regional sub-totals reproduce from States (gramin)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.durgam.total",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Sum of States equals published All-India total (durgam)",
+  "status": "pass",
+  "details": "sum=2,056.00 published=2,056.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.durgam.regions",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Regional sub-totals reproduce from States (durgam)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.total.total",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Sum of States equals published All-India total (total)",
+  "status": "pass",
+  "details": "sum=25,630.00 published=25,630.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.distributors.total.regions",
+  "dataset": "ppac_lpg_profile_h1.distributors",
+  "description": "Regional sub-totals reproduce from States (total)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.domestic_sales.coverage",
+  "dataset": "ppac_lpg_profile_h1.domestic_sales",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.domestic_sales.nonneg",
+  "dataset": "ppac_lpg_profile_h1.domestic_sales",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'packed_domestic_tmt': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.domestic_sales.packed_domestic_tmt.total",
+  "dataset": "ppac_lpg_profile_h1.domestic_sales",
+  "description": "Sum of States equals published All-India total (packed_domestic_tmt)",
+  "status": "pass",
+  "details": "sum=12,187.50 published=12,187.50 diff=0.00 (tolerance 0.5)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.domestic_sales.packed_domestic_tmt.regions",
+  "dataset": "ppac_lpg_profile_h1.domestic_sales",
+  "description": "Regional sub-totals reproduce from States (packed_domestic_tmt)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.scheme_beneficiaries.coverage",
+  "dataset": "ppac_lpg_profile_h1.scheme_beneficiaries",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.scheme_beneficiaries.nonneg",
+  "dataset": "ppac_lpg_profile_h1.scheme_beneficiaries",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'state_scheme': 0, 'csr_funds': 0, 'pmuy': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.scheme_beneficiaries.state_scheme.total",
+  "dataset": "ppac_lpg_profile_h1.scheme_beneficiaries",
+  "description": "Sum of States equals published All-India total (state_scheme)",
+  "status": "pass",
+  "details": "sum=12,722,525.00 published=12,722,525.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.scheme_beneficiaries.csr_funds.total",
+  "dataset": "ppac_lpg_profile_h1.scheme_beneficiaries",
+  "description": "Sum of States equals published All-India total (csr_funds)",
+  "status": "pass",
+  "details": "sum=6,998,064.00 published=6,998,064.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.scheme_beneficiaries.pmuy.total",
+  "dataset": "ppac_lpg_profile_h1.scheme_beneficiaries",
+  "description": "Sum of States equals published All-India total (pmuy)",
+  "status": "pass",
+  "details": "sum=105,717,531.00 published=105,717,531.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.waiting_list.coverage",
+  "dataset": "ppac_lpg_profile_h1.waiting_list",
+  "description": "All 36 States/UTs present",
+  "status": "warn",
+  "details": "missing: LA (Ladakh is not listed in PPAC Table 10 (LPG waiting list))"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.waiting_list.nonneg",
+  "dataset": "ppac_lpg_profile_h1.waiting_list",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'waiting_list': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.waiting_list.waiting_list.total",
+  "dataset": "ppac_lpg_profile_h1.waiting_list",
+  "description": "Sum of States equals published All-India total (waiting_list)",
+  "status": "pass",
+  "details": "sum=498,430.00 published=498,430.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.waiting_list.waiting_list.regions",
+  "dataset": "ppac_lpg_profile_h1.waiting_list",
+  "description": "Regional sub-totals reproduce from States (waiting_list)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.bottling.coverage",
+  "dataset": "ppac_lpg_profile_h1.bottling",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.bottling.nonneg",
+  "dataset": "ppac_lpg_profile_h1.bottling",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'bottling_plants': 0, 'bottling_capacity_tmtpa': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.bottling.bottling_plants.total",
+  "dataset": "ppac_lpg_profile_h1.bottling",
+  "description": "Sum of States equals published All-India total (bottling_plants)",
+  "status": "pass",
+  "details": "sum=218.00 published=218.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.bottling.bottling_plants.regions",
+  "dataset": "ppac_lpg_profile_h1.bottling",
+  "description": "Regional sub-totals reproduce from States (bottling_plants)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.bottling.bottling_capacity_tmtpa.total",
+  "dataset": "ppac_lpg_profile_h1.bottling",
+  "description": "Sum of States equals published All-India total (bottling_capacity_tmtpa)",
+  "status": "pass",
+  "details": "sum=23,158.00 published=23,158.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.bottling.bottling_capacity_tmtpa.regions",
+  "dataset": "ppac_lpg_profile_h1.bottling",
+  "description": "Regional sub-totals reproduce from States (bottling_capacity_tmtpa)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.pmuy_connections.coverage",
+  "dataset": "ppac_lpg_profile_q1.pmuy_connections",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.pmuy_connections.nonneg",
+  "dataset": "ppac_lpg_profile_q1.pmuy_connections",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'pmuy_connections': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.pmuy_connections.pmuy_connections.total",
+  "dataset": "ppac_lpg_profile_q1.pmuy_connections",
+  "description": "Sum of States equals published All-India total (pmuy_connections)",
+  "status": "pass",
+  "details": "sum=105,734,860.00 published=105,734,860.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.pmuy_connections.pmuy_connections.regions",
+  "dataset": "ppac_lpg_profile_q1.pmuy_connections",
+  "description": "Regional sub-totals reproduce from States (pmuy_connections)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.active_domestic_customers.coverage",
+  "dataset": "ppac_lpg_profile_q1.active_domestic_customers",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.active_domestic_customers.nonneg",
+  "dataset": "ppac_lpg_profile_q1.active_domestic_customers",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'active_domestic_customers_lakh': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.active_domestic_customers.active_domestic_customers_lakh.total",
+  "dataset": "ppac_lpg_profile_q1.active_domestic_customers",
+  "description": "Sum of States equals published All-India total (active_domestic_customers_lakh)",
+  "status": "pass",
+  "details": "sum=3,313.70 published=3,313.80 diff=-0.10 (tolerance 0.5)"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.active_domestic_customers.active_domestic_customers_lakh.regions",
+  "dataset": "ppac_lpg_profile_q1.active_domestic_customers",
+  "description": "Regional sub-totals reproduce from States (active_domestic_customers_lakh)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.coverage",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.nonneg",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "No negative values",
+  "status": "pass",
+  "details": "{'sheheri': 0, 'rurban': 0, 'gramin': 0, 'durgam': 0, 'total': 0}"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.sheheri.total",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Sum of States equals published All-India total (sheheri)",
+  "status": "pass",
+  "details": "sum=7,926.00 published=7,926.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.sheheri.regions",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Regional sub-totals reproduce from States (sheheri)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.rurban.total",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Sum of States equals published All-India total (rurban)",
+  "status": "pass",
+  "details": "sum=3,791.00 published=3,791.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.rurban.regions",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Regional sub-totals reproduce from States (rurban)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.gramin.total",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Sum of States equals published All-India total (gramin)",
+  "status": "pass",
+  "details": "sum=11,841.00 published=11,841.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.gramin.regions",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Regional sub-totals reproduce from States (gramin)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.durgam.total",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Sum of States equals published All-India total (durgam)",
+  "status": "pass",
+  "details": "sum=2,053.00 published=2,053.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.durgam.regions",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Regional sub-totals reproduce from States (durgam)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.total.total",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Sum of States equals published All-India total (total)",
+  "status": "pass",
+  "details": "sum=25,611.00 published=25,611.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_lpg_profile_q1.distributors.total.regions",
+  "dataset": "ppac_lpg_profile_q1.distributors",
+  "description": "Regional sub-totals reproduce from States (total)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "ppac_pmuy_statewise.coverage",
+  "dataset": "ppac_pmuy_statewise",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "ppac_pmuy_statewise.pmuy_connections.total",
+  "dataset": "ppac_pmuy_statewise",
+  "description": "Sum of States equals published All-India total (pmuy_connections)",
+  "status": "pass",
+  "details": "sum=105,728,164.00 published=105,728,164.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "ppac_pmuy_statewise.pmuy_connections.regions",
+  "dataset": "ppac_pmuy_statewise",
+  "description": "Regional sub-totals reproduce from States (pmuy_connections)",
+  "status": "pass",
+  "details": "all regional sub-totals match"
+ },
+ {
+  "id": "pmuy_bsc_state.coverage",
+  "dataset": "pmuy_bsc_state",
+  "description": "All 36 States/UTs present",
+  "status": "pass",
+  "details": "36/36 present"
+ },
+ {
+  "id": "pmuy_bsc_state.bsc_done.total",
+  "dataset": "pmuy_bsc_state",
+  "description": "Sum of States equals published All-India total (bsc_done)",
+  "status": "pass",
+  "details": "sum=121,204,058.00 published=121,204,058.00 diff=0.00 (tolerance 0)"
+ },
+ {
+  "id": "pmuy_bsc_district.reconcile",
+  "dataset": "pmuy_bsc_district",
+  "description": "District rows add up to the State-wise file",
+  "status": "pass",
+  "details": "778 districts reconcile with 36 State totals"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.table11_vs_table12",
+  "dataset": "ppac_lpg_profile_h1",
+  "description": "PMUY column of Table 11 equals Table 12 for every State",
+  "status": "pass",
+  "details": "max abs difference 0; All-India 105,717,531"
+ },
+ {
+  "id": "pmuy_total.portal_vs_ppac",
+  "dataset": "cross-source",
+  "description": "PMUY portal total vs PPAC LPG Profile total (nearest dates)",
+  "status": "pass",
+  "details": "PMUY portal (2026-09-23)=105,685,306; PPAC (2026-10-01)=105,717,531; difference=-32,225 (0.0305%); tolerance 0.10%"
+ },
+ {
+  "id": "pmuy_total.xlsx_vs_report",
+  "dataset": "cross-source",
+  "description": "PPAC workbook (01.08.2026) vs LPG Profile (01.10.2026)",
+  "status": "pass",
+  "details": "PPAC workbook 01.08.2026=105,728,164; PPAC LPG Profile 2026-10-01=105,717,531; difference=+10,633 (0.0101%); tolerance 0.10%"
+ },
+ {
+  "id": "ppac_lpg_profile_h1.table1_vs_table12",
+  "dataset": "ppac_lpg_profile_h1",
+  "description": "Table 1 PMUY beneficiaries (lakh, rounded) agrees with Table 12 total",
+  "status": "pass",
+  "details": "Table 1: 1057.2 lakh; Table 12: 105,717,531"
+ },
+ {
+  "id": "iocl_prices.sanity",
+  "dataset": "iocl_indane_14kg_history",
+  "description": "Price revisions are dated in order and positive",
+  "status": "pass",
+  "details": "484 city-revision rows, 2013-12-11 to 2026-03-07"
+ },
+ {
+  "id": "iocl_prices.current_after_history",
+  "dataset": "iocl_prices_current",
+  "description": "Current price table is dated after the last historical revision",
+  "status": "pass",
+  "details": "history ends 2026-03-07 (Delhi Rs 913.0); current 2026-06-07 (Delhi Rs 942.0)"
+ },
+ {
+  "id": "districts.crosswalk",
+  "dataset": "pmuy_bsc_district",
+  "description": "District labels matched to boundary polygons",
+  "status": "pass",
+  "details": "alias: 40, blocked: 16, exact: 682, fuzzy: 40; blocked labels are listed in districts.json"
+ }
+]

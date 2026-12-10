@@ -1,0 +1,3429 @@
+{
+ "unit": "Rs per 14.2-kg cylinder (incl. GST)",
+ "cities": [
+  "Delhi",
+  "Kolkata",
+  "Mumbai",
+  "Chennai"
+ ],
+ "revisions": [
+  {
+   "effective_date": "2013-12-11",
+   "city": "Chennai",
+   "price_rs": 1014.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-01-01",
+   "city": "Chennai",
+   "price_rs": 1234.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-01-05",
+   "city": "Chennai",
+   "price_rs": 1234.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-02-01",
+   "city": "Chennai",
+   "price_rs": 1132.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-03-01",
+   "city": "Chennai",
+   "price_rs": 1081.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-04-01",
+   "city": "Chennai",
+   "price_rs": 981.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-05-01",
+   "city": "Chennai",
+   "price_rs": 928.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-06-01",
+   "city": "Chennai",
+   "price_rs": 905.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-06-25",
+   "city": "Chennai",
+   "price_rs": 905.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-07-01",
+   "city": "Chennai",
+   "price_rs": 924.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-08-01",
+   "city": "Chennai",
+   "price_rs": 922.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-09-01",
+   "city": "Chennai",
+   "price_rs": 902.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-10-01",
+   "city": "Chennai",
+   "price_rs": 879.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-10-23",
+   "city": "Chennai",
+   "price_rs": 883.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-11-01",
+   "city": "Chennai",
+   "price_rs": 863.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-12-01",
+   "city": "Chennai",
+   "price_rs": 749.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-01-01",
+   "city": "Chennai",
+   "price_rs": 705.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-02-01",
+   "city": "Chennai",
+   "price_rs": 600.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-03-01",
+   "city": "Chennai",
+   "price_rs": 605.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-04-01",
+   "city": "Chennai",
+   "price_rs": 614.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-05-01",
+   "city": "Chennai",
+   "price_rs": 608.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-06-01",
+   "city": "Chennai",
+   "price_rs": 620.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-07-01",
+   "city": "Chennai",
+   "price_rs": 627.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-08-01",
+   "city": "Chennai",
+   "price_rs": 603.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-09-01",
+   "city": "Chennai",
+   "price_rs": 577.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-10-01",
+   "city": "Chennai",
+   "price_rs": 532.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-11-01",
+   "city": "Chennai",
+   "price_rs": 559.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-12-01",
+   "city": "Chennai",
+   "price_rs": 621.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-12-09",
+   "city": "Chennai",
+   "price_rs": 622.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-01-01",
+   "city": "Chennai",
+   "price_rs": 671.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-02-01",
+   "city": "Chennai",
+   "price_rs": 587.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-03-01",
+   "city": "Chennai",
+   "price_rs": 525.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-04-01",
+   "city": "Chennai",
+   "price_rs": 521.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-04-09",
+   "city": "Chennai",
+   "price_rs": 521.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-05-01",
+   "city": "Chennai",
+   "price_rs": 538.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-05-17",
+   "city": "Chennai",
+   "price_rs": 538.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-06-01",
+   "city": "Chennai",
+   "price_rs": 560.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-07-01",
+   "city": "Chennai",
+   "price_rs": 550.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-08-01",
+   "city": "Chennai",
+   "price_rs": 499.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-08-16",
+   "city": "Chennai",
+   "price_rs": 499.5,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-09-01",
+   "city": "Chennai",
+   "price_rs": 477.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-10-01",
+   "city": "Chennai",
+   "price_rs": 499.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-10-28",
+   "city": "Chennai",
+   "price_rs": 501.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-11-01",
+   "city": "Chennai",
+   "price_rs": 538.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-12-01",
+   "city": "Chennai",
+   "price_rs": 593.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-01-01",
+   "city": "Chennai",
+   "price_rs": 594.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-02-01",
+   "city": "Chennai",
+   "price_rs": 661.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-03-01",
+   "city": "Chennai",
+   "price_rs": 746.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-04-01",
+   "city": "Chennai",
+   "price_rs": 731.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-05-01",
+   "city": "Chennai",
+   "price_rs": 638.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-06-01",
+   "city": "Chennai",
+   "price_rs": 559.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-07-01",
+   "city": "Chennai",
+   "price_rs": 574.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-07-11",
+   "city": "Chennai",
+   "price_rs": 574.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-08-01",
+   "city": "Chennai",
+   "price_rs": 533.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-09-01",
+   "city": "Chennai",
+   "price_rs": 607.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-09-30",
+   "city": "Chennai",
+   "price_rs": 609.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-10-01",
+   "city": "Chennai",
+   "price_rs": 656.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-11-01",
+   "city": "Chennai",
+   "price_rs": 750.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-11-15",
+   "city": "Chennai",
+   "price_rs": 750.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-12-01",
+   "city": "Chennai",
+   "price_rs": 756.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-01-01",
+   "city": "Chennai",
+   "price_rs": 750.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-02-01",
+   "city": "Chennai",
+   "price_rs": 746.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-03-01",
+   "city": "Chennai",
+   "price_rs": 699.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-04-01",
+   "city": "Chennai",
+   "price_rs": 663.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-05-01",
+   "city": "Chennai",
+   "price_rs": 663.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-06-01",
+   "city": "Chennai",
+   "price_rs": 712.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-07-01",
+   "city": "Chennai",
+   "price_rs": 770.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-08-01",
+   "city": "Chennai",
+   "price_rs": 806.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-09-01",
+   "city": "Chennai",
+   "price_rs": 838.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-10-01",
+   "city": "Chennai",
+   "price_rs": 896.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-11-01",
+   "city": "Chennai",
+   "price_rs": 958.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-11-07",
+   "city": "Chennai",
+   "price_rs": 960.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-12-01",
+   "city": "Chennai",
+   "price_rs": 826.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-01-01",
+   "city": "Chennai",
+   "price_rs": 704.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-02-01",
+   "city": "Chennai",
+   "price_rs": 673.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-03-01",
+   "city": "Chennai",
+   "price_rs": 717.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-04-01",
+   "city": "Chennai",
+   "price_rs": 722.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-05-01",
+   "city": "Chennai",
+   "price_rs": 728.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-06-01",
+   "city": "Chennai",
+   "price_rs": 753.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-07-01",
+   "city": "Chennai",
+   "price_rs": 652.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-08-01",
+   "city": "Chennai",
+   "price_rs": 590.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-09-01",
+   "city": "Chennai",
+   "price_rs": 606.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-10-01",
+   "city": "Chennai",
+   "price_rs": 620.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-11-01",
+   "city": "Chennai",
+   "price_rs": 696.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-12-01",
+   "city": "Chennai",
+   "price_rs": 714.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-01-01",
+   "city": "Chennai",
+   "price_rs": 734.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-02-12",
+   "city": "Chennai",
+   "price_rs": 881.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-03-01",
+   "city": "Chennai",
+   "price_rs": 826.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-04-01",
+   "city": "Chennai",
+   "price_rs": 761.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-05-01",
+   "city": "Chennai",
+   "price_rs": 569.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-06-01",
+   "city": "Chennai",
+   "price_rs": 606.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-07-01",
+   "city": "Chennai",
+   "price_rs": 610.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-08-01",
+   "city": "Chennai",
+   "price_rs": 610.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-09-01",
+   "city": "Chennai",
+   "price_rs": 610.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-10-01",
+   "city": "Chennai",
+   "price_rs": 610.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-11-01",
+   "city": "Chennai",
+   "price_rs": 610.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-12-02",
+   "city": "Chennai",
+   "price_rs": 660.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-12-15",
+   "city": "Chennai",
+   "price_rs": 710.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-01-01",
+   "city": "Chennai",
+   "price_rs": 710.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-04",
+   "city": "Chennai",
+   "price_rs": 735.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-15",
+   "city": "Chennai",
+   "price_rs": 785.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-25",
+   "city": "Chennai",
+   "price_rs": 810.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-03-01",
+   "city": "Chennai",
+   "price_rs": 835.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-04-01",
+   "city": "Chennai",
+   "price_rs": 825.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-05-01",
+   "city": "Chennai",
+   "price_rs": 825.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-06-01",
+   "city": "Chennai",
+   "price_rs": 825.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-07-01",
+   "city": "Chennai",
+   "price_rs": 850.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-08-17",
+   "city": "Chennai",
+   "price_rs": 875.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-09-01",
+   "city": "Chennai",
+   "price_rs": 900.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-10-06",
+   "city": "Chennai",
+   "price_rs": 915.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-03-22",
+   "city": "Chennai",
+   "price_rs": 965.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-05-07",
+   "city": "Chennai",
+   "price_rs": 1015.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-05-19",
+   "city": "Chennai",
+   "price_rs": 1018.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-07-06",
+   "city": "Chennai",
+   "price_rs": 1068.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2023-03-01",
+   "city": "Chennai",
+   "price_rs": 1118.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2023-08-30",
+   "city": "Chennai",
+   "price_rs": 918.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-03-09",
+   "city": "Chennai",
+   "price_rs": 818.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-07-01",
+   "city": "Chennai",
+   "price_rs": 818.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-08-01",
+   "city": "Chennai",
+   "price_rs": 818.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2025-04-08",
+   "city": "Chennai",
+   "price_rs": 868.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2026-03-07",
+   "city": "Chennai",
+   "price_rs": 928.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2026-06-07",
+   "city": "Chennai",
+   "price_rs": 957.5,
+   "carried_forward": false,
+   "source_id": "iocl_prices_current"
+  },
+  {
+   "effective_date": "2013-12-11",
+   "city": "Delhi",
+   "price_rs": 1021.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-01-01",
+   "city": "Delhi",
+   "price_rs": 1241.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-01-05",
+   "city": "Delhi",
+   "price_rs": 1241.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-02-01",
+   "city": "Delhi",
+   "price_rs": 1134.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-03-01",
+   "city": "Delhi",
+   "price_rs": 1080.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-04-01",
+   "city": "Delhi",
+   "price_rs": 980.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-05-01",
+   "city": "Delhi",
+   "price_rs": 928.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-06-01",
+   "city": "Delhi",
+   "price_rs": 905.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-06-25",
+   "city": "Delhi",
+   "price_rs": 906.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-07-01",
+   "city": "Delhi",
+   "price_rs": 922.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-08-01",
+   "city": "Delhi",
+   "price_rs": 920.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-09-01",
+   "city": "Delhi",
+   "price_rs": 901.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-10-01",
+   "city": "Delhi",
+   "price_rs": 880.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-10-23",
+   "city": "Delhi",
+   "price_rs": 883.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-11-01",
+   "city": "Delhi",
+   "price_rs": 865.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-12-01",
+   "city": "Delhi",
+   "price_rs": 752.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-01-01",
+   "city": "Delhi",
+   "price_rs": 708.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-02-01",
+   "city": "Delhi",
+   "price_rs": 605.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-03-01",
+   "city": "Delhi",
+   "price_rs": 610.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-04-01",
+   "city": "Delhi",
+   "price_rs": 621.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-05-01",
+   "city": "Delhi",
+   "price_rs": 616.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-06-01",
+   "city": "Delhi",
+   "price_rs": 626.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-07-01",
+   "city": "Delhi",
+   "price_rs": 608.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-08-01",
+   "city": "Delhi",
+   "price_rs": 585.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-09-01",
+   "city": "Delhi",
+   "price_rs": 559.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-10-01",
+   "city": "Delhi",
+   "price_rs": 517.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-11-01",
+   "city": "Delhi",
+   "price_rs": 545.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-12-01",
+   "city": "Delhi",
+   "price_rs": 606.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-12-09",
+   "city": "Delhi",
+   "price_rs": 608.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-01-01",
+   "city": "Delhi",
+   "price_rs": 657.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-02-01",
+   "city": "Delhi",
+   "price_rs": 575.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-03-01",
+   "city": "Delhi",
+   "price_rs": 513.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-04-01",
+   "city": "Delhi",
+   "price_rs": 509.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-04-09",
+   "city": "Delhi",
+   "price_rs": 509.5,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-05-01",
+   "city": "Delhi",
+   "price_rs": 527.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-05-17",
+   "city": "Delhi",
+   "price_rs": 527.5,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-06-01",
+   "city": "Delhi",
+   "price_rs": 548.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-07-01",
+   "city": "Delhi",
+   "price_rs": 537.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-08-01",
+   "city": "Delhi",
+   "price_rs": 487.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-08-16",
+   "city": "Delhi",
+   "price_rs": 487.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-09-01",
+   "city": "Delhi",
+   "price_rs": 466.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-10-01",
+   "city": "Delhi",
+   "price_rs": 490.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-10-28",
+   "city": "Delhi",
+   "price_rs": 492.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-11-01",
+   "city": "Delhi",
+   "price_rs": 529.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-12-01",
+   "city": "Delhi",
+   "price_rs": 584.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-01-01",
+   "city": "Delhi",
+   "price_rs": 585.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-02-01",
+   "city": "Delhi",
+   "price_rs": 651.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-03-01",
+   "city": "Delhi",
+   "price_rs": 737.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-04-01",
+   "city": "Delhi",
+   "price_rs": 723.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-05-01",
+   "city": "Delhi",
+   "price_rs": 631.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-06-01",
+   "city": "Delhi",
+   "price_rs": 552.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-07-01",
+   "city": "Delhi",
+   "price_rs": 564.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-07-11",
+   "city": "Delhi",
+   "price_rs": 564.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-08-01",
+   "city": "Delhi",
+   "price_rs": 524.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-09-01",
+   "city": "Delhi",
+   "price_rs": 597.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-09-30",
+   "city": "Delhi",
+   "price_rs": 599.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-10-01",
+   "city": "Delhi",
+   "price_rs": 649.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-11-01",
+   "city": "Delhi",
+   "price_rs": 742.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-11-15",
+   "city": "Delhi",
+   "price_rs": 742.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-12-01",
+   "city": "Delhi",
+   "price_rs": 747.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-01-01",
+   "city": "Delhi",
+   "price_rs": 741.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-02-01",
+   "city": "Delhi",
+   "price_rs": 736.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-03-01",
+   "city": "Delhi",
+   "price_rs": 689.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-04-01",
+   "city": "Delhi",
+   "price_rs": 653.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-05-01",
+   "city": "Delhi",
+   "price_rs": 650.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-06-01",
+   "city": "Delhi",
+   "price_rs": 698.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-07-01",
+   "city": "Delhi",
+   "price_rs": 754.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-08-01",
+   "city": "Delhi",
+   "price_rs": 789.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-09-01",
+   "city": "Delhi",
+   "price_rs": 820.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-10-01",
+   "city": "Delhi",
+   "price_rs": 879.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-11-01",
+   "city": "Delhi",
+   "price_rs": 939.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-11-07",
+   "city": "Delhi",
+   "price_rs": 942.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-12-01",
+   "city": "Delhi",
+   "price_rs": 809.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-01-01",
+   "city": "Delhi",
+   "price_rs": 689.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-02-01",
+   "city": "Delhi",
+   "price_rs": 659.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-03-01",
+   "city": "Delhi",
+   "price_rs": 701.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-04-01",
+   "city": "Delhi",
+   "price_rs": 706.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-05-01",
+   "city": "Delhi",
+   "price_rs": 712.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-06-01",
+   "city": "Delhi",
+   "price_rs": 737.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-07-01",
+   "city": "Delhi",
+   "price_rs": 637.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-08-01",
+   "city": "Delhi",
+   "price_rs": 574.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-09-01",
+   "city": "Delhi",
+   "price_rs": 590.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-10-01",
+   "city": "Delhi",
+   "price_rs": 605.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-11-01",
+   "city": "Delhi",
+   "price_rs": 681.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-12-01",
+   "city": "Delhi",
+   "price_rs": 695.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-01-01",
+   "city": "Delhi",
+   "price_rs": 714.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-02-12",
+   "city": "Delhi",
+   "price_rs": 858.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-03-01",
+   "city": "Delhi",
+   "price_rs": 805.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-04-01",
+   "city": "Delhi",
+   "price_rs": 744.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-05-01",
+   "city": "Delhi",
+   "price_rs": 581.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-06-01",
+   "city": "Delhi",
+   "price_rs": 593.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-07-01",
+   "city": "Delhi",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-08-01",
+   "city": "Delhi",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-09-01",
+   "city": "Delhi",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-10-01",
+   "city": "Delhi",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-11-01",
+   "city": "Delhi",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-12-02",
+   "city": "Delhi",
+   "price_rs": 644.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-12-15",
+   "city": "Delhi",
+   "price_rs": 694.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-01-01",
+   "city": "Delhi",
+   "price_rs": 694.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-04",
+   "city": "Delhi",
+   "price_rs": 719.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-15",
+   "city": "Delhi",
+   "price_rs": 769.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-25",
+   "city": "Delhi",
+   "price_rs": 794.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-03-01",
+   "city": "Delhi",
+   "price_rs": 819.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-04-01",
+   "city": "Delhi",
+   "price_rs": 809.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-05-01",
+   "city": "Delhi",
+   "price_rs": 809.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-06-01",
+   "city": "Delhi",
+   "price_rs": 809.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-07-01",
+   "city": "Delhi",
+   "price_rs": 834.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-08-17",
+   "city": "Delhi",
+   "price_rs": 859.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-09-01",
+   "city": "Delhi",
+   "price_rs": 884.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-10-06",
+   "city": "Delhi",
+   "price_rs": 899.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-03-22",
+   "city": "Delhi",
+   "price_rs": 949.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-05-07",
+   "city": "Delhi",
+   "price_rs": 999.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-05-19",
+   "city": "Delhi",
+   "price_rs": 1003.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-07-06",
+   "city": "Delhi",
+   "price_rs": 1053.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2023-03-01",
+   "city": "Delhi",
+   "price_rs": 1103.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2023-08-30",
+   "city": "Delhi",
+   "price_rs": 903.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-03-09",
+   "city": "Delhi",
+   "price_rs": 803.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-07-01",
+   "city": "Delhi",
+   "price_rs": 803.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-08-01",
+   "city": "Delhi",
+   "price_rs": 803.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2025-04-08",
+   "city": "Delhi",
+   "price_rs": 853.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2026-03-07",
+   "city": "Delhi",
+   "price_rs": 913.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2026-06-07",
+   "city": "Delhi",
+   "price_rs": 942.0,
+   "carried_forward": false,
+   "source_id": "iocl_prices_current"
+  },
+  {
+   "effective_date": "2013-12-11",
+   "city": "Kolkata",
+   "price_rs": 1050.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-01-01",
+   "city": "Kolkata",
+   "price_rs": 1270.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-01-05",
+   "city": "Kolkata",
+   "price_rs": 1270.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-02-01",
+   "city": "Kolkata",
+   "price_rs": 1169.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-03-01",
+   "city": "Kolkata",
+   "price_rs": 1118.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-04-01",
+   "city": "Kolkata",
+   "price_rs": 1017.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-05-01",
+   "city": "Kolkata",
+   "price_rs": 970.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-06-01",
+   "city": "Kolkata",
+   "price_rs": 946.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-06-25",
+   "city": "Kolkata",
+   "price_rs": 946.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-07-01",
+   "city": "Kolkata",
+   "price_rs": 966.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-08-01",
+   "city": "Kolkata",
+   "price_rs": 964.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-09-01",
+   "city": "Kolkata",
+   "price_rs": 945.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-10-01",
+   "city": "Kolkata",
+   "price_rs": 922.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-10-23",
+   "city": "Kolkata",
+   "price_rs": 925.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-11-01",
+   "city": "Kolkata",
+   "price_rs": 905.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-12-01",
+   "city": "Kolkata",
+   "price_rs": 791.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-01-01",
+   "city": "Kolkata",
+   "price_rs": 746.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-02-01",
+   "city": "Kolkata",
+   "price_rs": 640.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-03-01",
+   "city": "Kolkata",
+   "price_rs": 646.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-04-01",
+   "city": "Kolkata",
+   "price_rs": 654.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-05-01",
+   "city": "Kolkata",
+   "price_rs": 649.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-06-01",
+   "city": "Kolkata",
+   "price_rs": 661.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-07-01",
+   "city": "Kolkata",
+   "price_rs": 644.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-08-01",
+   "city": "Kolkata",
+   "price_rs": 619.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-09-01",
+   "city": "Kolkata",
+   "price_rs": 593.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-10-01",
+   "city": "Kolkata",
+   "price_rs": 548.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-11-01",
+   "city": "Kolkata",
+   "price_rs": 575.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-12-01",
+   "city": "Kolkata",
+   "price_rs": 636.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-12-09",
+   "city": "Kolkata",
+   "price_rs": 637.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-01-01",
+   "city": "Kolkata",
+   "price_rs": 686.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-02-01",
+   "city": "Kolkata",
+   "price_rs": 602.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-03-01",
+   "city": "Kolkata",
+   "price_rs": 541.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-04-01",
+   "city": "Kolkata",
+   "price_rs": 536.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-04-09",
+   "city": "Kolkata",
+   "price_rs": 536.5,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-05-01",
+   "city": "Kolkata",
+   "price_rs": 554.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-05-17",
+   "city": "Kolkata",
+   "price_rs": 554.5,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-06-01",
+   "city": "Kolkata",
+   "price_rs": 576.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-07-01",
+   "city": "Kolkata",
+   "price_rs": 565.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-08-01",
+   "city": "Kolkata",
+   "price_rs": 514.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-08-16",
+   "city": "Kolkata",
+   "price_rs": 514.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-09-01",
+   "city": "Kolkata",
+   "price_rs": 491.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-10-01",
+   "city": "Kolkata",
+   "price_rs": 512.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-10-28",
+   "city": "Kolkata",
+   "price_rs": 513.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-11-01",
+   "city": "Kolkata",
+   "price_rs": 551.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-12-01",
+   "city": "Kolkata",
+   "price_rs": 605.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-01-01",
+   "city": "Kolkata",
+   "price_rs": 606.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-02-01",
+   "city": "Kolkata",
+   "price_rs": 672.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-03-01",
+   "city": "Kolkata",
+   "price_rs": 757.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-04-01",
+   "city": "Kolkata",
+   "price_rs": 742.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-05-01",
+   "city": "Kolkata",
+   "price_rs": 650.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-06-01",
+   "city": "Kolkata",
+   "price_rs": 570.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-07-01",
+   "city": "Kolkata",
+   "price_rs": 584.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-07-11",
+   "city": "Kolkata",
+   "price_rs": 584.0,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-08-01",
+   "city": "Kolkata",
+   "price_rs": 543.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-09-01",
+   "city": "Kolkata",
+   "price_rs": 616.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-09-30",
+   "city": "Kolkata",
+   "price_rs": 618.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-10-01",
+   "city": "Kolkata",
+   "price_rs": 665.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-11-01",
+   "city": "Kolkata",
+   "price_rs": 759.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-11-15",
+   "city": "Kolkata",
+   "price_rs": 759.5,
+   "carried_forward": true,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-12-01",
+   "city": "Kolkata",
+   "price_rs": 766.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-01-01",
+   "city": "Kolkata",
+   "price_rs": 761.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-02-01",
+   "city": "Kolkata",
+   "price_rs": 757.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-03-01",
+   "city": "Kolkata",
+   "price_rs": 711.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-04-01",
+   "city": "Kolkata",
+   "price_rs": 676.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-05-01",
+   "city": "Kolkata",
+   "price_rs": 674.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-06-01",
+   "city": "Kolkata",
+   "price_rs": 724.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-07-01",
+   "city": "Kolkata",
+   "price_rs": 781.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-08-01",
+   "city": "Kolkata",
+   "price_rs": 817.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-09-01",
+   "city": "Kolkata",
+   "price_rs": 849.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-10-01",
+   "city": "Kolkata",
+   "price_rs": 907.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-11-01",
+   "city": "Kolkata",
+   "price_rs": 969.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-11-07",
+   "city": "Kolkata",
+   "price_rs": 971.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-12-01",
+   "city": "Kolkata",
+   "price_rs": 837.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-01-01",
+   "city": "Kolkata",
+   "price_rs": 714.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-02-01",
+   "city": "Kolkata",
+   "price_rs": 683.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-03-01",
+   "city": "Kolkata",
+   "price_rs": 727.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-04-01",
+   "city": "Kolkata",
+   "price_rs": 732.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-05-01",
+   "city": "Kolkata",
+   "price_rs": 738.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-06-01",
+   "city": "Kolkata",
+   "price_rs": 763.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-07-01",
+   "city": "Kolkata",
+   "price_rs": 662.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-08-01",
+   "city": "Kolkata",
+   "price_rs": 601.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-09-01",
+   "city": "Kolkata",
+   "price_rs": 616.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-10-01",
+   "city": "Kolkata",
+   "price_rs": 630.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-11-01",
+   "city": "Kolkata",
+   "price_rs": 706.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-12-01",
+   "city": "Kolkata",
+   "price_rs": 725.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-01-01",
+   "city": "Kolkata",
+   "price_rs": 747.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-02-12",
+   "city": "Kolkata",
+   "price_rs": 896.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-03-01",
+   "city": "Kolkata",
+   "price_rs": 839.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-04-01",
+   "city": "Kolkata",
+   "price_rs": 774.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-05-01",
+   "city": "Kolkata",
+   "price_rs": 584.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-06-01",
+   "city": "Kolkata",
+   "price_rs": 616.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-07-01",
+   "city": "Kolkata",
+   "price_rs": 620.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-08-01",
+   "city": "Kolkata",
+   "price_rs": 621.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-09-01",
+   "city": "Kolkata",
+   "price_rs": 620.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-10-01",
+   "city": "Kolkata",
+   "price_rs": 620.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-11-01",
+   "city": "Kolkata",
+   "price_rs": 620.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-12-02",
+   "city": "Kolkata",
+   "price_rs": 670.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-12-15",
+   "city": "Kolkata",
+   "price_rs": 720.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-01-01",
+   "city": "Kolkata",
+   "price_rs": 720.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-04",
+   "city": "Kolkata",
+   "price_rs": 745.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-15",
+   "city": "Kolkata",
+   "price_rs": 795.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-25",
+   "city": "Kolkata",
+   "price_rs": 820.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-03-01",
+   "city": "Kolkata",
+   "price_rs": 845.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-04-01",
+   "city": "Kolkata",
+   "price_rs": 835.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-05-01",
+   "city": "Kolkata",
+   "price_rs": 835.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-06-01",
+   "city": "Kolkata",
+   "price_rs": 835.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-07-01",
+   "city": "Kolkata",
+   "price_rs": 861.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-08-17",
+   "city": "Kolkata",
+   "price_rs": 886.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-09-01",
+   "city": "Kolkata",
+   "price_rs": 911.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-10-06",
+   "city": "Kolkata",
+   "price_rs": 926.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-03-22",
+   "city": "Kolkata",
+   "price_rs": 976.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-05-07",
+   "city": "Kolkata",
+   "price_rs": 1026.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-05-19",
+   "city": "Kolkata",
+   "price_rs": 1029.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-07-06",
+   "city": "Kolkata",
+   "price_rs": 1079.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2023-03-01",
+   "city": "Kolkata",
+   "price_rs": 1129.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2023-08-30",
+   "city": "Kolkata",
+   "price_rs": 929.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-03-09",
+   "city": "Kolkata",
+   "price_rs": 829.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-07-01",
+   "city": "Kolkata",
+   "price_rs": 829.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-08-01",
+   "city": "Kolkata",
+   "price_rs": 829.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2025-04-08",
+   "city": "Kolkata",
+   "price_rs": 879.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2026-03-07",
+   "city": "Kolkata",
+   "price_rs": 939.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2026-06-07",
+   "city": "Kolkata",
+   "price_rs": 968.0,
+   "carried_forward": false,
+   "source_id": "iocl_prices_current"
+  },
+  {
+   "effective_date": "2013-12-11",
+   "city": "Mumbai",
+   "price_rs": 1038.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-01-01",
+   "city": "Mumbai",
+   "price_rs": 1264.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-01-05",
+   "city": "Mumbai",
+   "price_rs": 1273.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-02-01",
+   "city": "Mumbai",
+   "price_rs": 1167.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-03-01",
+   "city": "Mumbai",
+   "price_rs": 1115.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-04-01",
+   "city": "Mumbai",
+   "price_rs": 1011.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-05-01",
+   "city": "Mumbai",
+   "price_rs": 957.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-06-01",
+   "city": "Mumbai",
+   "price_rs": 933.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-06-25",
+   "city": "Mumbai",
+   "price_rs": 933.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-07-01",
+   "city": "Mumbai",
+   "price_rs": 949.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-08-01",
+   "city": "Mumbai",
+   "price_rs": 947.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-09-01",
+   "city": "Mumbai",
+   "price_rs": 926.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-10-01",
+   "city": "Mumbai",
+   "price_rs": 902.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-10-23",
+   "city": "Mumbai",
+   "price_rs": 906.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-11-01",
+   "city": "Mumbai",
+   "price_rs": 887.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2014-12-01",
+   "city": "Mumbai",
+   "price_rs": 770.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-01-01",
+   "city": "Mumbai",
+   "price_rs": 725.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-02-01",
+   "city": "Mumbai",
+   "price_rs": 619.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-03-01",
+   "city": "Mumbai",
+   "price_rs": 624.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-04-01",
+   "city": "Mumbai",
+   "price_rs": 632.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-05-01",
+   "city": "Mumbai",
+   "price_rs": 627.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-06-01",
+   "city": "Mumbai",
+   "price_rs": 637.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-07-01",
+   "city": "Mumbai",
+   "price_rs": 623.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-08-01",
+   "city": "Mumbai",
+   "price_rs": 599.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-09-01",
+   "city": "Mumbai",
+   "price_rs": 572.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-10-01",
+   "city": "Mumbai",
+   "price_rs": 526.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-11-01",
+   "city": "Mumbai",
+   "price_rs": 555.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-12-01",
+   "city": "Mumbai",
+   "price_rs": 618.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2015-12-09",
+   "city": "Mumbai",
+   "price_rs": 620.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-01-01",
+   "city": "Mumbai",
+   "price_rs": 671.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-02-01",
+   "city": "Mumbai",
+   "price_rs": 585.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-03-01",
+   "city": "Mumbai",
+   "price_rs": 522.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-04-01",
+   "city": "Mumbai",
+   "price_rs": 518.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-04-09",
+   "city": "Mumbai",
+   "price_rs": 516.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-05-01",
+   "city": "Mumbai",
+   "price_rs": 535.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-05-17",
+   "city": "Mumbai",
+   "price_rs": 525.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-06-01",
+   "city": "Mumbai",
+   "price_rs": 547.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-07-01",
+   "city": "Mumbai",
+   "price_rs": 537.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-08-01",
+   "city": "Mumbai",
+   "price_rs": 485.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-08-16",
+   "city": "Mumbai",
+   "price_rs": 489.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-09-01",
+   "city": "Mumbai",
+   "price_rs": 468.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-10-01",
+   "city": "Mumbai",
+   "price_rs": 490.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-10-28",
+   "city": "Mumbai",
+   "price_rs": 492.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-11-01",
+   "city": "Mumbai",
+   "price_rs": 531.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2016-12-01",
+   "city": "Mumbai",
+   "price_rs": 587.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-01-01",
+   "city": "Mumbai",
+   "price_rs": 588.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-02-01",
+   "city": "Mumbai",
+   "price_rs": 656.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-03-01",
+   "city": "Mumbai",
+   "price_rs": 744.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-04-01",
+   "city": "Mumbai",
+   "price_rs": 729.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-05-01",
+   "city": "Mumbai",
+   "price_rs": 635.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-06-01",
+   "city": "Mumbai",
+   "price_rs": 554.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-07-01",
+   "city": "Mumbai",
+   "price_rs": 553.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-07-11",
+   "city": "Mumbai",
+   "price_rs": 543.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-08-01",
+   "city": "Mumbai",
+   "price_rs": 502.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-09-01",
+   "city": "Mumbai",
+   "price_rs": 576.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-09-30",
+   "city": "Mumbai",
+   "price_rs": 577.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-10-01",
+   "city": "Mumbai",
+   "price_rs": 625.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-11-01",
+   "city": "Mumbai",
+   "price_rs": 718.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-11-15",
+   "city": "Mumbai",
+   "price_rs": 713.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2017-12-01",
+   "city": "Mumbai",
+   "price_rs": 719.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-01-01",
+   "city": "Mumbai",
+   "price_rs": 713.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-02-01",
+   "city": "Mumbai",
+   "price_rs": 708.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-03-01",
+   "city": "Mumbai",
+   "price_rs": 661.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-04-01",
+   "city": "Mumbai",
+   "price_rs": 625.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-05-01",
+   "city": "Mumbai",
+   "price_rs": 623.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-06-01",
+   "city": "Mumbai",
+   "price_rs": 671.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-07-01",
+   "city": "Mumbai",
+   "price_rs": 728.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-08-01",
+   "city": "Mumbai",
+   "price_rs": 764.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-09-01",
+   "city": "Mumbai",
+   "price_rs": 795.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-10-01",
+   "city": "Mumbai",
+   "price_rs": 851.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-11-01",
+   "city": "Mumbai",
+   "price_rs": 912.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-11-07",
+   "city": "Mumbai",
+   "price_rs": 913.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2018-12-01",
+   "city": "Mumbai",
+   "price_rs": 780.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-01-01",
+   "city": "Mumbai",
+   "price_rs": 660.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-02-01",
+   "city": "Mumbai",
+   "price_rs": 630.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-03-01",
+   "city": "Mumbai",
+   "price_rs": 673.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-04-01",
+   "city": "Mumbai",
+   "price_rs": 678.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-05-01",
+   "city": "Mumbai",
+   "price_rs": 684.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-06-01",
+   "city": "Mumbai",
+   "price_rs": 709.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-07-01",
+   "city": "Mumbai",
+   "price_rs": 608.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-08-01",
+   "city": "Mumbai",
+   "price_rs": 546.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-09-01",
+   "city": "Mumbai",
+   "price_rs": 562.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-10-01",
+   "city": "Mumbai",
+   "price_rs": 574.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-11-01",
+   "city": "Mumbai",
+   "price_rs": 651.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2019-12-01",
+   "city": "Mumbai",
+   "price_rs": 665.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-01-01",
+   "city": "Mumbai",
+   "price_rs": 684.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-02-12",
+   "city": "Mumbai",
+   "price_rs": 829.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-03-01",
+   "city": "Mumbai",
+   "price_rs": 776.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-04-01",
+   "city": "Mumbai",
+   "price_rs": 714.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-05-01",
+   "city": "Mumbai",
+   "price_rs": 579.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-06-01",
+   "city": "Mumbai",
+   "price_rs": 590.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-07-01",
+   "city": "Mumbai",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-08-01",
+   "city": "Mumbai",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-09-01",
+   "city": "Mumbai",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-10-01",
+   "city": "Mumbai",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-11-01",
+   "city": "Mumbai",
+   "price_rs": 594.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-12-02",
+   "city": "Mumbai",
+   "price_rs": 644.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2020-12-15",
+   "city": "Mumbai",
+   "price_rs": 694.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-01-01",
+   "city": "Mumbai",
+   "price_rs": 694.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-04",
+   "city": "Mumbai",
+   "price_rs": 719.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-15",
+   "city": "Mumbai",
+   "price_rs": 769.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-02-25",
+   "city": "Mumbai",
+   "price_rs": 794.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-03-01",
+   "city": "Mumbai",
+   "price_rs": 819.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-04-01",
+   "city": "Mumbai",
+   "price_rs": 809.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-05-01",
+   "city": "Mumbai",
+   "price_rs": 809.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-06-01",
+   "city": "Mumbai",
+   "price_rs": 809.0,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-07-01",
+   "city": "Mumbai",
+   "price_rs": 834.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-08-17",
+   "city": "Mumbai",
+   "price_rs": 859.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-09-01",
+   "city": "Mumbai",
+   "price_rs": 884.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2021-10-06",
+   "city": "Mumbai",
+   "price_rs": 899.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-03-22",
+   "city": "Mumbai",
+   "price_rs": 949.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-05-07",
+   "city": "Mumbai",
+   "price_rs": 999.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-05-19",
+   "city": "Mumbai",
+   "price_rs": 1002.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2022-07-06",
+   "city": "Mumbai",
+   "price_rs": 1052.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2023-03-01",
+   "city": "Mumbai",
+   "price_rs": 1102.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2023-08-30",
+   "city": "Mumbai",
+   "price_rs": 902.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-03-09",
+   "city": "Mumbai",
+   "price_rs": 802.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-07-01",
+   "city": "Mumbai",
+   "price_rs": 802.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2024-08-01",
+   "city": "Mumbai",
+   "price_rs": 802.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2025-04-08",
+   "city": "Mumbai",
+   "price_rs": 852.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2026-03-07",
+   "city": "Mumbai",
+   "price_rs": 912.5,
+   "carried_forward": false,
+   "source_id": "iocl_indane_14kg_history"
+  },
+  {
+   "effective_date": "2026-06-07",
+   "city": "Mumbai",
+   "price_rs": 941.5,
+   "carried_forward": false,
+   "source_id": "iocl_prices_current"
+  }
+ ],
+ "subsidy_regimes": [],
+ "pmuy_effective_delhi": []
+}

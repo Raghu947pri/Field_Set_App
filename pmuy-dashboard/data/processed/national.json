@@ -1,0 +1,840 @@
+{
+ "kpis": [
+  {
+   "id": "pmuy_connections",
+   "label": "PMUY connections (cumulative)",
+   "value": 105717531.0,
+   "unit": "connections",
+   "kind": "observed",
+   "as_on": "2026-10-01",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "note": "Cumulative since 1 May 2016 (Ujjwala 1.0, 2.0 and extensions). Not a count of active users."
+  },
+  {
+   "id": "pmuy_connections_portal",
+   "label": "Connections released (PMUY portal)",
+   "value": 105685306.0,
+   "unit": "connections",
+   "kind": "observed",
+   "as_on": "2026-09-23",
+   "source_id": "pmuy_portal_home",
+   "note": "Portal counter; differs slightly from PPAC because of cut-off date and record clean-up."
+  },
+  {
+   "id": "pmuy_extension_2025",
+   "label": "Released under the 25-lakh extension (Sept 2025)",
+   "value": 2442525.0,
+   "unit": "connections",
+   "kind": "observed",
+   "as_on": "2026-09-23",
+   "source_id": "pmuy_portal_home",
+   "note": "PPAC reports 24.84 lakh as on 2026-10-01."
+  },
+  {
+   "id": "active_domestic_customers",
+   "label": "Active domestic LPG customers (all)",
+   "value": 326660000.0,
+   "unit": "customers",
+   "kind": "observed",
+   "as_on": "2026-10-01",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "note": "All PSU OMC domestic customers (PMUY and non-PMUY). Sum of State table (lakh, 1 decimal)."
+  },
+  {
+   "id": "pmuy_share_of_active_pct",
+   "label": "PMUY share of active domestic customers",
+   "value": 32.3631699626523,
+   "unit": "%",
+   "kind": "calculated",
+   "as_on": "2026-10-01",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "formula": "pmuy_connections / active_domestic_customers x 100 (both as on 01.10.2026)",
+   "note": "Indicates the scheme's weight in the customer base, not usage."
+  },
+  {
+   "id": "lpg_access_saturation_pct",
+   "label": "LPG access saturation (PPAC estimate)",
+   "value": 95.1,
+   "unit": "%",
+   "kind": "official-estimate",
+   "as_on": "2026-10-01",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "note": "Derived by PPAC from active domestic connections and estimated households (RGI projections, NFHS-5 household size)."
+  },
+  {
+   "id": "distributors_total",
+   "label": "LPG distributors (PSU OMCs)",
+   "value": 25630.0,
+   "unit": "distributorships",
+   "kind": "observed",
+   "as_on": "2026-10-01",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "note": "Gramin 11,852 | Durgam 2,056 | Rurban 3,796 | Sheheri 7,926"
+  },
+  {
+   "id": "pmuy_yoy_growth_pct",
+   "label": "PMUY base growth, 1 Apr 2025 -> 1 Apr 2026",
+   "value": 2.3615950445218603,
+   "unit": "%",
+   "kind": "calculated",
+   "as_on": "2026-04-01",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "formula": "(PMUY lakh on 1.4.2026 - PMUY lakh on 1.4.2025) / PMUY lakh on 1.4.2025 x 100 (Table 1)",
+   "note": "Reflects the Sept 2025 extension of 25 lakh connections."
+  },
+  {
+   "id": "delhi_price_14kg",
+   "label": "14.2-kg cylinder price, Delhi",
+   "value": 942.0,
+   "unit": "Rs",
+   "kind": "observed",
+   "as_on": "2026-06-07",
+   "source_id": "iocl_prices_current",
+   "note": "Non-subsidised retail selling price (IOCL). PMUY beneficiaries receive a targeted subsidy in their bank account."
+  }
+ ],
+ "series": {
+  "active_domestic_customers": {
+   "unit": "lakh",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "points": [
+    {
+     "as_on": "2015-04-01",
+     "label": "2015",
+     "value": 1486.0,
+     "flag": null
+    },
+    {
+     "as_on": "2016-04-01",
+     "label": "2016",
+     "value": 1663.0,
+     "flag": null
+    },
+    {
+     "as_on": "2017-04-01",
+     "label": "2017",
+     "value": 1988.0,
+     "flag": null
+    },
+    {
+     "as_on": "2018-04-01",
+     "label": "2018",
+     "value": 2243.0,
+     "flag": null
+    },
+    {
+     "as_on": "2019-04-01",
+     "label": "2019",
+     "value": 2654.0,
+     "flag": null
+    },
+    {
+     "as_on": "2020-04-01",
+     "label": "2020",
+     "value": 2787.0,
+     "flag": null
+    },
+    {
+     "as_on": "2021-04-01",
+     "label": "2021",
+     "value": 2895.0,
+     "flag": null
+    },
+    {
+     "as_on": "2022-04-01",
+     "label": "2022",
+     "value": 3053.0,
+     "flag": null
+    },
+    {
+     "as_on": "2023-04-01",
+     "label": "2023",
+     "value": 3140.0,
+     "flag": null
+    },
+    {
+     "as_on": "2024-04-01",
+     "label": "2024",
+     "value": 3242.0,
+     "flag": null
+    },
+    {
+     "as_on": "2025-04-01",
+     "label": "2025",
+     "value": 3297.0,
+     "flag": null
+    },
+    {
+     "as_on": "2026-04-01",
+     "label": "2026",
+     "value": 3339.0,
+     "flag": null
+    },
+    {
+     "as_on": "2026-10-01",
+     "label": "01.10.2026",
+     "value": 3267.0,
+     "flag": null
+    }
+   ]
+  },
+  "domestic_enrolment_fy": {
+   "unit": "lakh",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "points": [
+    {
+     "as_on": "2008-04-01",
+     "label": "2008",
+     "value": 64.9,
+     "flag": null
+    },
+    {
+     "as_on": "2009-04-01",
+     "label": "2009",
+     "value": 53.2,
+     "flag": null
+    },
+    {
+     "as_on": "2010-04-01",
+     "label": "2010",
+     "value": 86.2,
+     "flag": null
+    },
+    {
+     "as_on": "2011-04-01",
+     "label": "2011",
+     "value": 104.2,
+     "flag": null
+    },
+    {
+     "as_on": "2012-04-01",
+     "label": "2012",
+     "value": 122.7,
+     "flag": null
+    },
+    {
+     "as_on": "2013-04-01",
+     "label": "2013",
+     "value": 131.6,
+     "flag": null
+    },
+    {
+     "as_on": "2014-04-01",
+     "label": "2014",
+     "value": 159.1,
+     "flag": null
+    },
+    {
+     "as_on": "2015-04-01",
+     "label": "2015",
+     "value": 163.4,
+     "flag": null
+    },
+    {
+     "as_on": "2016-04-01",
+     "label": "2016",
+     "value": 204.5,
+     "flag": null
+    },
+    {
+     "as_on": "2017-04-01",
+     "label": "2017",
+     "value": 331.7,
+     "flag": null
+    },
+    {
+     "as_on": "2018-04-01",
+     "label": "2018",
+     "value": 284.7,
+     "flag": null
+    },
+    {
+     "as_on": "2019-04-01",
+     "label": "2019",
+     "value": 455.1,
+     "flag": null
+    },
+    {
+     "as_on": "2020-04-01",
+     "label": "2020",
+     "value": 161.1,
+     "flag": null
+    },
+    {
+     "as_on": "2021-04-01",
+     "label": "2021",
+     "value": 85.8,
+     "flag": null
+    },
+    {
+     "as_on": "2022-04-01",
+     "label": "2022",
+     "value": 158.4,
+     "flag": null
+    },
+    {
+     "as_on": "2023-04-01",
+     "label": "2023",
+     "value": 101.2,
+     "flag": null
+    },
+    {
+     "as_on": "2024-04-01",
+     "label": "2024",
+     "value": 112.5,
+     "flag": null
+    },
+    {
+     "as_on": "2025-04-01",
+     "label": "2025",
+     "value": 43.6,
+     "flag": null
+    },
+    {
+     "as_on": "2026-04-01",
+     "label": "2026",
+     "value": 67.0,
+     "flag": null
+    },
+    {
+     "as_on": "2026-10-01",
+     "label": "01.10.2026",
+     "value": 0.7,
+     "flag": null
+    }
+   ]
+  },
+  "domestic_lpg_sales_fy": {
+   "unit": "MMT",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "points": [
+    {
+     "as_on": "2008-04-01",
+     "label": "2008",
+     "value": 10.3,
+     "flag": null
+    },
+    {
+     "as_on": "2009-04-01",
+     "label": "2009",
+     "value": 10.6,
+     "flag": null
+    },
+    {
+     "as_on": "2010-04-01",
+     "label": "2010",
+     "value": 11.4,
+     "flag": null
+    },
+    {
+     "as_on": "2011-04-01",
+     "label": "2011",
+     "value": 12.4,
+     "flag": null
+    },
+    {
+     "as_on": "2012-04-01",
+     "label": "2012",
+     "value": 13.3,
+     "flag": null
+    },
+    {
+     "as_on": "2013-04-01",
+     "label": "2013",
+     "value": 13.6,
+     "flag": null
+    },
+    {
+     "as_on": "2014-04-01",
+     "label": "2014",
+     "value": 14.4,
+     "flag": null
+    },
+    {
+     "as_on": "2015-04-01",
+     "label": "2015",
+     "value": 16.0,
+     "flag": null
+    },
+    {
+     "as_on": "2016-04-01",
+     "label": "2016",
+     "value": 17.2,
+     "flag": null
+    },
+    {
+     "as_on": "2017-04-01",
+     "label": "2017",
+     "value": 18.9,
+     "flag": null
+    },
+    {
+     "as_on": "2018-04-01",
+     "label": "2018",
+     "value": 20.3,
+     "flag": null
+    },
+    {
+     "as_on": "2019-04-01",
+     "label": "2019",
+     "value": 21.7,
+     "flag": null
+    },
+    {
+     "as_on": "2020-04-01",
+     "label": "2020",
+     "value": 23.1,
+     "flag": null
+    },
+    {
+     "as_on": "2021-04-01",
+     "label": "2021",
+     "value": 25.1,
+     "flag": null
+    },
+    {
+     "as_on": "2022-04-01",
+     "label": "2022",
+     "value": 25.5,
+     "flag": null
+    },
+    {
+     "as_on": "2023-04-01",
+     "label": "2023",
+     "value": 25.4,
+     "flag": null
+    },
+    {
+     "as_on": "2024-04-01",
+     "label": "2024",
+     "value": 26.2,
+     "flag": null
+    },
+    {
+     "as_on": "2025-04-01",
+     "label": "2025",
+     "value": 27.7,
+     "flag": null
+    },
+    {
+     "as_on": "2026-04-01",
+     "label": "2026",
+     "value": 28.7,
+     "flag": null
+    },
+    {
+     "as_on": "2026-10-01",
+     "label": "01.10.2026",
+     "value": 12.2,
+     "flag": null
+    }
+   ]
+  },
+  "lpg_coverage_estimated": {
+   "unit": "%",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "points": [
+    {
+     "as_on": "2015-04-01",
+     "label": "2015",
+     "value": 56.2,
+     "flag": null
+    },
+    {
+     "as_on": "2016-04-01",
+     "label": "2016",
+     "value": 61.9,
+     "flag": null
+    },
+    {
+     "as_on": "2017-04-01",
+     "label": "2017",
+     "value": 72.8,
+     "flag": null
+    },
+    {
+     "as_on": "2018-04-01",
+     "label": "2018",
+     "value": 80.9,
+     "flag": null
+    },
+    {
+     "as_on": "2019-04-01",
+     "label": "2019",
+     "value": 94.3,
+     "flag": null
+    },
+    {
+     "as_on": "2020-04-01",
+     "label": "2020",
+     "value": 97.5,
+     "flag": null
+    },
+    {
+     "as_on": "2021-04-01",
+     "label": "2021",
+     "value": 99.8,
+     "flag": "estimate marked * in source"
+    },
+    {
+     "as_on": "2022-04-01",
+     "label": "2022",
+     "value": 99.8,
+     "flag": "estimate marked * in source"
+    }
+   ]
+  },
+  "lpg_distributors": {
+   "unit": "Nos.",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "points": [
+    {
+     "as_on": "2008-04-01",
+     "label": "2008",
+     "value": 9365.0,
+     "flag": null
+    },
+    {
+     "as_on": "2009-04-01",
+     "label": "2009",
+     "value": 9366.0,
+     "flag": null
+    },
+    {
+     "as_on": "2010-04-01",
+     "label": "2010",
+     "value": 9686.0,
+     "flag": null
+    },
+    {
+     "as_on": "2011-04-01",
+     "label": "2011",
+     "value": 10541.0,
+     "flag": null
+    },
+    {
+     "as_on": "2012-04-01",
+     "label": "2012",
+     "value": 11489.0,
+     "flag": null
+    },
+    {
+     "as_on": "2013-04-01",
+     "label": "2013",
+     "value": 12610.0,
+     "flag": null
+    },
+    {
+     "as_on": "2014-04-01",
+     "label": "2014",
+     "value": 13896.0,
+     "flag": null
+    },
+    {
+     "as_on": "2015-04-01",
+     "label": "2015",
+     "value": 15930.0,
+     "flag": null
+    },
+    {
+     "as_on": "2016-04-01",
+     "label": "2016",
+     "value": 17916.0,
+     "flag": null
+    },
+    {
+     "as_on": "2017-04-01",
+     "label": "2017",
+     "value": 18786.0,
+     "flag": null
+    },
+    {
+     "as_on": "2018-04-01",
+     "label": "2018",
+     "value": 20146.0,
+     "flag": null
+    },
+    {
+     "as_on": "2019-04-01",
+     "label": "2019",
+     "value": 23737.0,
+     "flag": null
+    },
+    {
+     "as_on": "2020-04-01",
+     "label": "2020",
+     "value": 24670.0,
+     "flag": null
+    },
+    {
+     "as_on": "2021-04-01",
+     "label": "2021",
+     "value": 25083.0,
+     "flag": null
+    },
+    {
+     "as_on": "2022-04-01",
+     "label": "2022",
+     "value": 25269.0,
+     "flag": null
+    },
+    {
+     "as_on": "2023-04-01",
+     "label": "2023",
+     "value": 25385.0,
+     "flag": null
+    },
+    {
+     "as_on": "2024-04-01",
+     "label": "2024",
+     "value": 25481.0,
+     "flag": null
+    },
+    {
+     "as_on": "2025-04-01",
+     "label": "2025",
+     "value": 25566.0,
+     "flag": null
+    },
+    {
+     "as_on": "2026-04-01",
+     "label": "2026",
+     "value": 25607.0,
+     "flag": null
+    },
+    {
+     "as_on": "2026-10-01",
+     "label": "01.10.2026",
+     "value": 25630.0,
+     "flag": null
+    }
+   ]
+  },
+  "pmuy_beneficiaries": {
+   "unit": "lakh",
+   "source_id": "ppac_lpg_profile_h1_fy27",
+   "points": [
+    {
+     "as_on": "2017-04-01",
+     "label": "2017",
+     "value": 200.3,
+     "flag": null
+    },
+    {
+     "as_on": "2018-04-01",
+     "label": "2018",
+     "value": 356.0,
+     "flag": null
+    },
+    {
+     "as_on": "2019-04-01",
+     "label": "2019",
+     "value": 719.0,
+     "flag": null
+    },
+    {
+     "as_on": "2020-04-01",
+     "label": "2020",
+     "value": 801.6,
+     "flag": null
+    },
+    {
+     "as_on": "2021-04-01",
+     "label": "2021",
+     "value": 800.4,
+     "flag": null
+    },
+    {
+     "as_on": "2022-04-01",
+     "label": "2022",
+     "value": 899.0,
+     "flag": null
+    },
+    {
+     "as_on": "2023-04-01",
+     "label": "2023",
+     "value": 958.6,
+     "flag": null
+    },
+    {
+     "as_on": "2024-04-01",
+     "label": "2024",
+     "value": 1032.7,
+     "flag": null
+    },
+    {
+     "as_on": "2025-04-01",
+     "label": "2025",
+     "value": 1033.2,
+     "flag": null
+    },
+    {
+     "as_on": "2026-04-01",
+     "label": "2026",
+     "value": 1057.6,
+     "flag": null
+    },
+    {
+     "as_on": "2026-10-01",
+     "label": "01.10.2026",
+     "value": 1057.2,
+     "flag": null
+    }
+   ]
+  }
+ },
+ "headlines": {
+  "h1": {
+   "lpg_access_saturation_pct": {
+    "value": 95.1,
+    "as_on": "2026-10-01",
+    "quote": "LPG access saturation of the country estimated based on active domestic connections and estimated households as on 01.10.2026, is around 95.1%"
+   },
+   "pmuy_extension_2025_lakh": {
+    "value": 24.84,
+    "quote": "total 24.84 lakhs connections have issued under PMUY-II extended scheme (Sept’25 Extension)"
+   },
+   "active_customers_crore": {
+    "value": 32.67,
+    "as_on": "2026-10-01",
+    "quote": "As on 01.10.2026 PSU OMCs (IOCL, BPCL and HPCL) together have 32.67 crore active LPG customers in the domestic category who are being served by 25,630 LPG distributors"
+   },
+   "new_connections_on_hold_note": {
+    "quote": "issuance new Connections has been put on hold since the West Asia Crisis began."
+   },
+   "sales_degrowth_note": {
+    "quote": "PSU OMCs sold nearly 13.7 MMT of LPG in Apr-Sep’26 and recorded a de-growth of 14.6% in total LPG sales as compared to Apr-Sep’25."
+   }
+  },
+  "q1": {
+   "lpg_access_saturation_pct": {
+    "value": 95.6,
+    "as_on": "2026-07-01",
+    "quote": "LPG access saturation of the country estimated based on active domestic connections and estimated households as on 01.07.2026, is around 95.6%"
+   },
+   "pmuy_extension_2025_lakh": {
+    "value": 24.88,
+    "quote": "total 24.88 lakhs connections have issued under PMUY-II extended scheme (Sept’25 Extension)"
+   },
+   "active_customers_crore": {
+    "value": 33.14,
+    "as_on": "2026-07-01",
+    "quote": "As on 01.07.2026 PSU OMCs (IOCL, BPCL and HPCL) together have 33.14 crore active LPG customers in the domestic category who are being served by 25,611 LPG distributors"
+   },
+   "new_connections_on_hold_note": {
+    "quote": "issuance new Connections has been put on hold since the West Asia Crisis began."
+   }
+  }
+ },
+ "portal_counters": [
+  {
+   "metric": "pmuy_connections_released_total",
+   "label": "Total Connections Released under Pradhan Mantri Ujjwala Yojana",
+   "as_on": "2026-09-23",
+   "value": 105685306.0,
+   "quote": "Total Connections Released under Pradhan Mantri Ujjwala Yojana *as on 23 Sep 2026 105,685,306"
+  },
+  {
+   "metric": "pmuy_connections_latest_extension",
+   "label": "Connections released under the latest PMUY extension (25 lakh)",
+   "as_on": "2026-09-23",
+   "value": 2442525.0,
+   "quote": "Connections released under the latest PMUY extension (25 lakh) *as on 23 Sep 2026 2,442,525"
+  },
+  {
+   "metric": "bsc_campaign_households_crore",
+   "label": "Basic Safety Check campaign FY 2024-25",
+   "as_on": null,
+   "value": 12.12,
+   "quote": "conducting free door-to-door safety checks covering about 12.12 crore households. During the campaign, 4.65 Crore old/spurious LPG hoses were replaced"
+  }
+ ],
+ "regions": [
+  {
+   "region": "North",
+   "states": [
+    "CH",
+    "DL",
+    "HR",
+    "HP",
+    "JK",
+    "LA",
+    "PB",
+    "RJ",
+    "UP",
+    "UT"
+   ],
+   "pmuy_connections": 31328541.0,
+   "active_domestic_customers": 98860000.0,
+   "distributors_total": 8197.0,
+   "distributors_rural_remote": 4089.0,
+   "domestic_sales_tmt_h1": 3842.9
+  },
+  {
+   "region": "North-East",
+   "states": [
+    "AR",
+    "AS",
+    "MN",
+    "ML",
+    "MZ",
+    "NL",
+    "SK",
+    "TR"
+   ],
+   "pmuy_connections": 6377911.0,
+   "active_domestic_customers": 12680000.0,
+   "distributors_total": 1121.0,
+   "distributors_rural_remote": 742.0,
+   "domestic_sales_tmt_h1": 378.7
+  },
+  {
+   "region": "East",
+   "states": [
+    "AN",
+    "BR",
+    "JH",
+    "OD",
+    "WB"
+   ],
+   "pmuy_connections": 34085735.0,
+   "active_domestic_customers": 67330000.0,
+   "distributors_total": 5221.0,
+   "distributors_rural_remote": 3666.0,
+   "domestic_sales_tmt_h1": 2267.4
+  },
+  {
+   "region": "West",
+   "states": [
+    "CT",
+    "DH",
+    "GA",
+    "GJ",
+    "MP",
+    "MH"
+   ],
+   "pmuy_connections": 22703853.0,
+   "active_domestic_customers": 68280000.0,
+   "distributors_total": 5437.0,
+   "distributors_rural_remote": 2779.0,
+   "domestic_sales_tmt_h1": 2493.2999999999997
+  },
+  {
+   "region": "South",
+   "states": [
+    "AP",
+    "KA",
+    "KL",
+    "LD",
+    "PY",
+    "TN",
+    "TG"
+   ],
+   "pmuy_connections": 11221491.0,
+   "active_domestic_customers": 79510000.0,
+   "distributors_total": 5654.0,
+   "distributors_rural_remote": 2632.0,
+   "domestic_sales_tmt_h1": 3205.2
+  }
+ ]
+}

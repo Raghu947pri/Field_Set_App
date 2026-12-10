@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/*
+ * Colour scheme: follows the system by default (color-scheme: light dark).
+ * The theme toggle pins a scheme by setting data-theme on <html>; CSS maps
+ * that back onto color-scheme so every light-dark() token follows it. With
+ * JS disabled the site still follows the system preference.
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#f4f6f8, #0a0e13);
+  --surface: light-dark(#ffffff, #121820);
+  --surface-2: light-dark(#f8f9fb, #161d26);
+  --surface-3: light-dark(#eef1f4, #1d2530);
+  --ink: light-dark(#14181d, #e9edf2);
+  --ink-2: light-dark(#4f5864, #a3adb9);
+  --ink-3: light-dark(#646d79, #808b97);
+  --line: light-dark(#e3e7ec, #232c37);
+  --line-strong: light-dark(#c9d0d8, #344050);
+  --accent: light-dark(#1b64be, #6aabf1);
+  --accent-ink: light-dark(#ffffff, #0a0e13);
+  --accent-soft: light-dark(#e8f1fc, #13253b);
+  --focus: light-dark(#1b64be, #84b9f3);
+  --good: light-dark(#0a8a1c, #0aac23);
+  --warning: light-dark(#a86f00, #fbb315);
+  --serious: light-dark(#c4561f, #f18a59);
+  --critical: light-dark(#c42f30, #eb6263);
+  --tint-warning: light-dark(#fff6e0, #2a2210);
+  --tint-critical: light-dark(#fdecec, #2c1517);
+  --tint-good: light-dark(#e8f7ea, #10241a);
+
+  --color-scrollbar-thumb: light-dark(#9aa3ad, #4a5562);
+  --color-scrollbar-track: light-dark(#eef1f4, #121820);
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+  accent-color: var(--accent);
+
+  &:where([data-theme="dark"]) {
+    color-scheme: dark;
+  }
+  &:where([data-theme="light"]) {
+    color-scheme: light;
+  }
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-serious: var(--serious);
+  --color-critical: var(--critical);
+  --color-tint-warning: var(--tint-warning);
+  --color-tint-critical: var(--tint-critical);
+  --color-tint-good: var(--tint-good);
+}
+
+@layer base {
+  html {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: light-dark(#cce3fd, #1757ac);
+    color: var(--ink);
+  }
+  a {
+    color: inherit;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "zero" 0;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  /* Theme toggle: both states are in the markup, CSS shows the right one. */
+  .when-dark { display: none; }
+  :root[data-theme="dark"] .when-dark { display: inline-flex; }
+  :root[data-theme="dark"] .when-light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .when-dark { display: inline-flex; }
+    :root:not([data-theme="light"]) .when-light { display: none; }
+  }
+
+  /* Native dialogs (command palette, mobile navigation) */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: light-dark(rgb(20 24 29 / 0.35), rgb(0 0 0 / 0.6));
+    backdrop-filter: blur(2px);
+  }
+
+  /* Sortable data tables (see components/ui/DataTable.tsx) */
+  .table-wrap {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+  }
+  .data-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: 0.8125rem;
+  }
+  .data-table caption {
+    text-align: start;
+  }
+  .data-table thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surface-2);
+    border-block-end: 1px solid var(--line-strong);
+    font-weight: 500;
+    color: var(--ink-2);
+    text-align: start;
+    white-space: nowrap;
+    padding: 0.5rem 0.75rem;
+  }
+  .data-table thead th:has(> button) {
+    padding: 0;
+  }
+  .data-table thead th > button {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    inline-size: 100%;
+    min-block-size: 2.25rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+  }
+  .data-table thead th[data-align="end"] > button {
+    justify-content: flex-end;
+  }
+  .data-table thead th > button:hover {
+    color: var(--ink);
+  }
+  .data-table thead th .sort-icon {
+    opacity: 0.35;
+  }
+  .data-table thead th[aria-sort] .sort-icon {
+    opacity: 1;
+    color: var(--accent);
+  }
+  .data-table thead th[aria-sort="ascending"] .sort-icon {
+    transform: rotate(180deg);
+  }
+  .data-table tbody td,
+  .data-table tbody th {
+    padding: 0.45rem 0.75rem;
+    border-block-end: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .data-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--surface);
+    font-weight: 500;
+    text-align: start;
+  }
+  .data-table tbody tr:hover > * {
+    background: var(--surface-2);
+  }
+  .data-table [data-align="end"] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* MapLibre: keep attribution legible in both schemes */
+.maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  color: var(--ink-2) !important;
+  font-size: 10.5px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--ink-2) !important;
+}
+.maplibregl-ctrl-group {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--line) !important;
+}
+:root[data-theme="dark"] .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+    filter: invert(0.9);
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  html { background: #fff; }
+}

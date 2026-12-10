@@ -1,0 +1,344 @@
+[
+ {
+  "id": "pmuy_connections",
+  "label": "PMUY connections (cumulative)",
+  "unit": "connections",
+  "kind": "observed",
+  "level": "state",
+  "description": "Cumulative LPG connections issued under PMUY since 1 May 2016, as reported by PSU OMCs.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": [
+   "Ownership of a connection is not evidence of regular LPG use."
+  ]
+ },
+ {
+  "id": "active_domestic_customers",
+  "label": "Active domestic LPG customers (all schemes)",
+  "unit": "customers",
+  "kind": "observed",
+  "level": "state",
+  "description": "Active domestic LPG connections of PSU OMCs (PMUY and non-PMUY). Published in lakh; converted to numbers.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": [
+   "Includes every domestic customer, not just PMUY beneficiaries."
+  ]
+ },
+ {
+  "id": "distributors_total",
+  "label": "LPG distributors",
+  "unit": "distributorships",
+  "kind": "observed",
+  "level": "state",
+  "description": "PSU OMC LPG distributorships.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "distributors_sheheri",
+  "label": "Sheheri (urban) vitraks",
+  "unit": "distributorships",
+  "kind": "observed",
+  "level": "state",
+  "description": "Distributorships in the urban category under the 2016 unified selection guidelines.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "distributors_rurban",
+  "label": "Rurban vitraks",
+  "unit": "distributorships",
+  "kind": "observed",
+  "level": "state",
+  "description": "Distributorships serving peri-urban ('rurban') markets.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "distributors_gramin",
+  "label": "Gramin (rural) vitraks",
+  "unit": "distributorships",
+  "kind": "observed",
+  "level": "state",
+  "description": "Distributorships serving rural markets.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "distributors_durgam",
+  "label": "Durgam Kshetriya (remote-area) vitraks",
+  "unit": "distributorships",
+  "kind": "observed",
+  "level": "state",
+  "description": "Distributorships serving difficult/remote areas.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "domestic_sales_tmt_h1",
+  "label": "Packed domestic LPG sales, Apr-Sep 2026",
+  "unit": "TMT",
+  "kind": "observed",
+  "level": "state",
+  "description": "PSU OMC packed domestic LPG sales during April-September 2026 (thousand tonnes).",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": [
+   "All domestic consumers, not PMUY only.",
+   "H1 FY 2026-27 was affected by West Asia crisis supply measures."
+  ]
+ },
+ {
+  "id": "state_scheme_connections",
+  "label": "Connections under State Government schemes",
+  "unit": "connections",
+  "kind": "observed",
+  "level": "state",
+  "description": "Cumulative connections to poor households funded by State Government schemes.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "csr_connections",
+  "label": "Connections under OMC CSR funds",
+  "unit": "connections",
+  "kind": "observed",
+  "level": "state",
+  "description": "Cumulative connections funded from oil companies' CSR budgets.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "waiting_list",
+  "label": "New-connection waiting list",
+  "unit": "applications",
+  "kind": "observed",
+  "level": "state",
+  "description": "Waitlisted applications for new (non-PMUY) connections as on 01.10.2026.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": [
+   "Arose because issue of new connections was put on hold during the West Asia crisis."
+  ]
+ },
+ {
+  "id": "bsc_done",
+  "label": "Basic Safety Checks done (FY 2024-25)",
+  "unit": "households",
+  "kind": "observed",
+  "level": "state",
+  "description": "Households whose LPG installation was checked in the OMC safety campaign.",
+  "source_ids": [
+   "pmuy_bsc_state"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "hoses_replaced",
+  "label": "Suraksha hoses replaced (FY 2024-25)",
+  "unit": "hoses",
+  "kind": "observed",
+  "level": "state",
+  "description": "Old/spurious hoses replaced with BIS-approved Suraksha hoses during the campaign.",
+  "source_ids": [
+   "pmuy_bsc_state"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "pmuy_share_of_active_pct",
+  "label": "PMUY connections as % of active domestic customers",
+  "unit": "%",
+  "kind": "calculated",
+  "level": "state",
+  "description": "How large the PMUY base is relative to the State's active domestic LPG customer base.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "pmuy_connections / active_domestic_customers x 100 (both as on 01.10.2026)",
+  "direction": "neutral",
+  "caveats": [
+   "Describes how much of the State's LPG customer base came through PMUY; it is not a performance score.",
+   "The numerator counts connections issued, some of which may no longer be active, so the share is an upper bound."
+  ]
+ },
+ {
+  "id": "pmuy_national_share_pct",
+  "label": "Share of all-India PMUY connections",
+  "unit": "%",
+  "kind": "calculated",
+  "level": "state",
+  "description": "State's share of the national PMUY total.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "pmuy_connections / All-India pmuy_connections x 100",
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "rural_distributor_share_pct",
+  "label": "Rural + remote share of distributorships",
+  "unit": "%",
+  "kind": "calculated",
+  "level": "state",
+  "description": "Share of distributorships in the Gramin and Durgam Kshetriya categories - a proxy for the reach of the delivery network into rural and remote areas.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "(distributors_gramin + distributors_durgam) / distributors_total x 100",
+  "direction": "up",
+  "caveats": [
+   "Describes the distributor network, not where PMUY beneficiaries live; no official rural/urban split of PMUY beneficiaries is published."
+  ]
+ },
+ {
+  "id": "customers_per_distributor",
+  "label": "Active domestic customers per distributor",
+  "unit": "customers",
+  "kind": "calculated",
+  "level": "state",
+  "description": "Average load on a distributorship; lower values suggest denser service coverage.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "active_domestic_customers / distributors_total",
+  "direction": "down",
+  "caveats": []
+ },
+ {
+  "id": "pmuy_per_distributor",
+  "label": "PMUY connections per distributor",
+  "unit": "connections",
+  "kind": "calculated",
+  "level": "state",
+  "description": "PMUY connections served per distributorship.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "pmuy_connections / distributors_total",
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "kg_per_active_customer_h1",
+  "label": "Packed domestic LPG sold per active customer, Apr-Sep 2026",
+  "unit": "kg",
+  "kind": "calculated",
+  "level": "state",
+  "description": "Average domestic LPG sold per active customer in six months - a consumption-intensity indicator for ALL domestic customers.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "domestic_sales_tmt_h1 x 1,000,000 / active_domestic_customers",
+  "direction": "up",
+  "caveats": [
+   "Not PMUY-specific: PMUY households typically consume less than the average customer.",
+   "Sales are recorded where sold; six-month window affected by supply measures in 2026."
+  ]
+ },
+ {
+  "id": "cylinders_per_active_customer_h1",
+  "label": "14.2-kg cylinder equivalents per active customer, Apr-Sep 2026",
+  "unit": "cylinders",
+  "kind": "calculated",
+  "level": "state",
+  "description": "kg_per_active_customer_h1 expressed in 14.2-kg cylinder equivalents.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "kg_per_active_customer_h1 / 14.2",
+  "direction": "up",
+  "caveats": []
+ },
+ {
+  "id": "pmuy_change_q1_h1",
+  "label": "Change in PMUY connections, 01.07.2026 -> 01.10.2026",
+  "unit": "connections",
+  "kind": "calculated",
+  "level": "state",
+  "description": "Net change between the two latest PPAC snapshots. Issue of new connections was on hold, so declines indicate records removed (terminated/blocked/de-duplicated).",
+  "source_ids": [
+   "ppac_lpg_profile_q1_fy27",
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "pmuy_connections(01.10.2026) - pmuy_connections(01.07.2026)",
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "pmuy_share_of_poor_household_schemes_pct",
+  "label": "PMUY share of connections under poor-household schemes",
+  "unit": "%",
+  "kind": "calculated",
+  "level": "state",
+  "description": "PMUY connections as a share of all connections issued to poor households under PMUY, State schemes and OMC CSR funds.",
+  "source_ids": [
+   "ppac_lpg_profile_h1_fy27"
+  ],
+  "formula": "pmuy / (pmuy + state_scheme_connections + csr_connections) x 100 (Table 11)",
+  "direction": "neutral",
+  "caveats": [
+   "Low values mark States (e.g. Andhra Pradesh, Telangana, Tamil Nadu) where State schemes connected many poor households before or alongside PMUY."
+  ]
+ },
+ {
+  "id": "hose_replacement_rate_pct",
+  "label": "Hose replacement rate in safety checks",
+  "unit": "%",
+  "kind": "calculated",
+  "level": "district",
+  "description": "Share of checked households whose hose was replaced with a Suraksha hose (FY 2024-25 campaign).",
+  "source_ids": [
+   "pmuy_bsc_district"
+  ],
+  "formula": "hoses_replaced / bsc_done x 100",
+  "direction": "neutral",
+  "caveats": []
+ }
+]
