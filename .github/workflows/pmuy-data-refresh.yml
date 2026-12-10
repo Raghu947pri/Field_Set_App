@@ -1,0 +1,74 @@
+# Weekly: re-download every registered official file, rebuild, validate and test.
+# If an official release changed, the update is proposed as a draft pull request
+# for review; nothing is published without a person merging it. A failed
+# validation fails the job and nothing is proposed.
+name: PMUY data refresh
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC (08:47 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pmuy-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pmuy-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install poppler (pdftotext) and Python packages
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install -r requirements-dev.txt
+      - name: Fetch official files (a failed download keeps the archived copy)
+        run: |
+          cd pipeline
+          python -m pmuy_pipeline fetch || echo "::warning::Some sources could not be downloaded; see data/audit/fetch_log.jsonl"
+      - name: Build and validate
+        run: cd pipeline && python -m pmuy_pipeline build
+      - name: Tests
+        run: |
+          (cd pipeline && python -m pytest -q)
+          (cd backend && python -m pytest -q)
+      - name: Keep the fetch log and validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pmuy-refresh-audit
+          path: |
+            pmuy-dashboard/data/audit/
+            pmuy-dashboard/data/processed/validation.json
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Propose the update for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/raw data/manual && [ -z "$(git ls-files --others --exclude-standard data/raw)" ]; then
+            echo "No official file changed; nothing to propose."
+            exit 0
+          fi
+          day="$(date -u +%Y-%m-%d)"
+          branch="pmuy-data-refresh/${day}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data
+          git commit -m "PMUY data refresh ${day}"
+          git push origin "$branch"
+          gh pr create --draft --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+            --title "PMUY data refresh ${day}" \
+            --body "Official files changed since the last build. The pipeline rebuilt and validated the data (see data/processed/validation.json) and the tests passed. Review data/audit/fetch_log.jsonl and the diff of data/processed before merging." \
+            || echo "::warning::Branch ${branch} pushed; open a pull request for it (Actions may not be allowed to create pull requests in this repository)."

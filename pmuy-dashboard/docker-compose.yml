@@ -1,0 +1,58 @@
+# Local stack: PostGIS, a one-off pipeline load, the API and the dashboard.
+#   docker compose up --build
+#   dashboard http://localhost:3000   API http://localhost:8000/docs
+# Refresh from the official sites:  docker compose run --rm pipeline all
+# POSTGRES_PASSWORD defaults to a local-only value; set it in .env for anything shared.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: pmuy
+      POSTGRES_USER: pmuy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pmuy-local-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pmuy -d pmuy"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: pipeline/Dockerfile
+    command: ["load-db"]
+    # fetch/build write into ./data: run as the owner of the checkout (Linux hosts).
+    user: "${PMUY_UID:-1000}:${PMUY_GID:-1000}"
+    environment:
+      DATABASE_URL: postgresql://pmuy:${POSTGRES_PASSWORD:-pmuy-local-only}@db:5432/pmuy
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://pmuy:${POSTGRES_PASSWORD:-pmuy-local-only}@db:5432/pmuy
+      PMUY_CORS_ORIGINS: "*"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  pgdata:

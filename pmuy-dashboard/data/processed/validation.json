@@ -546,6 +546,13 @@
   "details": "212 amounts verified"
  },
  {
+  "id": "manual.budget_lines.pmuy_columns",
+  "dataset": "manual/budget_lines.csv",
+  "description": "Every PMUY amount is the Total column of its year and estimate on the line 'LPG Connection to Poor Households'",
+  "status": "pass",
+  "details": "30 amounts matched to their column"
+ },
+ {
   "id": "cross.pmuy_effective_price",
   "dataset": "iocl_indane_14kg_history",
   "description": "Calculated PMUY effective price (Delhi price - subsidy in force) equals the price the Government states",

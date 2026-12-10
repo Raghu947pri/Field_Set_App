@@ -77,9 +77,13 @@ def build(data: Path) -> int:
 
 
 def load_db(data: Path, dsn: str) -> int:
-    from .db import load
+    from .db import LoadRefused, load
 
-    load(data, dsn)
+    try:
+        load(data, dsn)
+    except LoadRefused as exc:
+        print(f"[load-db] refused: {exc}", file=sys.stderr)
+        return 2
     return 0
 
 

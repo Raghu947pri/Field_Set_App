@@ -1,5 +1,5 @@
 // Server-side data access. Two interchangeable back-ends:
-//  * files (default): the pipeline's processed JSON in PMUY_DATA_DIR
+//  * files (default): the pipeline's processed JSON in PMUY_PROCESSED_DIR
 //    (../data/processed), read at build time so every page is static;
 //  * API: when PMUY_API_URL is set, the same documents are fetched from the
 //    FastAPI service (backend/app), revalidated hourly.
@@ -14,7 +14,7 @@ import type {
 const API = process.env.PMUY_API_URL?.replace(/\/+$/, "");
 // Read at build time only (every page is prerendered), so keep the file tracer out of it.
 const DATA_DIR = path.resolve(
-  /*turbopackIgnore: true*/ process.env.PMUY_DATA_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "..", "data", "processed"),
+  /*turbopackIgnore: true*/ process.env.PMUY_PROCESSED_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "..", "data", "processed"),
 );
 
 const DOCS = {
@@ -62,4 +62,5 @@ export const getBundle = cache(async (): Promise<Bundle> => {
   return { meta, national, states, districts, prices, timeline, budget, refills, indicators, sources, validation };
 });
 
-export const dataBackend = API ? `API (${API})` : "processed files";
+// Named, not linked: the API address may be internal to the deployment.
+export const dataBackend = API ? "the PMUY API" : "processed files";

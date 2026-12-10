@@ -1,0 +1,5 @@
+# PMUY pipeline (python -m pmuy_pipeline). Also needs poppler-utils (pdftotext).
+pandas==3.0.5
+openpyxl==3.1.5
+requests==2.34.2
+psycopg[binary]==3.3.10

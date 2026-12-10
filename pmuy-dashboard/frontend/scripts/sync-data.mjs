@@ -1,14 +1,14 @@
 // Copies the pipeline's processed outputs that the browser fetches directly
 // (boundaries, downloadable CSV/JSON) into public/, plus the MapLibre worker.
 // Runs before `next dev` and `next build`. The JSON read by Server Components
-// is NOT copied: lib/data.ts reads it from PMUY_DATA_DIR at build time.
+// is NOT copied: lib/data.ts reads it from PMUY_PROCESSED_DIR at build time.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, copyFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
-const dataDir = path.resolve(process.env.PMUY_DATA_DIR ?? path.join(root, "..", "data", "processed"));
+const dataDir = path.resolve(process.env.PMUY_PROCESSED_DIR ?? path.join(root, "..", "data", "processed"));
 const pub = path.join(root, "public");
 
 if (!existsSync(path.join(dataDir, "meta.json"))) {

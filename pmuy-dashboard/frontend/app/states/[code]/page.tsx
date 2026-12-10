@@ -360,7 +360,7 @@ export default async function StateProfile({ params }: PageProps<"/states/[code]
       <Card
         id="districts"
         title={`Districts of ${s.name}`}
-        subtitle={`LPG safety-check campaign, ${b.districts.period}: households checked and rubber hoses replaced. The only official district-level PMUY data found; it says nothing about connections or refills.`}
+        subtitle={`LPG safety-check campaign, ${b.districts.period}: households checked and rubber hoses replaced, for all domestic LPG consumers (published on the PMUY portal). The only official district-level LPG data found; it says nothing about PMUY connections or refills.`}
         actions={<Sources ids={[b.districts.source_id]} index={src} />}
       >
         <StateDistricts

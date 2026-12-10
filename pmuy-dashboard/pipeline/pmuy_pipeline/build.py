@@ -195,8 +195,9 @@ class Builder:
         pmuy = st(h1["pmuy_connections"], "pmuy_connections")
         pmuy_q1 = st(q1["pmuy_connections"], "pmuy_connections")
         pmuy_aug = st(self.xlsx, "pmuy_connections")
-        active = {k: v * 1e5 for k, v in st(h1["active_domestic_customers"], "active_domestic_customers_lakh").items()}
-        active_q1 = {k: v * 1e5 for k, v in st(q1["active_domestic_customers"], "active_domestic_customers_lakh").items()}
+        # Lakh to persons; rounding removes binary artefacts such as 311.9 * 1e5 = 31189999.999999996.
+        active = {k: float(round(v * 1e5)) for k, v in st(h1["active_domestic_customers"], "active_domestic_customers_lakh").items()}
+        active_q1 = {k: float(round(v * 1e5)) for k, v in st(q1["active_domestic_customers"], "active_domestic_customers_lakh").items()}
         dist = {c: st(h1["distributors"], c) for c in ("sheheri", "rurban", "gramin", "durgam", "total")}
         dist_q1 = st(q1["distributors"], "total")
         sales = st(h1["domestic_sales"], "packed_domestic_tmt")
@@ -282,7 +283,7 @@ class Builder:
         regions = []
         for r in REGIONS:
             members = [x for x in out if x["region"] == r]
-            agg = lambda k: sum(x["metrics"][k] or 0 for x in members)
+            agg = lambda k: round(sum(x["metrics"][k] or 0 for x in members), 6)
             regions.append({"region": r, "states": [x["code"] for x in members],
                             "pmuy_connections": agg("pmuy_connections"),
                             "active_domestic_customers": agg("active_domestic_customers"),

@@ -200,7 +200,42 @@ def validate_all(m: dict) -> list[dict]:
         checks.append({"id": "manual.budget_lines.values", "dataset": "manual/budget_lines.csv",
                        "description": "Every transcribed budget amount occurs on the cited page of the archived budget document (a nil entry: '...' on the line naming the item)",
                        "ok": not bad, "details": f"value not found: {', '.join(bad[:10])}" if bad else f"{len(df)} amounts verified"})
+        pmuy = df[df["series"] == "PMUY"]
+        if not pmuy.empty and shutil.which("pdftotext"):
+            bad = [f"row {i + 2}: {why}" for i, r in pmuy.iterrows()
+                   if (why := _pmuy_column_problem(r, paths.get(r["source_id"], "")))]
+            checks.append({"id": "manual.budget_lines.pmuy_columns", "dataset": "manual/budget_lines.csv",
+                           "description": f"Every PMUY amount is the Total column of its year and estimate on the line '{PMUY_BUDGET_LINE}'",
+                           "ok": not bad, "details": "; ".join(bad[:10]) if bad else f"{len(pmuy)} amounts matched to their column"})
     return checks
+
+
+PMUY_BUDGET_LINE = "LPG Connection to Poor Households"
+_BUDGET_TOKEN = re.compile(r"(?<![\w.])(?:-?\d[\d,]*\.\d+|\.\.\.)(?![\w.])")
+
+
+def _pmuy_column_problem(r, path: str) -> str | None:
+    """Check one PMUY row against its column. A Statement of Budget Estimates for year Y
+    prints Revenue, Capital and Total for Actual Y-2, Budget Y-1, Revised Y-1 and Budget Y
+    on the line naming the item: twelve entries, each a number or "..." (nil)."""
+    doc = re.match(r"ub_(\d{4})_\d{2}_sbe$", r["source_id"])
+    pg = re.search(r"PDF p\.?\s*(\d+)", r.get("page", "") or "")
+    if not doc or not pg or not path.endswith(".pdf"):
+        return "not a paged Statement of Budget Estimates"
+    y, fy = int(doc.group(1)), int(r["fiscal_year"][:4])
+    group = {("Actual", y - 2): 0, ("BE", y - 1): 1, ("RE", y - 1): 2, ("BE", y): 3}.get((r["estimate_type"], fy))
+    if group is None:
+        return f"{r['estimate_type']} {r['fiscal_year']} is not a column of the {y}-{(y + 1) % 100:02d} document"
+    txt = subprocess.run(["pdftotext", "-layout", "-f", pg.group(1), "-l", pg.group(1), path, "-"],
+                         capture_output=True, check=False).stdout.decode("utf-8", "replace")
+    lines = [ln.split(PMUY_BUDGET_LINE, 1)[1] for ln in txt.splitlines() if PMUY_BUDGET_LINE in ln]
+    if len(lines) != 1:
+        return f"{len(lines)} lines name the item on the cited page"
+    tokens = _BUDGET_TOKEN.findall(lines[0])
+    if len(tokens) != 12:
+        return f"{len(tokens)} entries on the line, expected 12"
+    printed = tokens[group * 3 + 2].replace(",", "")
+    return None if printed == r["amount_rs_crore"].strip() else f"printed {printed}, transcribed {r['amount_rs_crore']}"
 
 
 # --------------------------------------------------------------------------- outputs

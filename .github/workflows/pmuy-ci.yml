@@ -1,0 +1,68 @@
+name: PMUY dashboard CI
+
+on:
+  push:
+    paths: ["pmuy-dashboard/**", ".github/workflows/pmuy-*.yml"]
+  pull_request:
+    paths: ["pmuy-dashboard/**", ".github/workflows/pmuy-*.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline-and-api:
+    runs-on: ubuntu-latest
+    services:
+      postgis:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: pmuy_test
+          POSTGRES_USER: pmuy
+          POSTGRES_PASSWORD: pmuy
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pmuy -d pmuy_test"
+          --health-interval 5s --health-timeout 3s --health-retries 30
+    defaults:
+      run:
+        working-directory: pmuy-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install poppler (pdftotext) and Python packages
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install -r requirements-dev.txt
+      - name: Rebuild from the archived official files
+        run: cd pipeline && python -m pmuy_pipeline build
+      - name: Committed outputs are reproducible
+        run: git diff --exit-code -- data/processed ':!data/processed/meta.json'
+      - name: Pipeline tests
+        run: cd pipeline && python -m pytest -q
+      - name: API tests (files and PostGIS)
+        env:
+          PMUY_TEST_DATABASE_URL: postgresql://pmuy:pmuy@localhost:5432/pmuy_test
+        run: cd backend && python -m pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pmuy-dashboard/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pmuy-dashboard/frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Type-check
+        run: npx next typegen && npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build

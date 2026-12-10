@@ -1,0 +1,5 @@
+# Everything needed to run the pipeline, the API and both Python test suites.
+-r pipeline/requirements.txt
+-r backend/requirements.txt
+pytest==9.1.1
+httpx==0.29.0

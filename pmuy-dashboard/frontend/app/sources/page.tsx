@@ -10,7 +10,7 @@ import { SourceRegistry, ValidationTable } from "@/components/pages/SourceRegist
 export const metadata: Metadata = { title: "Sources & validation" };
 
 const DATA_DIR = path.resolve(
-  /*turbopackIgnore: true*/ process.env.PMUY_DATA_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "..", "data", "processed"),
+  /*turbopackIgnore: true*/ process.env.PMUY_PROCESSED_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "..", "data", "processed"),
 );
 
 async function downloads(): Promise<{ name: string; href: string; bytes: number }[]> {

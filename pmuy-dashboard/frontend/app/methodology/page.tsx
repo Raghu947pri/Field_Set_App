@@ -72,18 +72,18 @@ export default async function MethodologyPage() {
         </dl>
       </Card>
 
-      <Card id="pipeline" title="Data pipeline" subtitle="Python (pandas, pdfplumber, lxml); outputs in data/processed; optional PostgreSQL/PostGIS and FastAPI.">
+      <Card id="pipeline" title="Data pipeline" subtitle="Python (pandas, openpyxl, poppler's pdftotext); outputs in data/processed; PostgreSQL/PostGIS and a FastAPI service.">
         <ol className="grid grid-cols-1 gap-3 text-sm md:grid-cols-2 xl:grid-cols-3">
           <Step n={1} title="Fetch and archive">Each registered official file is downloaded with its URL and retrieval date. A changed file never silently replaces the old one: the previous copy is kept and the change is written to an audit log with both checksums.</Step>
           <Step n={2} title="Parse">PPAC reports and workbooks, the PMUY portal, Indian Oil price tables and the safety-campaign tables are parsed by source-specific parsers; State names are mapped to codes through an alias table.</Step>
-          <Step n={3} title="Transcribe and verify">Figures from press releases, Parliament answers and Budget documents are transcribed with the exact quote. On every build each quote must be found in the archived file, each value must appear in its quote, and each Budget amount must appear on the cited page.</Step>
+          <Step n={3} title="Transcribe and verify">Figures from press releases, Parliament answers and Budget documents are transcribed with the exact quote. On every build each quote must be found in the archived file, each value must appear in its quote, and each Budget amount must appear on the cited page. The PMUY Budget amounts are also matched to their exact column (year and estimate) on the printed line.</Step>
           <Step n={4} title="Compute">Calculated indicators are derived with the formulas in the catalogue below. Nothing is imputed: a missing input gives a missing output.</Step>
           <Step n={5} title="Validate">{b.validation.length} checks: coverage of all States/UTs, totals against national figures, agreement between sources (for example the PMUY price stated by the Government against the price minus subsidy), non-overlapping subsidy regimes and verbatim quotes.</Step>
-          <Step n={6} title="Publish">JSON and CSV outputs with a run id, observation table and audit trail. The site is rebuilt from them; the same documents are served by the API.</Step>
+          <Step n={6} title="Publish">JSON and CSV outputs with a run id, observation table and audit trail. The site is rebuilt from them. A build that passes validation can be loaded into PostgreSQL/PostGIS, where earlier runs stay queryable, and the API serves the same documents.</Step>
         </ol>
         <p className="mt-3 text-xs text-ink-2">
           Mode: <strong className="text-ink">historical data</strong>. No official source offers a live API for these series, so the dashboard shows the
-          latest ingested releases and labels their dates; <span className="mono">python -m pmuy_pipeline all</span> refreshes everything.
+          latest ingested releases and labels their dates. <span className="mono">python -m pmuy_pipeline all</span> refreshes everything, and a weekly scheduled job re-downloads every source and proposes any changed release for review before it is published.
         </p>
       </Card>
 
