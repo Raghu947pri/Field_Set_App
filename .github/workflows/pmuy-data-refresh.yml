@@ -19,7 +19,8 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    # Same image as the CI build job, so a refresh parses the PDFs with the same poppler.
+    runs-on: ubuntu-26.04
     defaults:
       run:
         working-directory: pmuy-dashboard
@@ -32,6 +33,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
           pip install -r requirements-dev.txt
+          pdftotext -v 2>&1 | head -1
       - name: Fetch official files (a failed download keeps the archived copy)
         run: |
           cd pipeline

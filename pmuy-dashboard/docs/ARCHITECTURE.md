@@ -37,7 +37,7 @@ flowchart LR
 |---|---|
 | `registry.py` | The sources parsed automatically: URL, landing page, archived path, reporting period, as-on, published and retrieved dates, coverage, granularity, methodology, limitations |
 | `parsers/lpg_profile.py` | PPAC *LPG Profile* reports (PDF): the State tables (PMUY connections, active customers, distributors, sales, scheme connections, waiting list) and the national "at a glance" series, read with `pdftotext -layout` |
-| `parsers/simple.py` | PPAC State-wise PMUY workbook (openpyxl), PMUY portal counters, IOCL price tables (current and history), safety-check campaign tables (State and district) |
+| `parsers/simple.py` | PPAC State-wise PMUY workbook (openpyxl), PMUY portal counters (patterns on the page text), IOCL price tables, current and history (`pandas.read_html` with lxml), safety-check campaign workbooks for States and districts (openpyxl) |
 | `manual.py` | Loads `data/manual/*.csv` (press releases, Parliament answers, Budget lines, subsidy regimes, timeline) and checks them against the archived files |
 | `states.py` | The 36 States/UTs, regions and every published spelling of their names |
 | `geo.py` | Prepares State and district boundaries; matches district names (exact, then alias, then a close match with a cut-off, never a guess across States) |

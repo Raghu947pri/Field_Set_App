@@ -72,7 +72,7 @@ export default async function MethodologyPage() {
         </dl>
       </Card>
 
-      <Card id="pipeline" title="Data pipeline" subtitle="Python (pandas, openpyxl, poppler's pdftotext); outputs in data/processed; PostgreSQL/PostGIS and a FastAPI service.">
+      <Card id="pipeline" title="Data pipeline" subtitle="Python (pandas with openpyxl and lxml, poppler's pdftotext); outputs in data/processed; PostgreSQL/PostGIS and a FastAPI service.">
         <ol className="grid grid-cols-1 gap-3 text-sm md:grid-cols-2 xl:grid-cols-3">
           <Step n={1} title="Fetch and archive">Each registered official file is downloaded with its URL and retrieval date. A changed file never silently replaces the old one: the previous copy is kept and the change is written to an audit log with both checksums.</Step>
           <Step n={2} title="Parse">PPAC reports and workbooks, the PMUY portal, Indian Oil price tables and the safety-campaign tables are parsed by source-specific parsers; State names are mapped to codes through an alias table.</Step>

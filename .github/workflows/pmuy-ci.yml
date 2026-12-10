@@ -12,7 +12,9 @@ permissions:
 
 jobs:
   pipeline-and-api:
-    runs-on: ubuntu-latest
+    # The PPAC tables are read from pdftotext's layout output, which can change between
+    # poppler releases: pin the image so the reproducibility check compares like with like.
+    runs-on: ubuntu-26.04
     services:
       postgis:
         image: postgis/postgis:16-3.4
@@ -36,8 +38,18 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
           pip install -r requirements-dev.txt
+          pdftotext -v 2>&1 | head -1
       - name: Rebuild from the archived official files
         run: cd pipeline && python -m pmuy_pipeline build
+      - name: Show validation checks that did not pass
+        if: failure()
+        run: |
+          python - <<'EOF'
+          import json
+          for c in json.load(open("data/processed/validation.json")):
+              if c["status"] != "pass":
+                  print(c["status"].upper(), c["id"], "-", c["details"])
+          EOF
       - name: Committed outputs are reproducible
         run: git diff --exit-code -- data/processed ':!data/processed/meta.json'
       - name: Pipeline tests
@@ -46,6 +58,14 @@ jobs:
         env:
           PMUY_TEST_DATABASE_URL: postgresql://pmuy:pmuy@localhost:5432/pmuy_test
         run: cd backend && python -m pytest -q
+      - name: Keep the rebuilt outputs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pmuy-ci-processed
+          path: pmuy-dashboard/data/processed/
+          if-no-files-found: ignore
+          retention-days: 14
 
   frontend:
     runs-on: ubuntu-latest
