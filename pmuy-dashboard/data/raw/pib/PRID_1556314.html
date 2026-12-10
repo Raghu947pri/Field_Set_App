@@ -1,0 +1,1073 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=1556314" /><meta property="og:description" content="The Cabinet Committee on Economic Affairs (CCEA) chaired by Hon&#39;ble Prime Minister, Shri Narendra Modi, cleared the proposal of Ministry of Petroleum &amp; Natural Gas to release deposit free LPG connecti" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="ubhwv4yxibyly2y2zadq-f-510409f79-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":22,"ak.ipv":4,"ak.proto":"h2","ak.rid":"f5af481","ak.r":41993,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":32770,"ak.gh":"23.52.43.152","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1796917255","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==4CFlB5Ox+v+UTdkA/stcU8m8dLoyDiTeGYhLDU+aOiH3mIiZBU/u/mQQ4AE002Pd0yAQDErJr+T/SsnoWv7clKpnxPdi4z46PfOcPQr3sl9hHH3xXeTvFl8mChkqT3Gvw3nJs8jtd/F1M73nRe5R/g09SY7yEFIXhWStLsEmRluY9JaLWDJndBs3fDO46OEOFSQNeZZ8BuSXHmH7+bHVYWuj0TPusqteDlenvCu5pryx5dTcQRVVBaGRjH1ZZraofaVi37fWTQ0c+IPUvhASFr0aRslVHow/emMRSQ/CCHYM7D60eGtUd5+mBK+TT2yfFZI8ZUL4wX2uQRrO77lj2/HfsM5FtDdNJrNyEqOGK4ytk4pWS8N8adt7HjPpjTgSzLw9HEn2opLSPUYATA7L5XTYwr+cZkGFuJapj6pOWFw=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=1556314&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="1KksM+DP8sXZSJJ2rhxlWX4spBV+uEKhBPmkMoMcBoaz/SuQM7SHjpfx+KFOPR+xxGvtsv1Ck2an8iyaAxyc3JKKsN5rdziADCzGvwX6aW022ygwwAagS0FUa6IAnpBBN8VrrTFZ8rNaw2XY1o2UbsrCrLFHkitC7MNxExTFlqXThu4BBgi4yoHpRR5CHBDfmP4Zbc60sEVc6uK7H2MbO5Qyr9432J7Bi8cn/o7dyQc9PRkPkuz5ReZhMlsU9MYJHjdJrGQLdJuXwY0/09D99LV+TSc=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="1556314" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Petroleum & Natural Gas
+                </div>
+                <div id="lg_g">
+                </div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"></span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              17 DEC 2018 9:07PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Cabinet Committee on Economic Affairs (CCEA) chaired by Hon&#39;ble Prime Minister, Shri Narendra Modi, cleared the proposal of Ministry of Petroleum &amp; Natural Gas to release deposit free LPG connections to poor families, who have not been considered earlier for release of LPG connections under Pradhan MantriUjjwalaYojana (PMUY) on account of their names not been covered either in Socio-Economic Caste Census (SECC) list or the seven identified categories i.e. SC/STs households, beneficiaries of Pradhan MantriAwasYojana(PMAY) (Gramin), Antyodaya Anna Yojana(AAY), Forest dwellers, Most Backward Classes (MBC), Tea &amp; Ex-Tea Garden Tribes, people residing in Islands / river islands, whose names did not appear in the SECC Iist.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Considering several representations received from various quarters, now, poor families who could not get LPG connection under PMUY are now eligible to get a connection subject to fulfilling the eligibility norms and furnishing required documents.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">It may be recalled that PMUY was launched on 1st May, 2016 through which deposit free LPG connections are released with the cash assistance of Rs 1600/- per connection by Government of India and also, interest free loan to purchase stove and refill by Oil Marketing Companies. Provision of LPG, among other things, so far, more than 5.86 crore LPG connections have been released under PMUY against the target of 8 crore. 48% of the beneficiaries are SC/STs.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">World Health Organisation hailed PMUY as decisive intervention by the Government to facilitate switch to clean household energy use, thereby addressing the problems associated with Indoor Household Pollution.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:center">***</p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">AKT/SH</span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 1556314)</span>
+                <span id="lblViews">Visitor Counter : 352</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1556400' target="_blank">
+                            Tamil </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1556314"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1556314"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1556314"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1556314"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1556314"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Petroleum & Natural Gas
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          17 DEC 2018 9:07PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Cabinet Committee on Economic Affairs (CCEA) chaired by Hon&#39;ble Prime Minister, Shri Narendra Modi, cleared the proposal of Ministry of Petroleum &amp; Natural Gas to release deposit free LPG connections to poor families, who have not been considered earlier for release of LPG connections under Pradhan MantriUjjwalaYojana (PMUY) on account of their names not been covered either in Socio-Economic Caste Census (SECC) list or the seven identified categories i.e. SC/STs households, beneficiaries of Pradhan MantriAwasYojana(PMAY) (Gramin), Antyodaya Anna Yojana(AAY), Forest dwellers, Most Backward Classes (MBC), Tea &amp; Ex-Tea Garden Tribes, people residing in Islands / river islands, whose names did not appear in the SECC Iist.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Considering several representations received from various quarters, now, poor families who could not get LPG connection under PMUY are now eligible to get a connection subject to fulfilling the eligibility norms and furnishing required documents.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">It may be recalled that PMUY was launched on 1st May, 2016 through which deposit free LPG connections are released with the cash assistance of Rs 1600/- per connection by Government of India and also, interest free loan to purchase stove and refill by Oil Marketing Companies. Provision of LPG, among other things, so far, more than 5.86 crore LPG connections have been released under PMUY against the target of 8 crore. 48% of the beneficiaries are SC/STs.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">World Health Organisation hailed PMUY as decisive intervention by the Government to facilitate switch to clean household energy use, thereby addressing the problems associated with Indoor Household Pollution.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:center">***</p>
+
+<p style="margin-left:0cm; margin-right:-2.3pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">AKT/SH</span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 1556314)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314&text=Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana&body=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314&title=Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314&text=Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana&body=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=1556314&title=Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Cabinet approves expansion of beneficiaries list under Pradhan MantriUjjwalaYojana" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;margin-left:0cm; margin-right:-2.3pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Cabinet Committee on Economic Affairs (CCEA) chaired by Hon&amp;#39;ble Prime Minister, Shri Narendra Modi, cleared the proposal of Ministry of Petroleum &amp;amp; Natural Gas to release deposit free LPG connections to poor families, who have not been considered earlier for release of LPG connections under Pradhan MantriUjjwalaYojana (PMUY) on account of their names not been covered either in Socio-Economic Caste Census (SECC) list or the seven identified categories i.e. SC/STs households, beneficiaries of Pradhan MantriAwasYojana(PMAY) (Gramin), Antyodaya Anna Yojana(AAY), Forest dwellers, Most Backward Classes (MBC), Tea &amp;amp; Ex-Tea Garden Tribes, people residing in Islands / river islands, whose names did not appear in the SECC Iist.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:-2.3pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Considering several representations received from various quarters, now, poor families who could not get LPG connection under PMUY are now eligible to get a connection subject to fulfilling the eligibility norms and furnishing required documents.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:-2.3pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>It may be recalled that PMUY was launched on 1st May, 2016 through which deposit free LPG connections are released with the cash assistance of Rs 1600/- per connection by Government of India and also, interest free loan to purchase stove and refill by Oil Marketing Companies. Provision of LPG, among other things, so far, more than 5.86 crore LPG connections have been released under PMUY against the target of 8 crore. 48% of the beneficiaries are SC/STs.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:-2.3pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>World Health Organisation hailed PMUY as decisive intervention by the Government to facilitate switch to clean household energy use, thereby addressing the problems associated with Indoor Household Pollution.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:-2.3pt; text-align:center&quot;>***&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:-2.3pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>AKT/SH&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+</form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

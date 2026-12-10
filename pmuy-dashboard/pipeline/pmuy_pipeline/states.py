@@ -39,7 +39,7 @@ STATES: tuple[State, ...] = (
     State("GJ", "Gujarat", "State", "West"),
     State("HR", "Haryana", "State", "North"),
     State("HP", "Himachal Pradesh", "State", "North"),
-    State("JK", "Jammu and Kashmir", "UT", "North", ("Jammu & Kashmir", "J&K")),
+    State("JK", "Jammu and Kashmir", "UT", "North", ("Jammu & Kashmir", "J&K", "UT of Jammu and Kashmir", "UT of Jammu & Kashmir")),
     State("JH", "Jharkhand", "State", "East"),
     State("KA", "Karnataka", "State", "South"),
     State("KL", "Kerala", "State", "South", ("Keralam",)),

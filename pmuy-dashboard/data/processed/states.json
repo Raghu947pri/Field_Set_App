@@ -29,7 +29,13 @@
     "bottling_plants": 1.0,
     "bottling_capacity_tmtpa": 15.0,
     "bsc_done": 29398.0,
-    "hoses_replaced": 7991.0
+    "hoses_replaced": 7991.0,
+    "pmuy_pcc_fy26": 5.3,
+    "pmuy_pcc_fy25": 6.06,
+    "zero_refill_fy25": 1433.0,
+    "pmuy_connections_2025_04": 13822.0,
+    "pmuy_connections_2024_04": 13827.0,
+    "pmuy_connections_2021_04": 12602.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 10.79,
@@ -41,9 +47,41 @@
     "cylinders_per_active_customer_h1": 3.25,
     "pmuy_change_q1_h1": -3.0,
     "pmuy_share_of_poor_household_schemes_pct": 100.0,
-    "hose_replacement_rate_pct": 27.18
+    "hose_replacement_rate_pct": 27.18,
+    "pmuy_pcc_change_fy25_fy26": -0.76,
+    "zero_refill_share_fy25_pct": 10.37,
+    "pmuy_growth_fy25_pct": -0.04,
+    "pmuy_cagr_2021_2025_pct": 2.34
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 5.6,
+     "2024-25": 6.06,
+     "2025-26": 5.3,
+     "2021-22": 4.1,
+     "2022-23": 4.37
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 581.0,
+     "2021-22": 2574.0,
+     "2022-23": 1125.0,
+     "2023-24": 1041.0,
+     "2024-25": 1433.0
+    },
+    "connections_released": {
+     "2021-22": 811.0,
+     "2022-23": 46.0,
+     "2023-24": 383.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 12602.0,
+     "2022-04-01": 13403.0,
+     "2023-04-01": 13447.0,
+     "2024-04-01": 13827.0,
+     "2025-04-01": 13822.0,
+     "2025-09-01": 13820.0
+    }
+   }
   },
   {
    "code": "AP",
@@ -69,7 +107,13 @@
     "bottling_plants": 10.0,
     "bottling_capacity_tmtpa": 1080.0,
     "bsc_done": 5935826.0,
-    "hoses_replaced": 2497543.0
+    "hoses_replaced": 2497543.0,
+    "pmuy_pcc_fy26": 4.67,
+    "pmuy_pcc_fy25": 4.42,
+    "zero_refill_fy25": 60447.0,
+    "pmuy_connections_2025_04": 973213.0,
+    "pmuy_connections_2024_04": 968332.0,
+    "pmuy_connections_2021_04": 391625.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 7.63,
@@ -81,9 +125,42 @@
     "cylinders_per_active_customer_h1": 2.7,
     "pmuy_change_q1_h1": 114.0,
     "pmuy_share_of_poor_household_schemes_pct": 14.97,
-    "hose_replacement_rate_pct": 42.08
+    "hose_replacement_rate_pct": 42.08,
+    "pmuy_pcc_change_fy25_fy26": 0.25,
+    "zero_refill_share_fy25_pct": 6.21,
+    "pmuy_growth_fy25_pct": 0.5,
+    "pmuy_cagr_2021_2025_pct": 25.56
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.73,
+     "2024-25": 4.42,
+     "2025-26": 4.67,
+     "2021-22": 3.81,
+     "2022-23": 4.07
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 1093.0,
+     "2021-22": 26515.0,
+     "2022-23": 31670.0,
+     "2023-24": 100811.0,
+     "2024-25": 60447.0
+    },
+    "connections_released": {
+     "2021-22": 25222.0,
+     "2022-23": 95672.0,
+     "2023-24": 455997.0,
+     "2024-25": 3203.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 391625.0,
+     "2022-04-01": 416861.0,
+     "2023-04-01": 512437.0,
+     "2024-04-01": 968332.0,
+     "2025-04-01": 973213.0,
+     "2025-09-01": 971410.0
+    }
+   }
   },
   {
    "code": "AR",
@@ -109,7 +186,13 @@
     "bottling_plants": 0.0,
     "bottling_capacity_tmtpa": 0.0,
     "bsc_done": 96468.0,
-    "hoses_replaced": 34176.0
+    "hoses_replaced": 34176.0,
+    "pmuy_pcc_fy26": 4.21,
+    "pmuy_pcc_fy25": 4.14,
+    "zero_refill_fy25": 8932.0,
+    "pmuy_connections_2025_04": 53794.0,
+    "pmuy_connections_2024_04": 53789.0,
+    "pmuy_connections_2021_04": 44670.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 16.22,
@@ -121,9 +204,42 @@
     "cylinders_per_active_customer_h1": 2.55,
     "pmuy_change_q1_h1": -7.0,
     "pmuy_share_of_poor_household_schemes_pct": 98.67,
-    "hose_replacement_rate_pct": 35.43
+    "hose_replacement_rate_pct": 35.43,
+    "pmuy_pcc_change_fy25_fy26": 0.07,
+    "zero_refill_share_fy25_pct": 16.6,
+    "pmuy_growth_fy25_pct": 0.01,
+    "pmuy_cagr_2021_2025_pct": 4.76
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.77,
+     "2024-25": 4.14,
+     "2025-26": 4.21,
+     "2021-22": 3.74,
+     "2022-23": 3.73
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 181.0,
+     "2021-22": 6395.0,
+     "2022-23": 8090.0,
+     "2023-24": 9705.0,
+     "2024-25": 8932.0
+    },
+    "connections_released": {
+     "2021-22": 3457.0,
+     "2022-23": 1514.0,
+     "2023-24": 4544.0,
+     "2024-25": 9.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 44670.0,
+     "2022-04-01": 47818.0,
+     "2023-04-01": 49247.0,
+     "2024-04-01": 53789.0,
+     "2025-04-01": 53794.0,
+     "2025-09-01": 53692.0
+    }
+   }
   },
   {
    "code": "AS",
@@ -149,7 +265,13 @@
     "bottling_plants": 8.0,
     "bottling_capacity_tmtpa": 600.0,
     "bsc_done": 3033857.0,
-    "hoses_replaced": 1396487.0
+    "hoses_replaced": 1396487.0,
+    "pmuy_pcc_fy26": 3.74,
+    "pmuy_pcc_fy25": 3.36,
+    "zero_refill_fy25": 1488148.0,
+    "pmuy_connections_2025_04": 5097344.0,
+    "pmuy_connections_2024_04": 5092071.0,
+    "pmuy_connections_2021_04": 3474326.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 56.33,
@@ -161,9 +283,42 @@
     "cylinders_per_active_customer_h1": 1.98,
     "pmuy_change_q1_h1": -1804.0,
     "pmuy_share_of_poor_household_schemes_pct": 95.29,
-    "hose_replacement_rate_pct": 46.03
+    "hose_replacement_rate_pct": 46.03,
+    "pmuy_pcc_change_fy25_fy26": 0.38,
+    "zero_refill_share_fy25_pct": 29.19,
+    "pmuy_growth_fy25_pct": 0.1,
+    "pmuy_cagr_2021_2025_pct": 10.06
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 2.96,
+     "2024-25": 3.36,
+     "2025-26": 3.74,
+     "2021-22": 2.72,
+     "2022-23": 2.91
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 67701.0,
+     "2021-22": 863541.0,
+     "2022-23": 1051029.0,
+     "2023-24": 1280551.0,
+     "2024-25": 1488148.0
+    },
+    "connections_released": {
+     "2021-22": 511073.0,
+     "2022-23": 424243.0,
+     "2023-24": 677955.0,
+     "2024-25": 8138.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 3474326.0,
+     "2022-04-01": 3979854.0,
+     "2023-04-01": 4414806.0,
+     "2024-04-01": 5092071.0,
+     "2025-04-01": 5097344.0,
+     "2025-09-01": 5094699.0
+    }
+   }
   },
   {
    "code": "BR",
@@ -189,7 +344,13 @@
     "bottling_plants": 9.0,
     "bottling_capacity_tmtpa": 1260.0,
     "bsc_done": 7771366.0,
-    "hoses_replaced": 3271822.0
+    "hoses_replaced": 3271822.0,
+    "pmuy_pcc_fy26": 4.6,
+    "pmuy_pcc_fy25": 4.15,
+    "zero_refill_fy25": 1520952.0,
+    "pmuy_connections_2025_04": 11628502.0,
+    "pmuy_connections_2024_04": 11619851.0,
+    "pmuy_connections_2021_04": 8523573.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 51.57,
@@ -201,9 +362,42 @@
     "cylinders_per_active_customer_h1": 2.37,
     "pmuy_change_q1_h1": 845.0,
     "pmuy_share_of_poor_household_schemes_pct": 98.25,
-    "hose_replacement_rate_pct": 42.1
+    "hose_replacement_rate_pct": 42.1,
+    "pmuy_pcc_change_fy25_fy26": 0.45,
+    "zero_refill_share_fy25_pct": 13.08,
+    "pmuy_growth_fy25_pct": 0.07,
+    "pmuy_cagr_2021_2025_pct": 8.08
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.82,
+     "2024-25": 4.15,
+     "2025-26": 4.6,
+     "2021-22": 3.92,
+     "2022-23": 3.64
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 114455.0,
+     "2021-22": 748881.0,
+     "2022-23": 1070552.0,
+     "2023-24": 1394091.0,
+     "2024-25": 1520952.0
+    },
+    "connections_released": {
+     "2021-22": 1613210.0,
+     "2022-23": 639296.0,
+     "2023-24": 885019.0,
+     "2024-25": 9662.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 8523573.0,
+     "2022-04-01": 10094557.0,
+     "2023-04-01": 10733364.0,
+     "2024-04-01": 11619851.0,
+     "2025-04-01": 11628502.0,
+     "2025-09-01": 11625634.0
+    }
+   }
   },
   {
    "code": "CH",
@@ -229,7 +423,13 @@
     "bottling_plants": 0.0,
     "bottling_capacity_tmtpa": 0.0,
     "bsc_done": 127509.0,
-    "hoses_replaced": 29305.0
+    "hoses_replaced": 29305.0,
+    "pmuy_pcc_fy26": 7.17,
+    "pmuy_pcc_fy25": 7.26,
+    "zero_refill_fy25": 43.0,
+    "pmuy_connections_2025_04": 2028.0,
+    "pmuy_connections_2024_04": 2025.0,
+    "pmuy_connections_2021_04": 87.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 0.7,
@@ -241,9 +441,40 @@
     "cylinders_per_active_customer_h1": 4.08,
     "pmuy_change_q1_h1": -1.0,
     "pmuy_share_of_poor_household_schemes_pct": 53.78,
-    "hose_replacement_rate_pct": 22.98
+    "hose_replacement_rate_pct": 22.98,
+    "pmuy_pcc_change_fy25_fy26": -0.09,
+    "zero_refill_share_fy25_pct": 2.12,
+    "pmuy_growth_fy25_pct": 0.15,
+    "pmuy_cagr_2021_2025_pct": 119.73
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.88,
+     "2024-25": 7.26,
+     "2025-26": 7.17,
+     "2021-22": 5.14,
+     "2022-23": 5.8
+    },
+    "zero_refill_beneficiaries": {
+     "2021-22": 12.0,
+     "2022-23": 9.0,
+     "2023-24": 99.0,
+     "2024-25": 43.0
+    },
+    "connections_released": {
+     "2021-22": 5.0,
+     "2022-23": 569.0,
+     "2023-24": 1366.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 87.0,
+     "2022-04-01": 92.0,
+     "2023-04-01": 659.0,
+     "2024-04-01": 2025.0,
+     "2025-04-01": 2028.0,
+     "2025-09-01": 2025.0
+    }
+   }
   },
   {
    "code": "CT",
@@ -269,7 +500,13 @@
     "bottling_plants": 4.0,
     "bottling_capacity_tmtpa": 360.0,
     "bsc_done": 2521193.0,
-    "hoses_replaced": 891364.0
+    "hoses_replaced": 891364.0,
+    "pmuy_pcc_fy26": 2.57,
+    "pmuy_pcc_fy25": 2.39,
+    "zero_refill_fy25": 1232813.0,
+    "pmuy_connections_2025_04": 3801362.0,
+    "pmuy_connections_2024_04": 3785197.0,
+    "pmuy_connections_2021_04": 2988523.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 61.34,
@@ -281,9 +518,42 @@
     "cylinders_per_active_customer_h1": 1.77,
     "pmuy_change_q1_h1": -213.0,
     "pmuy_share_of_poor_household_schemes_pct": 91.57,
-    "hose_replacement_rate_pct": 35.35
+    "hose_replacement_rate_pct": 35.35,
+    "pmuy_pcc_change_fy25_fy26": 0.18,
+    "zero_refill_share_fy25_pct": 32.43,
+    "pmuy_growth_fy25_pct": 0.43,
+    "pmuy_cagr_2021_2025_pct": 6.2
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 1.92,
+     "2024-25": 2.39,
+     "2025-26": 2.57,
+     "2021-22": 1.81,
+     "2022-23": 1.73
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 205484.0,
+     "2021-22": 1079938.0,
+     "2022-23": 1271260.0,
+     "2023-24": 1262743.0,
+     "2024-25": 1232813.0
+    },
+    "connections_released": {
+     "2021-22": 373735.0,
+     "2022-23": 144003.0,
+     "2023-24": 293324.0,
+     "2024-25": 16605.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 2988523.0,
+     "2022-04-01": 3351181.0,
+     "2023-04-01": 3492221.0,
+     "2024-04-01": 3785197.0,
+     "2025-04-01": 3801362.0,
+     "2025-09-01": 3800785.0
+    }
+   }
   },
   {
    "code": "DH",
@@ -309,7 +579,13 @@
     "bottling_plants": 0.0,
     "bottling_capacity_tmtpa": 0.0,
     "bsc_done": 44633.0,
-    "hoses_replaced": 17757.0
+    "hoses_replaced": 17757.0,
+    "pmuy_pcc_fy26": 4.79,
+    "pmuy_pcc_fy25": 4.92,
+    "zero_refill_fy25": 660.0,
+    "pmuy_connections_2025_04": 17791.0,
+    "pmuy_connections_2024_04": 17812.0,
+    "pmuy_connections_2021_04": 15166.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 11.82,
@@ -321,9 +597,42 @@
     "cylinders_per_active_customer_h1": 3.04,
     "pmuy_change_q1_h1": -7.0,
     "pmuy_share_of_poor_household_schemes_pct": 99.02,
-    "hose_replacement_rate_pct": 39.78
+    "hose_replacement_rate_pct": 39.78,
+    "pmuy_pcc_change_fy25_fy26": -0.13,
+    "zero_refill_share_fy25_pct": 3.71,
+    "pmuy_growth_fy25_pct": -0.12,
+    "pmuy_cagr_2021_2025_pct": 4.07
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.92,
+     "2024-25": 4.92,
+     "2025-26": 4.79,
+     "2021-22": 4.34,
+     "2022-23": 4.72
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 46.0,
+     "2021-22": 184.0,
+     "2022-23": 44.0,
+     "2023-24": 449.0,
+     "2024-25": 660.0
+    },
+    "connections_released": {
+     "2021-22": 39.0,
+     "2022-23": 14.0,
+     "2023-24": 2795.0,
+     "2024-25": 2.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 15166.0,
+     "2022-04-01": 15050.0,
+     "2023-04-01": 15033.0,
+     "2024-04-01": 17812.0,
+     "2025-04-01": 17791.0,
+     "2025-09-01": 17742.0
+    }
+   }
   },
   {
    "code": "DL",
@@ -349,7 +658,13 @@
     "bottling_plants": 2.0,
     "bottling_capacity_tmtpa": 480.0,
     "bsc_done": 2411768.0,
-    "hoses_replaced": 1031587.0
+    "hoses_replaced": 1031587.0,
+    "pmuy_pcc_fy26": 7.45,
+    "pmuy_pcc_fy25": 7.57,
+    "zero_refill_fy25": 10294.0,
+    "pmuy_connections_2025_04": 259579.0,
+    "pmuy_connections_2024_04": 256931.0,
+    "pmuy_connections_2021_04": 76190.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 5.38,
@@ -361,9 +676,42 @@
     "cylinders_per_active_customer_h1": 3.62,
     "pmuy_change_q1_h1": -255.0,
     "pmuy_share_of_poor_household_schemes_pct": 59.83,
-    "hose_replacement_rate_pct": 42.77
+    "hose_replacement_rate_pct": 42.77,
+    "pmuy_pcc_change_fy25_fy26": -0.12,
+    "zero_refill_share_fy25_pct": 3.97,
+    "pmuy_growth_fy25_pct": 1.03,
+    "pmuy_cagr_2021_2025_pct": 35.86
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 6.61,
+     "2024-25": 7.57,
+     "2025-26": 7.45,
+     "2021-22": 6.32,
+     "2022-23": 7.83
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 683.0,
+     "2021-22": 4507.0,
+     "2022-23": 5239.0,
+     "2023-24": 10393.0,
+     "2024-25": 10294.0
+    },
+    "connections_released": {
+     "2021-22": 22638.0,
+     "2022-23": 43594.0,
+     "2023-24": 114936.0,
+     "2024-25": 2941.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 76190.0,
+     "2022-04-01": 98756.0,
+     "2023-04-01": 142164.0,
+     "2024-04-01": 256931.0,
+     "2025-04-01": 259579.0,
+     "2025-09-01": 258973.0
+    }
+   }
   },
   {
    "code": "GA",
@@ -389,7 +737,13 @@
     "bottling_plants": 2.0,
     "bottling_capacity_tmtpa": 90.0,
     "bsc_done": 186900.0,
-    "hoses_replaced": 66606.0
+    "hoses_replaced": 66606.0,
+    "pmuy_pcc_fy26": 4.67,
+    "pmuy_pcc_fy25": 4.27,
+    "zero_refill_fy25": 84.0,
+    "pmuy_connections_2025_04": 1955.0,
+    "pmuy_connections_2024_04": 1956.0,
+    "pmuy_connections_2021_04": 1081.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 0.36,
@@ -401,9 +755,40 @@
     "cylinders_per_active_customer_h1": 2.8,
     "pmuy_change_q1_h1": -2.0,
     "pmuy_share_of_poor_household_schemes_pct": 13.6,
-    "hose_replacement_rate_pct": 35.64
+    "hose_replacement_rate_pct": 35.64,
+    "pmuy_pcc_change_fy25_fy26": 0.4,
+    "zero_refill_share_fy25_pct": 4.3,
+    "pmuy_growth_fy25_pct": -0.05,
+    "pmuy_cagr_2021_2025_pct": 15.97
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.93,
+     "2024-25": 4.27,
+     "2025-26": 4.67,
+     "2021-22": 4.62,
+     "2022-23": 4.35
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 11.0,
+     "2021-22": 58.0,
+     "2022-23": 53.0,
+     "2023-24": 72.0,
+     "2024-25": 84.0
+    },
+    "connections_released": {
+     "2022-23": 141.0,
+     "2023-24": 692.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 1081.0,
+     "2022-04-01": 1081.0,
+     "2023-04-01": 1265.0,
+     "2024-04-01": 1956.0,
+     "2025-04-01": 1955.0,
+     "2025-09-01": 1949.0
+    }
+   }
   },
   {
    "code": "GJ",
@@ -429,7 +814,13 @@
     "bottling_plants": 12.0,
     "bottling_capacity_tmtpa": 1140.0,
     "bsc_done": 4080003.0,
-    "hoses_replaced": 1320140.0
+    "hoses_replaced": 1320140.0,
+    "pmuy_pcc_fy26": 5.65,
+    "pmuy_pcc_fy25": 5.31,
+    "zero_refill_fy25": 292156.0,
+    "pmuy_connections_2025_04": 4308245.0,
+    "pmuy_connections_2024_04": 4304694.0,
+    "pmuy_connections_2021_04": 2899233.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 35.72,
@@ -441,9 +832,42 @@
     "cylinders_per_active_customer_h1": 2.89,
     "pmuy_change_q1_h1": -1102.0,
     "pmuy_share_of_poor_household_schemes_pct": 96.92,
-    "hose_replacement_rate_pct": 32.36
+    "hose_replacement_rate_pct": 32.36,
+    "pmuy_pcc_change_fy25_fy26": 0.34,
+    "zero_refill_share_fy25_pct": 6.78,
+    "pmuy_growth_fy25_pct": 0.08,
+    "pmuy_cagr_2021_2025_pct": 10.41
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.76,
+     "2024-25": 5.31,
+     "2025-26": 5.65,
+     "2021-22": 4.49,
+     "2022-23": 4.68
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 27437.0,
+     "2021-22": 249750.0,
+     "2022-23": 244519.0,
+     "2023-24": 345994.0,
+     "2024-25": 292156.0
+    },
+    "connections_released": {
+     "2021-22": 540537.0,
+     "2022-23": 406881.0,
+     "2023-24": 462062.0,
+     "2024-25": 4795.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 2899233.0,
+     "2022-04-01": 3438252.0,
+     "2023-04-01": 3843237.0,
+     "2024-04-01": 4304694.0,
+     "2025-04-01": 4308245.0,
+     "2025-09-01": 4305956.0
+    }
+   }
   },
   {
    "code": "HR",
@@ -469,7 +893,13 @@
     "bottling_plants": 5.0,
     "bottling_capacity_tmtpa": 840.0,
     "bsc_done": 3203794.0,
-    "hoses_replaced": 1552868.0
+    "hoses_replaced": 1552868.0,
+    "pmuy_pcc_fy26": 6.81,
+    "pmuy_pcc_fy25": 6.76,
+    "zero_refill_fy25": 44458.0,
+    "pmuy_connections_2025_04": 1115081.0,
+    "pmuy_connections_2024_04": 1112992.0,
+    "pmuy_connections_2021_04": 726751.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 14.9,
@@ -481,9 +911,42 @@
     "cylinders_per_active_customer_h1": 3.19,
     "pmuy_change_q1_h1": 31.0,
     "pmuy_share_of_poor_household_schemes_pct": 75.94,
-    "hose_replacement_rate_pct": 48.47
+    "hose_replacement_rate_pct": 48.47,
+    "pmuy_pcc_change_fy25_fy26": 0.05,
+    "zero_refill_share_fy25_pct": 3.99,
+    "pmuy_growth_fy25_pct": 0.19,
+    "pmuy_cagr_2021_2025_pct": 11.3
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 6.1,
+     "2024-25": 6.76,
+     "2025-26": 6.81,
+     "2021-22": 5.39,
+     "2022-23": 6.03
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 7916.0,
+     "2021-22": 44614.0,
+     "2022-23": 38539.0,
+     "2023-24": 57640.0,
+     "2024-25": 44458.0
+    },
+    "connections_released": {
+     "2021-22": 13675.0,
+     "2022-23": 29097.0,
+     "2023-24": 345912.0,
+     "2024-25": 2333.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 726751.0,
+     "2022-04-01": 738980.0,
+     "2023-04-01": 767322.0,
+     "2024-04-01": 1112992.0,
+     "2025-04-01": 1115081.0,
+     "2025-09-01": 1113412.0
+    }
+   }
   },
   {
    "code": "HP",
@@ -509,7 +972,13 @@
     "bottling_plants": 2.0,
     "bottling_capacity_tmtpa": 90.0,
     "bsc_done": 866760.0,
-    "hoses_replaced": 261852.0
+    "hoses_replaced": 261852.0,
+    "pmuy_pcc_fy26": 4.34,
+    "pmuy_pcc_fy25": 4.47,
+    "zero_refill_fy25": 14541.0,
+    "pmuy_connections_2025_04": 150692.0,
+    "pmuy_connections_2024_04": 150837.0,
+    "pmuy_connections_2021_04": 135960.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 6.86,
@@ -521,9 +990,42 @@
     "cylinders_per_active_customer_h1": 2.39,
     "pmuy_change_q1_h1": -23.0,
     "pmuy_share_of_poor_household_schemes_pct": 34.81,
-    "hose_replacement_rate_pct": 30.21
+    "hose_replacement_rate_pct": 30.21,
+    "pmuy_pcc_change_fy25_fy26": -0.13,
+    "zero_refill_share_fy25_pct": 9.65,
+    "pmuy_growth_fy25_pct": -0.1,
+    "pmuy_cagr_2021_2025_pct": 2.61
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.08,
+     "2024-25": 4.47,
+     "2025-26": 4.34,
+     "2021-22": 4.08,
+     "2022-23": 4.07
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 167.0,
+     "2021-22": 14779.0,
+     "2022-23": 14522.0,
+     "2023-24": 14450.0,
+     "2024-25": 14541.0
+    },
+    "connections_released": {
+     "2021-22": 2058.0,
+     "2022-23": 2525.0,
+     "2023-24": 10089.0,
+     "2024-25": 54.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 135960.0,
+     "2022-04-01": 138382.0,
+     "2023-04-01": 140822.0,
+     "2024-04-01": 150837.0,
+     "2025-04-01": 150692.0,
+     "2025-09-01": 150514.0
+    }
+   }
   },
   {
    "code": "JK",
@@ -549,7 +1051,13 @@
     "bottling_plants": 3.0,
     "bottling_capacity_tmtpa": 180.0,
     "bsc_done": 1130694.0,
-    "hoses_replaced": 503034.0
+    "hoses_replaced": 503034.0,
+    "pmuy_pcc_fy26": 4.3,
+    "pmuy_pcc_fy25": 4.03,
+    "zero_refill_fy25": 148549.0,
+    "pmuy_connections_2025_04": 1269651.0,
+    "pmuy_connections_2024_04": 1269743.0,
+    "pmuy_connections_2021_04": 1230134.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 37.0,
@@ -561,9 +1069,42 @@
     "cylinders_per_active_customer_h1": 2.16,
     "pmuy_change_q1_h1": -248.0,
     "pmuy_share_of_poor_household_schemes_pct": 95.06,
-    "hose_replacement_rate_pct": 44.49
+    "hose_replacement_rate_pct": 44.49,
+    "pmuy_pcc_change_fy25_fy26": 0.27,
+    "zero_refill_share_fy25_pct": 11.7,
+    "pmuy_growth_fy25_pct": -0.01,
+    "pmuy_cagr_2021_2025_pct": 0.79
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.43,
+     "2024-25": 4.03,
+     "2025-26": 4.3,
+     "2021-22": 2.92,
+     "2022-23": 3.12
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 18637.0,
+     "2021-22": 142560.0,
+     "2022-23": 131341.0,
+     "2023-24": 187121.0,
+     "2024-25": 148549.0
+    },
+    "connections_released": {
+     "2021-22": 9415.0,
+     "2022-23": 7110.0,
+     "2023-24": 25324.0,
+     "2024-25": 367.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 1230134.0,
+     "2022-04-01": 1238847.0,
+     "2023-04-01": 1245438.0,
+     "2024-04-01": 1269743.0,
+     "2025-04-01": 1269651.0,
+     "2025-09-01": 1269261.0
+    }
+   }
   },
   {
    "code": "JH",
@@ -589,7 +1130,13 @@
     "bottling_plants": 5.0,
     "bottling_capacity_tmtpa": 435.0,
     "bsc_done": 2066855.0,
-    "hoses_replaced": 915331.0
+    "hoses_replaced": 915331.0,
+    "pmuy_pcc_fy26": 3.8,
+    "pmuy_pcc_fy25": 3.2,
+    "zero_refill_fy25": 942495.0,
+    "pmuy_connections_2025_04": 3894458.0,
+    "pmuy_connections_2024_04": 3895366.0,
+    "pmuy_connections_2021_04": 3258502.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 59.7,
@@ -601,9 +1148,42 @@
     "cylinders_per_active_customer_h1": 1.99,
     "pmuy_change_q1_h1": -234.0,
     "pmuy_share_of_poor_household_schemes_pct": 94.49,
-    "hose_replacement_rate_pct": 44.29
+    "hose_replacement_rate_pct": 44.29,
+    "pmuy_pcc_change_fy25_fy26": 0.6,
+    "zero_refill_share_fy25_pct": 24.2,
+    "pmuy_growth_fy25_pct": -0.02,
+    "pmuy_cagr_2021_2025_pct": 4.56
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 2.73,
+     "2024-25": 3.2,
+     "2025-26": 3.8,
+     "2021-22": 2.55,
+     "2022-23": 2.51
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 41220.0,
+     "2021-22": 711219.0,
+     "2022-23": 872565.0,
+     "2023-24": 959833.0,
+     "2024-25": 942495.0
+    },
+    "connections_released": {
+     "2021-22": 219486.0,
+     "2022-23": 174072.0,
+     "2023-24": 249411.0,
+     "2024-25": 1559.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 3258502.0,
+     "2022-04-01": 3474963.0,
+     "2023-04-01": 3646220.0,
+     "2024-04-01": 3895366.0,
+     "2025-04-01": 3894458.0,
+     "2025-09-01": 3892955.0
+    }
+   }
   },
   {
    "code": "KA",
@@ -629,7 +1209,13 @@
     "bottling_plants": 12.0,
     "bottling_capacity_tmtpa": 1600.0,
     "bsc_done": 6670791.0,
-    "hoses_replaced": 2637764.0
+    "hoses_replaced": 2637764.0,
+    "pmuy_pcc_fy26": 5.6,
+    "pmuy_pcc_fy25": 5.35,
+    "zero_refill_fy25": 277586.0,
+    "pmuy_connections_2025_04": 4146532.0,
+    "pmuy_connections_2024_04": 4148108.0,
+    "pmuy_connections_2021_04": 3143099.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 22.71,
@@ -641,9 +1227,42 @@
     "cylinders_per_active_customer_h1": 3.0,
     "pmuy_change_q1_h1": -2001.0,
     "pmuy_share_of_poor_household_schemes_pct": 85.31,
-    "hose_replacement_rate_pct": 39.54
+    "hose_replacement_rate_pct": 39.54,
+    "pmuy_pcc_change_fy25_fy26": 0.25,
+    "zero_refill_share_fy25_pct": 6.69,
+    "pmuy_growth_fy25_pct": -0.04,
+    "pmuy_cagr_2021_2025_pct": 7.17
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.76,
+     "2024-25": 5.35,
+     "2025-26": 5.6,
+     "2021-22": 4.53,
+     "2022-23": 4.71
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 14208.0,
+     "2021-22": 158972.0,
+     "2022-23": 201699.0,
+     "2023-24": 290266.0,
+     "2024-25": 277586.0
+    },
+    "connections_released": {
+     "2021-22": 328275.0,
+     "2022-23": 293751.0,
+     "2023-24": 391934.0,
+     "2024-25": 695.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 3143099.0,
+     "2022-04-01": 3466468.0,
+     "2023-04-01": 3757704.0,
+     "2024-04-01": 4148108.0,
+     "2025-04-01": 4146532.0,
+     "2025-09-01": 4141882.0
+    }
+   }
   },
   {
    "code": "KL",
@@ -669,7 +1288,13 @@
     "bottling_plants": 7.0,
     "bottling_capacity_tmtpa": 690.0,
     "bsc_done": 3481757.0,
-    "hoses_replaced": 784229.0
+    "hoses_replaced": 784229.0,
+    "pmuy_pcc_fy26": 4.79,
+    "pmuy_pcc_fy25": 4.4,
+    "zero_refill_fy25": 39509.0,
+    "pmuy_connections_2025_04": 387759.0,
+    "pmuy_connections_2024_04": 387761.0,
+    "pmuy_connections_2021_04": 256136.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 4.09,
@@ -681,9 +1306,42 @@
     "cylinders_per_active_customer_h1": 3.07,
     "pmuy_change_q1_h1": -54.0,
     "pmuy_share_of_poor_household_schemes_pct": 93.48,
-    "hose_replacement_rate_pct": 22.52
+    "hose_replacement_rate_pct": 22.52,
+    "pmuy_pcc_change_fy25_fy26": 0.39,
+    "zero_refill_share_fy25_pct": 10.19,
+    "pmuy_growth_fy25_pct": -0.0,
+    "pmuy_cagr_2021_2025_pct": 10.92
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.99,
+     "2024-25": 4.4,
+     "2025-26": 4.79,
+     "2021-22": 4.13,
+     "2022-23": 4.19
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 710.0,
+     "2021-22": 17391.0,
+     "2022-23": 24203.0,
+     "2023-24": 35730.0,
+     "2024-25": 39509.0
+    },
+    "connections_released": {
+     "2021-22": 44456.0,
+     "2022-23": 40802.0,
+     "2023-24": 46564.0,
+     "2024-25": 97.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 256136.0,
+     "2022-04-01": 300498.0,
+     "2023-04-01": 341187.0,
+     "2024-04-01": 387761.0,
+     "2025-04-01": 387759.0,
+     "2025-09-01": 387466.0
+    }
+   }
   },
   {
    "code": "LA",
@@ -709,7 +1367,13 @@
     "bottling_plants": 1.0,
     "bottling_capacity_tmtpa": 5.0,
     "bsc_done": 22021.0,
-    "hoses_replaced": 9566.0
+    "hoses_replaced": 9566.0,
+    "pmuy_pcc_fy26": 5.32,
+    "pmuy_pcc_fy25": 4.54,
+    "zero_refill_fy25": 752.0,
+    "pmuy_connections_2025_04": 11085.0,
+    "pmuy_connections_2024_04": 11089.0,
+    "pmuy_connections_2021_04": 11072.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 11.08,
@@ -721,9 +1385,41 @@
     "cylinders_per_active_customer_h1": 2.82,
     "pmuy_change_q1_h1": 1.0,
     "pmuy_share_of_poor_household_schemes_pct": 96.49,
-    "hose_replacement_rate_pct": 43.44
+    "hose_replacement_rate_pct": 43.44,
+    "pmuy_pcc_change_fy25_fy26": 0.78,
+    "zero_refill_share_fy25_pct": 6.78,
+    "pmuy_growth_fy25_pct": -0.04,
+    "pmuy_cagr_2021_2025_pct": 0.03
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 2.97,
+     "2024-25": 4.54,
+     "2025-26": 5.32,
+     "2021-22": 3.49,
+     "2022-23": 3.85
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 39.0,
+     "2021-22": 668.0,
+     "2022-23": 439.0,
+     "2023-24": 2311.0,
+     "2024-25": 752.0
+    },
+    "connections_released": {
+     "2021-22": 28.0,
+     "2022-23": 1.0,
+     "2023-24": 2.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 11072.0,
+     "2022-04-01": 11099.0,
+     "2023-04-01": 11090.0,
+     "2024-04-01": 11089.0,
+     "2025-04-01": 11085.0,
+     "2025-09-01": 11080.0
+    }
+   }
   },
   {
    "code": "LD",
@@ -749,7 +1445,13 @@
     "bottling_plants": 0.0,
     "bottling_capacity_tmtpa": 0.0,
     "bsc_done": 645.0,
-    "hoses_replaced": 645.0
+    "hoses_replaced": 645.0,
+    "pmuy_pcc_fy26": 4.26,
+    "pmuy_pcc_fy25": 3.6,
+    "zero_refill_fy25": 22.0,
+    "pmuy_connections_2025_04": 370.0,
+    "pmuy_connections_2024_04": 365.0,
+    "pmuy_connections_2021_04": 292.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 3.7,
@@ -761,9 +1463,41 @@
     "cylinders_per_active_customer_h1": 3.52,
     "pmuy_change_q1_h1": 0.0,
     "pmuy_share_of_poor_household_schemes_pct": 100.0,
-    "hose_replacement_rate_pct": 100.0
+    "hose_replacement_rate_pct": 100.0,
+    "pmuy_pcc_change_fy25_fy26": 0.66,
+    "zero_refill_share_fy25_pct": 5.95,
+    "pmuy_growth_fy25_pct": 1.37,
+    "pmuy_cagr_2021_2025_pct": 6.1
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.82,
+     "2024-25": 3.6,
+     "2025-26": 4.26,
+     "2021-22": 4.05,
+     "2022-23": 3.47
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 2.0,
+     "2021-22": 20.0,
+     "2022-23": 26.0,
+     "2023-24": 24.0,
+     "2024-25": 22.0
+    },
+    "connections_released": {
+     "2021-22": 10.0,
+     "2022-23": 14.0,
+     "2023-24": 61.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 292.0,
+     "2022-04-01": 302.0,
+     "2023-04-01": 309.0,
+     "2024-04-01": 365.0,
+     "2025-04-01": 370.0,
+     "2025-09-01": 370.0
+    }
+   }
   },
   {
    "code": "MP",
@@ -789,7 +1523,13 @@
     "bottling_plants": 11.0,
     "bottling_capacity_tmtpa": 990.0,
     "bsc_done": 6517900.0,
-    "hoses_replaced": 2809598.0
+    "hoses_replaced": 2809598.0,
+    "pmuy_pcc_fy26": 3.81,
+    "pmuy_pcc_fy25": 3.5,
+    "zero_refill_fy25": 1665720.0,
+    "pmuy_connections_2025_04": 8846577.0,
+    "pmuy_connections_2024_04": 8832154.0,
+    "pmuy_connections_2021_04": 7143875.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 51.49,
@@ -801,9 +1541,42 @@
     "cylinders_per_active_customer_h1": 2.13,
     "pmuy_change_q1_h1": -817.0,
     "pmuy_share_of_poor_household_schemes_pct": 94.02,
-    "hose_replacement_rate_pct": 43.11
+    "hose_replacement_rate_pct": 43.11,
+    "pmuy_pcc_change_fy25_fy26": 0.31,
+    "zero_refill_share_fy25_pct": 18.83,
+    "pmuy_growth_fy25_pct": 0.16,
+    "pmuy_cagr_2021_2025_pct": 5.49
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.11,
+     "2024-25": 3.5,
+     "2025-26": 3.81,
+     "2021-22": 2.92,
+     "2022-23": 2.97
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 67820.0,
+     "2021-22": 1029582.0,
+     "2022-23": 1318596.0,
+     "2023-24": 1608366.0,
+     "2024-25": 1665720.0
+    },
+    "connections_released": {
+     "2021-22": 795859.0,
+     "2022-23": 292462.0,
+     "2023-24": 605761.0,
+     "2024-25": 15730.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 7143875.0,
+     "2022-04-01": 7938596.0,
+     "2023-04-01": 8227427.0,
+     "2024-04-01": 8832154.0,
+     "2025-04-01": 8846577.0,
+     "2025-09-01": 8844252.0
+    }
+   }
   },
   {
    "code": "MH",
@@ -829,7 +1602,13 @@
     "bottling_plants": 23.0,
     "bottling_capacity_tmtpa": 2640.0,
     "bsc_done": 10833300.0,
-    "hoses_replaced": 3786834.0
+    "hoses_replaced": 3786834.0,
+    "pmuy_pcc_fy26": 5.45,
+    "pmuy_pcc_fy25": 5.19,
+    "zero_refill_fy25": 340848.0,
+    "pmuy_connections_2025_04": 5217287.0,
+    "pmuy_connections_2024_04": 5215785.0,
+    "pmuy_connections_2021_04": 4419772.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 16.88,
@@ -841,9 +1620,42 @@
     "cylinders_per_active_customer_h1": 2.86,
     "pmuy_change_q1_h1": -1762.0,
     "pmuy_share_of_poor_household_schemes_pct": 91.64,
-    "hose_replacement_rate_pct": 34.96
+    "hose_replacement_rate_pct": 34.96,
+    "pmuy_pcc_change_fy25_fy26": 0.26,
+    "zero_refill_share_fy25_pct": 6.53,
+    "pmuy_growth_fy25_pct": 0.03,
+    "pmuy_cagr_2021_2025_pct": 4.23
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.62,
+     "2024-25": 5.19,
+     "2025-26": 5.45,
+     "2021-22": 4.23,
+     "2022-23": 4.44
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 36273.0,
+     "2021-22": 261311.0,
+     "2022-23": 277828.0,
+     "2023-24": 419240.0,
+     "2024-25": 340848.0
+    },
+    "connections_released": {
+     "2021-22": 281997.0,
+     "2022-23": 194467.0,
+     "2023-24": 327823.0,
+     "2024-25": 3523.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 4419772.0,
+     "2022-04-01": 4698339.0,
+     "2023-04-01": 4890055.0,
+     "2024-04-01": 5215785.0,
+     "2025-04-01": 5217287.0,
+     "2025-09-01": 5212649.0
+    }
+   }
   },
   {
    "code": "MN",
@@ -869,7 +1681,13 @@
     "bottling_plants": 1.0,
     "bottling_capacity_tmtpa": 30.0,
     "bsc_done": 187213.0,
-    "hoses_replaced": 80201.0
+    "hoses_replaced": 80201.0,
+    "pmuy_pcc_fy26": 4.6,
+    "pmuy_pcc_fy25": 4.4,
+    "zero_refill_fy25": 20576.0,
+    "pmuy_connections_2025_04": 224916.0,
+    "pmuy_connections_2024_04": 224999.0,
+    "pmuy_connections_2021_04": 156398.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 32.73,
@@ -881,9 +1699,41 @@
     "cylinders_per_active_customer_h1": 2.31,
     "pmuy_change_q1_h1": -13.0,
     "pmuy_share_of_poor_household_schemes_pct": 99.85,
-    "hose_replacement_rate_pct": 42.84
+    "hose_replacement_rate_pct": 42.84,
+    "pmuy_pcc_change_fy25_fy26": 0.2,
+    "zero_refill_share_fy25_pct": 9.15,
+    "pmuy_growth_fy25_pct": -0.04,
+    "pmuy_cagr_2021_2025_pct": 9.51
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.24,
+     "2024-25": 4.4,
+     "2025-26": 4.6,
+     "2021-22": 5.04,
+     "2022-23": 5.12
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 2237.0,
+     "2021-22": 14204.0,
+     "2022-23": 16777.0,
+     "2023-24": 27925.0,
+     "2024-25": 20576.0
+    },
+    "connections_released": {
+     "2021-22": 22025.0,
+     "2022-23": 23691.0,
+     "2023-24": 22970.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 156398.0,
+     "2022-04-01": 178392.0,
+     "2023-04-01": 202029.0,
+     "2024-04-01": 224999.0,
+     "2025-04-01": 224916.0,
+     "2025-09-01": 224879.0
+    }
+   }
   },
   {
    "code": "ML",
@@ -909,7 +1759,13 @@
     "bottling_plants": 0.0,
     "bottling_capacity_tmtpa": 0.0,
     "bsc_done": 153812.0,
-    "hoses_replaced": 124944.0
+    "hoses_replaced": 124944.0,
+    "pmuy_pcc_fy26": 2.97,
+    "pmuy_pcc_fy25": 2.6,
+    "zero_refill_fy25": 92539.0,
+    "pmuy_connections_2025_04": 317155.0,
+    "pmuy_connections_2024_04": 316624.0,
+    "pmuy_connections_2021_04": 150526.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 61.34,
@@ -921,9 +1777,42 @@
     "cylinders_per_active_customer_h1": 1.95,
     "pmuy_change_q1_h1": -3857.0,
     "pmuy_share_of_poor_household_schemes_pct": 99.85,
-    "hose_replacement_rate_pct": 81.23
+    "hose_replacement_rate_pct": 81.23,
+    "pmuy_pcc_change_fy25_fy26": 0.37,
+    "zero_refill_share_fy25_pct": 29.18,
+    "pmuy_growth_fy25_pct": 0.17,
+    "pmuy_cagr_2021_2025_pct": 20.48
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 2.4,
+     "2024-25": 2.6,
+     "2025-26": 2.97,
+     "2021-22": 2.65,
+     "2022-23": 2.94
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 3539.0,
+     "2021-22": 50338.0,
+     "2022-23": 53686.0,
+     "2023-24": 67288.0,
+     "2024-25": 92539.0
+    },
+    "connections_released": {
+     "2021-22": 22628.0,
+     "2022-23": 41847.0,
+     "2023-24": 101774.0,
+     "2024-25": 1385.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 150526.0,
+     "2022-04-01": 173142.0,
+     "2023-04-01": 214928.0,
+     "2024-04-01": 316624.0,
+     "2025-04-01": 317155.0,
+     "2025-09-01": 316942.0
+    }
+   }
   },
   {
    "code": "MZ",
@@ -949,7 +1838,13 @@
     "bottling_plants": 0.0,
     "bottling_capacity_tmtpa": 0.0,
     "bsc_done": 145142.0,
-    "hoses_replaced": 57865.0
+    "hoses_replaced": 57865.0,
+    "pmuy_pcc_fy26": 5.6,
+    "pmuy_pcc_fy25": 5.37,
+    "zero_refill_fy25": 5804.0,
+    "pmuy_connections_2025_04": 36006.0,
+    "pmuy_connections_2024_04": 36031.0,
+    "pmuy_connections_2021_04": 28122.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 10.97,
@@ -961,9 +1856,42 @@
     "cylinders_per_active_customer_h1": 2.82,
     "pmuy_change_q1_h1": -16.0,
     "pmuy_share_of_poor_household_schemes_pct": 87.06,
-    "hose_replacement_rate_pct": 39.87
+    "hose_replacement_rate_pct": 39.87,
+    "pmuy_pcc_change_fy25_fy26": 0.23,
+    "zero_refill_share_fy25_pct": 16.12,
+    "pmuy_growth_fy25_pct": -0.07,
+    "pmuy_cagr_2021_2025_pct": 6.37
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.7,
+     "2024-25": 5.37,
+     "2025-26": 5.6,
+     "2021-22": 4.8,
+     "2022-23": 4.84
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 44.0,
+     "2021-22": 2672.0,
+     "2022-23": 3037.0,
+     "2023-24": 3962.0,
+     "2024-25": 5804.0
+    },
+    "connections_released": {
+     "2021-22": 1523.0,
+     "2022-23": 3962.0,
+     "2023-24": 2436.0,
+     "2024-25": 22.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 28122.0,
+     "2022-04-01": 29645.0,
+     "2023-04-01": 33595.0,
+     "2024-04-01": 36031.0,
+     "2025-04-01": 36006.0,
+     "2025-09-01": 35985.0
+    }
+   }
   },
   {
    "code": "NL",
@@ -989,7 +1917,13 @@
     "bottling_plants": 1.0,
     "bottling_capacity_tmtpa": 22.0,
     "bsc_done": 129759.0,
-    "hoses_replaced": 59538.0
+    "hoses_replaced": 59538.0,
+    "pmuy_pcc_fy26": 4.41,
+    "pmuy_pcc_fy25": 3.97,
+    "zero_refill_fy25": 24140.0,
+    "pmuy_connections_2025_04": 122138.0,
+    "pmuy_connections_2024_04": 122199.0,
+    "pmuy_connections_2021_04": 54096.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 33.88,
@@ -1001,9 +1935,42 @@
     "cylinders_per_active_customer_h1": 2.42,
     "pmuy_change_q1_h1": -135.0,
     "pmuy_share_of_poor_household_schemes_pct": 100.0,
-    "hose_replacement_rate_pct": 45.88
+    "hose_replacement_rate_pct": 45.88,
+    "pmuy_pcc_change_fy25_fy26": 0.44,
+    "zero_refill_share_fy25_pct": 19.76,
+    "pmuy_growth_fy25_pct": -0.05,
+    "pmuy_cagr_2021_2025_pct": 22.58
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.23,
+     "2024-25": 3.97,
+     "2025-26": 4.41,
+     "2021-22": 3.46,
+     "2022-23": 3.49
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 160.0,
+     "2021-22": 11696.0,
+     "2022-23": 16164.0,
+     "2023-24": 19909.0,
+     "2024-25": 24140.0
+    },
+    "connections_released": {
+     "2021-22": 21977.0,
+     "2022-23": 14956.0,
+     "2023-24": 30324.0,
+     "2024-25": 68.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 54096.0,
+     "2022-04-01": 77111.0,
+     "2023-04-01": 91807.0,
+     "2024-04-01": 122199.0,
+     "2025-04-01": 122138.0,
+     "2025-09-01": 122047.0
+    }
+   }
   },
   {
    "code": "OD",
@@ -1029,7 +1996,13 @@
     "bottling_plants": 7.0,
     "bottling_capacity_tmtpa": 510.0,
     "bsc_done": 3950362.0,
-    "hoses_replaced": 1420811.0
+    "hoses_replaced": 1420811.0,
+    "pmuy_pcc_fy26": 4.44,
+    "pmuy_pcc_fy25": 4.03,
+    "zero_refill_fy25": 834455.0,
+    "pmuy_connections_2025_04": 5549146.0,
+    "pmuy_connections_2024_04": 5547343.0,
+    "pmuy_connections_2021_04": 4736666.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 56.01,
@@ -1041,9 +2014,42 @@
     "cylinders_per_active_customer_h1": 2.15,
     "pmuy_change_q1_h1": -461.0,
     "pmuy_share_of_poor_household_schemes_pct": 90.24,
-    "hose_replacement_rate_pct": 35.97
+    "hose_replacement_rate_pct": 35.97,
+    "pmuy_pcc_change_fy25_fy26": 0.41,
+    "zero_refill_share_fy25_pct": 15.04,
+    "pmuy_growth_fy25_pct": 0.03,
+    "pmuy_cagr_2021_2025_pct": 4.04
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.46,
+     "2024-25": 4.03,
+     "2025-26": 4.44,
+     "2021-22": 3.02,
+     "2022-23": 3.1
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 36865.0,
+     "2021-22": 646511.0,
+     "2022-23": 814363.0,
+     "2023-24": 929890.0,
+     "2024-25": 834455.0
+    },
+    "connections_released": {
+     "2021-22": 455549.0,
+     "2022-23": 137729.0,
+     "2023-24": 226972.0,
+     "2024-25": 2798.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 4736666.0,
+     "2022-04-01": 5188279.0,
+     "2023-04-01": 5319685.0,
+     "2024-04-01": 5547343.0,
+     "2025-04-01": 5549146.0,
+     "2025-09-01": 5547370.0
+    }
+   }
   },
   {
    "code": "PY",
@@ -1069,7 +2075,13 @@
     "bottling_plants": 1.0,
     "bottling_capacity_tmtpa": 60.0,
     "bsc_done": 135850.0,
-    "hoses_replaced": 58706.0
+    "hoses_replaced": 58706.0,
+    "pmuy_pcc_fy26": 7.05,
+    "pmuy_pcc_fy25": 6.91,
+    "zero_refill_fy25": 1004.0,
+    "pmuy_connections_2025_04": 19389.0,
+    "pmuy_connections_2024_04": 19322.0,
+    "pmuy_connections_2021_04": 13568.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 5.12,
@@ -1081,9 +2093,42 @@
     "cylinders_per_active_customer_h1": 3.2,
     "pmuy_change_q1_h1": 16.0,
     "pmuy_share_of_poor_household_schemes_pct": 18.71,
-    "hose_replacement_rate_pct": 43.21
+    "hose_replacement_rate_pct": 43.21,
+    "pmuy_pcc_change_fy25_fy26": 0.14,
+    "zero_refill_share_fy25_pct": 5.18,
+    "pmuy_growth_fy25_pct": 0.35,
+    "pmuy_cagr_2021_2025_pct": 9.34
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 6.25,
+     "2024-25": 6.91,
+     "2025-26": 7.05,
+     "2021-22": 6.14,
+     "2022-23": 5.95
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 5.0,
+     "2021-22": 485.0,
+     "2022-23": 509.0,
+     "2023-24": 1029.0,
+     "2024-25": 1004.0
+    },
+    "connections_released": {
+     "2021-22": 655.0,
+     "2022-23": 616.0,
+     "2023-24": 4485.0,
+     "2024-25": 20.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 13568.0,
+     "2022-04-01": 14218.0,
+     "2023-04-01": 14833.0,
+     "2024-04-01": 19322.0,
+     "2025-04-01": 19389.0,
+     "2025-09-01": 19408.0
+    }
+   }
   },
   {
    "code": "PB",
@@ -1109,7 +2154,13 @@
     "bottling_plants": 8.0,
     "bottling_capacity_tmtpa": 960.0,
     "bsc_done": 4012938.0,
-    "hoses_replaced": 1195548.0
+    "hoses_replaced": 1195548.0,
+    "pmuy_pcc_fy26": 5.54,
+    "pmuy_pcc_fy25": 5.63,
+    "zero_refill_fy25": 121114.0,
+    "pmuy_connections_2025_04": 1359256.0,
+    "pmuy_connections_2024_04": 1359705.0,
+    "pmuy_connections_2021_04": 1219883.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 14.51,
@@ -1121,9 +2172,42 @@
     "cylinders_per_active_customer_h1": 2.96,
     "pmuy_change_q1_h1": -91.0,
     "pmuy_share_of_poor_household_schemes_pct": 90.57,
-    "hose_replacement_rate_pct": 29.79
+    "hose_replacement_rate_pct": 29.79,
+    "pmuy_pcc_change_fy25_fy26": -0.09,
+    "zero_refill_share_fy25_pct": 8.91,
+    "pmuy_growth_fy25_pct": -0.03,
+    "pmuy_cagr_2021_2025_pct": 2.74
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 5.52,
+     "2024-25": 5.63,
+     "2025-26": 5.54,
+     "2021-22": 4.96,
+     "2022-23": 5.23
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 9754.0,
+     "2021-22": 73458.0,
+     "2022-23": 90233.0,
+     "2023-24": 93622.0,
+     "2024-25": 121114.0
+    },
+    "connections_released": {
+     "2021-22": 17132.0,
+     "2022-23": 48514.0,
+     "2023-24": 75928.0,
+     "2024-25": 53.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 1219883.0,
+     "2022-04-01": 1235939.0,
+     "2023-04-01": 1283976.0,
+     "2024-04-01": 1359705.0,
+     "2025-04-01": 1359256.0,
+     "2025-09-01": 1357645.0
+    }
+   }
   },
   {
    "code": "RJ",
@@ -1149,7 +2233,13 @@
     "bottling_plants": 12.0,
     "bottling_capacity_tmtpa": 1170.0,
     "bsc_done": 7012067.0,
-    "hoses_replaced": 3139662.0
+    "hoses_replaced": 3139662.0,
+    "pmuy_pcc_fy26": 5.13,
+    "pmuy_pcc_fy25": 4.93,
+    "zero_refill_fy25": 646146.0,
+    "pmuy_connections_2025_04": 7381006.0,
+    "pmuy_connections_2024_04": 7377084.0,
+    "pmuy_connections_2021_04": 6359564.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 40.87,
@@ -1161,9 +2251,42 @@
     "cylinders_per_active_customer_h1": 2.48,
     "pmuy_change_q1_h1": -1305.0,
     "pmuy_share_of_poor_household_schemes_pct": 94.86,
-    "hose_replacement_rate_pct": 44.78
+    "hose_replacement_rate_pct": 44.78,
+    "pmuy_pcc_change_fy25_fy26": 0.2,
+    "zero_refill_share_fy25_pct": 8.75,
+    "pmuy_growth_fy25_pct": 0.05,
+    "pmuy_cagr_2021_2025_pct": 3.79
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.45,
+     "2024-25": 4.93,
+     "2025-26": 5.13,
+     "2021-22": 4.12,
+     "2022-23": 4.38
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 50869.0,
+     "2021-22": 332010.0,
+     "2022-23": 329397.0,
+     "2023-24": 559606.0,
+     "2024-25": 646146.0
+    },
+    "connections_released": {
+     "2021-22": 264503.0,
+     "2022-23": 310247.0,
+     "2023-24": 451692.0,
+     "2024-25": 7030.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 6359564.0,
+     "2022-04-01": 6620356.0,
+     "2023-04-01": 6927163.0,
+     "2024-04-01": 7377084.0,
+     "2025-04-01": 7381006.0,
+     "2025-09-01": 7376637.0
+    }
+   }
   },
   {
    "code": "SK",
@@ -1189,7 +2312,13 @@
     "bottling_plants": 1.0,
     "bottling_capacity_tmtpa": 11.0,
     "bsc_done": 55248.0,
-    "hoses_replaced": 19231.0
+    "hoses_replaced": 19231.0,
+    "pmuy_pcc_fy26": 5.27,
+    "pmuy_pcc_fy25": 4.77,
+    "zero_refill_fy25": 3131.0,
+    "pmuy_connections_2025_04": 19872.0,
+    "pmuy_connections_2024_04": 19911.0,
+    "pmuy_connections_2021_04": 8752.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 10.58,
@@ -1201,9 +2330,41 @@
     "cylinders_per_active_customer_h1": 2.85,
     "pmuy_change_q1_h1": 0.0,
     "pmuy_share_of_poor_household_schemes_pct": 34.78,
-    "hose_replacement_rate_pct": 34.81
+    "hose_replacement_rate_pct": 34.81,
+    "pmuy_pcc_change_fy25_fy26": 0.5,
+    "zero_refill_share_fy25_pct": 15.76,
+    "pmuy_growth_fy25_pct": -0.2,
+    "pmuy_cagr_2021_2025_pct": 22.75
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.62,
+     "2024-25": 4.77,
+     "2025-26": 5.27,
+     "2021-22": 3.46,
+     "2022-23": 3.61
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 12.0,
+     "2021-22": 2640.0,
+     "2022-23": 2763.0,
+     "2023-24": 1870.0,
+     "2024-25": 3131.0
+    },
+    "connections_released": {
+     "2021-22": 3707.0,
+     "2022-23": 1341.0,
+     "2023-24": 6116.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 8752.0,
+     "2022-04-01": 12457.0,
+     "2023-04-01": 13795.0,
+     "2024-04-01": 19911.0,
+     "2025-04-01": 19872.0,
+     "2025-09-01": 19867.0
+    }
+   }
   },
   {
    "code": "TN",
@@ -1229,7 +2390,13 @@
     "bottling_plants": 19.0,
     "bottling_capacity_tmtpa": 1830.0,
     "bsc_done": 8243617.0,
-    "hoses_replaced": 4104190.0
+    "hoses_replaced": 4104190.0,
+    "pmuy_pcc_fy26": 5.08,
+    "pmuy_pcc_fy25": 4.81,
+    "zero_refill_fy25": 391044.0,
+    "pmuy_connections_2025_04": 4099805.0,
+    "pmuy_connections_2024_04": 4101978.0,
+    "pmuy_connections_2021_04": 3237695.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 17.74,
@@ -1241,9 +2408,42 @@
     "cylinders_per_active_customer_h1": 2.83,
     "pmuy_change_q1_h1": -897.0,
     "pmuy_share_of_poor_household_schemes_pct": 54.45,
-    "hose_replacement_rate_pct": 49.79
+    "hose_replacement_rate_pct": 49.79,
+    "pmuy_pcc_change_fy25_fy26": 0.27,
+    "zero_refill_share_fy25_pct": 9.54,
+    "pmuy_growth_fy25_pct": -0.05,
+    "pmuy_cagr_2021_2025_pct": 6.08
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.38,
+     "2024-25": 4.81,
+     "2025-26": 5.08,
+     "2021-22": 4.12,
+     "2022-23": 4.28
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 19337.0,
+     "2021-22": 304694.0,
+     "2022-23": 269965.0,
+     "2023-24": 352734.0,
+     "2024-25": 391044.0
+    },
+    "connections_released": {
+     "2021-22": 214225.0,
+     "2022-23": 257068.0,
+     "2023-24": 397716.0,
+     "2024-25": 1849.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 3237695.0,
+     "2022-04-01": 3450256.0,
+     "2023-04-01": 3704058.0,
+     "2024-04-01": 4101978.0,
+     "2025-04-01": 4099805.0,
+     "2025-09-01": 4096816.0
+    }
+   }
   },
   {
    "code": "TG",
@@ -1269,7 +2469,13 @@
     "bottling_plants": 5.0,
     "bottling_capacity_tmtpa": 795.0,
     "bsc_done": 4865641.0,
-    "hoses_replaced": 2113208.0
+    "hoses_replaced": 2113208.0,
+    "pmuy_pcc_fy26": 3.72,
+    "pmuy_pcc_fy25": 3.67,
+    "zero_refill_fy25": 138890.0,
+    "pmuy_connections_2025_04": 1184171.0,
+    "pmuy_connections_2024_04": 1185624.0,
+    "pmuy_connections_2021_04": 1071393.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 10.03,
@@ -1281,9 +2487,42 @@
     "cylinders_per_active_customer_h1": 2.61,
     "pmuy_change_q1_h1": -237.0,
     "pmuy_share_of_poor_household_schemes_pct": 26.67,
-    "hose_replacement_rate_pct": 43.43
+    "hose_replacement_rate_pct": 43.43,
+    "pmuy_pcc_change_fy25_fy26": 0.05,
+    "zero_refill_share_fy25_pct": 11.73,
+    "pmuy_growth_fy25_pct": -0.12,
+    "pmuy_cagr_2021_2025_pct": 2.53
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.47,
+     "2024-25": 3.67,
+     "2025-26": 3.72,
+     "2021-22": 3.47,
+     "2022-23": 3.62
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 2836.0,
+     "2021-22": 104256.0,
+     "2022-23": 73935.0,
+     "2023-24": 132982.0,
+     "2024-25": 138890.0
+    },
+    "connections_released": {
+     "2021-22": 40198.0,
+     "2022-23": 41845.0,
+     "2023-24": 32890.0,
+     "2024-25": 336.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 1071393.0,
+     "2022-04-01": 1111322.0,
+     "2023-04-01": 1152850.0,
+     "2024-04-01": 1185624.0,
+     "2025-04-01": 1184171.0,
+     "2025-09-01": 1182783.0
+    }
+   }
   },
   {
    "code": "TR",
@@ -1309,7 +2548,13 @@
     "bottling_plants": 1.0,
     "bottling_capacity_tmtpa": 60.0,
     "bsc_done": 323086.0,
-    "hoses_replaced": 111533.0
+    "hoses_replaced": 111533.0,
+    "pmuy_pcc_fy26": 3.71,
+    "pmuy_pcc_fy25": 3.2,
+    "zero_refill_fy25": 130407.0,
+    "pmuy_connections_2025_04": 316411.0,
+    "pmuy_connections_2024_04": 315462.0,
+    "pmuy_connections_2021_04": 271530.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 38.35,
@@ -1321,9 +2566,42 @@
     "cylinders_per_active_customer_h1": 2.53,
     "pmuy_change_q1_h1": -3.0,
     "pmuy_share_of_poor_household_schemes_pct": 99.28,
-    "hose_replacement_rate_pct": 34.52
+    "hose_replacement_rate_pct": 34.52,
+    "pmuy_pcc_change_fy25_fy26": 0.51,
+    "zero_refill_share_fy25_pct": 41.21,
+    "pmuy_growth_fy25_pct": 0.3,
+    "pmuy_cagr_2021_2025_pct": 3.9
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 2.67,
+     "2024-25": 3.2,
+     "2025-26": 3.71,
+     "2021-22": 2.68,
+     "2022-23": 2.66
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 20195.0,
+     "2021-22": 98602.0,
+     "2022-23": 105116.0,
+     "2023-24": 121223.0,
+     "2024-25": 130407.0
+    },
+    "connections_released": {
+     "2021-22": 5827.0,
+     "2022-23": 11673.0,
+     "2023-24": 31959.0,
+     "2024-25": 1060.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 271530.0,
+     "2022-04-01": 271904.0,
+     "2023-04-01": 283503.0,
+     "2024-04-01": 315462.0,
+     "2025-04-01": 316411.0,
+     "2025-09-01": 316367.0
+    }
+   }
   },
   {
    "code": "UP",
@@ -1349,7 +2627,13 @@
     "bottling_plants": 29.0,
     "bottling_capacity_tmtpa": 3225.0,
     "bsc_done": 18766579.0,
-    "hoses_replaced": 6424541.0
+    "hoses_replaced": 6424541.0,
+    "pmuy_pcc_fy26": 5.43,
+    "pmuy_pcc_fy25": 5.08,
+    "zero_refill_fy25": 1827825.0,
+    "pmuy_connections_2025_04": 18593754.0,
+    "pmuy_connections_2024_04": 18592478.0,
+    "pmuy_connections_2021_04": 14733034.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 39.22,
@@ -1361,9 +2645,42 @@
     "cylinders_per_active_customer_h1": 2.65,
     "pmuy_change_q1_h1": -1711.0,
     "pmuy_share_of_poor_household_schemes_pct": 95.49,
-    "hose_replacement_rate_pct": 34.23
+    "hose_replacement_rate_pct": 34.23,
+    "pmuy_pcc_change_fy25_fy26": 0.35,
+    "zero_refill_share_fy25_pct": 9.83,
+    "pmuy_growth_fy25_pct": 0.01,
+    "pmuy_cagr_2021_2025_pct": 5.99
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.56,
+     "2024-25": 5.08,
+     "2025-26": 5.43,
+     "2021-22": 4.14,
+     "2022-23": 4.06
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 209511.0,
+     "2021-22": 1204963.0,
+     "2022-23": 1681620.0,
+     "2023-24": 1521472.0,
+     "2024-25": 1827825.0
+    },
+    "connections_released": {
+     "2021-22": 2000914.0,
+     "2022-23": 798372.0,
+     "2023-24": 1090440.0,
+     "2024-25": 5861.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 14733034.0,
+     "2022-04-01": 16718454.0,
+     "2023-04-01": 17503067.0,
+     "2024-04-01": 18592478.0,
+     "2025-04-01": 18593754.0,
+     "2025-09-01": 18583589.0
+    }
+   }
   },
   {
    "code": "UT",
@@ -1389,7 +2706,13 @@
     "bottling_plants": 4.0,
     "bottling_capacity_tmtpa": 240.0,
     "bsc_done": 1201945.0,
-    "hoses_replaced": 437940.0
+    "hoses_replaced": 437940.0,
+    "pmuy_pcc_fy26": 5.22,
+    "pmuy_pcc_fy25": 5.04,
+    "zero_refill_fy25": 64325.0,
+    "pmuy_connections_2025_04": 530076.0,
+    "pmuy_connections_2024_04": 530167.0,
+    "pmuy_connections_2021_04": 403234.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 16.86,
@@ -1401,9 +2724,42 @@
     "cylinders_per_active_customer_h1": 3.04,
     "pmuy_change_q1_h1": -120.0,
     "pmuy_share_of_poor_household_schemes_pct": 94.49,
-    "hose_replacement_rate_pct": 36.44
+    "hose_replacement_rate_pct": 36.44,
+    "pmuy_pcc_change_fy25_fy26": 0.18,
+    "zero_refill_share_fy25_pct": 12.14,
+    "pmuy_growth_fy25_pct": -0.02,
+    "pmuy_cagr_2021_2025_pct": 7.08
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 4.88,
+     "2024-25": 5.04,
+     "2025-26": 5.22,
+     "2021-22": 4.77,
+     "2022-23": 4.74
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 3048.0,
+     "2021-22": 34264.0,
+     "2022-23": 44203.0,
+     "2023-24": 58421.0,
+     "2024-25": 64325.0
+    },
+    "connections_released": {
+     "2021-22": 46778.0,
+     "2022-23": 48157.0,
+     "2023-24": 33756.0,
+     "2024-25": 151.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 403234.0,
+     "2022-04-01": 449877.0,
+     "2023-04-01": 496450.0,
+     "2024-04-01": 530167.0,
+     "2025-04-01": 530076.0,
+     "2025-09-01": 529457.0
+    }
+   }
   },
   {
    "code": "WB",
@@ -1429,7 +2785,13 @@
     "bottling_plants": 12.0,
     "bottling_capacity_tmtpa": 1750.0,
     "bsc_done": 10987361.0,
-    "hoses_replaced": 3276796.0
+    "hoses_replaced": 3276796.0,
+    "pmuy_pcc_fy26": 5.16,
+    "pmuy_pcc_fy25": 4.78,
+    "zero_refill_fy25": 2087818.0,
+    "pmuy_connections_2025_04": 12374688.0,
+    "pmuy_connections_2024_04": 12376395.0,
+    "pmuy_connections_2021_04": 8839050.0
    },
    "calculated": {
     "pmuy_share_of_active_pct": 45.75,
@@ -1441,9 +2803,42 @@
     "cylinders_per_active_customer_h1": 2.54,
     "pmuy_change_q1_h1": -957.0,
     "pmuy_share_of_poor_household_schemes_pct": 98.73,
-    "hose_replacement_rate_pct": 29.82
+    "hose_replacement_rate_pct": 29.82,
+    "pmuy_pcc_change_fy25_fy26": 0.38,
+    "zero_refill_share_fy25_pct": 16.87,
+    "pmuy_growth_fy25_pct": -0.01,
+    "pmuy_cagr_2021_2025_pct": 8.78
    },
-   "refills": {}
+   "refills": {
+    "pcc": {
+     "2023-24": 3.9,
+     "2024-25": 4.78,
+     "2025-26": 5.16,
+     "2021-22": 3.49,
+     "2022-23": 3.47
+    },
+    "zero_refill_beneficiaries": {
+     "2020-21": 91222.0,
+     "2021-22": 930385.0,
+     "2022-23": 1819143.0,
+     "2023-24": 2175329.0,
+     "2024-25": 2087818.0
+    },
+    "connections_released": {
+     "2021-22": 2096373.0,
+     "2022-23": 1469708.0,
+     "2023-24": 6107.0,
+     "2024-25": 2108.0
+    },
+    "pmuy_connections_as_on": {
+     "2021-04-01": 8839050.0,
+     "2022-04-01": 10908400.0,
+     "2023-04-01": 12372225.0,
+     "2024-04-01": 12376395.0,
+     "2025-04-01": 12374688.0,
+     "2025-09-01": 12371742.0
+    }
+   }
   }
  ],
  "regions": [

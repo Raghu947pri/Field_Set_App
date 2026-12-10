@@ -1,0 +1,2060 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Refilling of LPG Cylinders" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=1696712" /><meta property="og:description" content="In order to provide clean cooking fuel to poor households, the Government had launched “Pradhan Mantri Ujjwala Yojana”(PMUY) scheme to provide 5 Crore deposit-free LPG connections, which were subseque" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="ubhwvbyxibyjq2y2y7ha-f-bc9c45621-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":21,"ak.ipv":4,"ak.proto":"h2","ak.rid":"f5a8ae1","ak.r":41993,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":32768,"ak.gh":"23.52.43.152","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1796917198","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==OizXJ7H5YoM9l11eWY/1+tZoOb7ggczdEOlLrebNtiADhwobVyYMciBkBsYKoxJBYxjEkVp7xyLsQG6tXk/UXq/hNoe9qxGSJ8BritHZlPvo22DPY/80/JRM3q5wE3fo2XO0QBqqfwvQJw1oGfvHLE4DaFiuyKGz9riRUs47ezMAbDcN2ep2kRKEUwlvT6jdYXXIUsb82sCIDZDXliszX4XkTY8ScNBUT07yQaemaM3WZdAHsnbObSrARRDixdjWqgPww3xxuYe4Z+KKVDC5NebQOIkpVClmQC5UnepXK4g6fuC+OFz76EGDm1VuB2sebBFZ9pkDl4noKzKB0ndHexie5UuBum9uhoP5o1gakAriK4vE4J9/baWQhjNONiKLdgQtoDLYmffeFyCrqnBV38fBLrhtMnSTVaRlWk/6U70=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=1696712&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="S68CdS08w238tmZiRcSbaL1sRbbPW5AtDyAI5hc0en7XOjbAozjqhOmnAk7iQURpQfqPAhO2MIiaCakAjQ/6qPIcDdH7F/WbeiCafHMwX9LtleYjC6Ywgn/ZkW/12mpY9Q7hpCjJ4UAG5hMgngHsIvEDEJj5axvieQkZS+AyixycvFoOIGg4GtdofcnT7q7sUUJtxwjGeGU5jZQjSHJ09o2i2oxWcW4oNVDGa5NxAZ02P4iMC94YfHyjmxMiLYUO0QPmA4QTKmWE9NQ5jQyhaXYORYY=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="1696712" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Petroleum & Natural Gas
+                </div>
+                <div id="lg_g">
+                </div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Refilling of LPG Cylinders
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"></span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              10 FEB 2021 1:24PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:justify"><span style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">In order to provide clean cooking fuel to poor households, t</span><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">he Government had launched &ldquo;Pradhan Mantri Ujjwala Yojana&rdquo;(PMUY) scheme to provide 5 Crore deposit-free LPG connections, which were subsequently increased to 8 Crore. The target of Scheme has already been achieved in September, 2019.</span><strong> </strong><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Implementation of PMUY has resulted increase in national LPG coverage to from 61.9 % as on 01.04.2016 to 99.5% as on 01.01.2021. </span><span style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">As on 01.01.2021, total number of LPG consumers is 28.74 crore.&nbsp; State/UT details are at </span><strong>Annexure. </strong><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Further, in budget announcement made on 1<sup>st</sup> February, 2021, the Finance Minister has announced to provide 1 crore more LPG connections under PMUY.</span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Further, Oil Marketing Companies have commissioned 7208 LPG distributorships from 01.04.2016 to 01.01.2021 to meet the increased demand of LPG consumers. As on 01.01.2021, there are 199 LPG bottling plants running across the country. Generally, OMCs endeavour to make delivery of refill within 48 hours after the booking of the refills. The prices of petroleum products including LPG in the country are linked to the prices of respective products in the international market. </span></span></span></p>
+
+<p style="text-align:right"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u><span style="color:black">Annexure</span></u></strong></span></span></p>
+
+<table border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" class="Table" style="border-collapse:collapse">
+	<tbody>
+		<tr>
+			<td colspan="2" style="width:485.2pt">
+			<p style="text-align:right"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Fig. in Lakh</strong></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>STATE/UT</strong></span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Domestic LPG Customers</strong></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">CHANDIGARH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">2.81</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">DELHI</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">50.23</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">HARYANA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">71.38</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">HIMACHAL PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">20.32</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">UT of J &amp; K</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">32.20</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">UT of LADAKH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">0.83</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">PUNJAB</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">87.87</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">RAJASTHAN</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">166.32</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">UTTAR PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">419.84</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">UTTARAKHAND</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">27.56</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ANDAMAN &amp; NICOBAR</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">1.16</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ARUNACHAL PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">2.80</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ASSAM</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">73.18</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">BIHAR</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">184.76</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">JHARKHAND</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">57.39</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MANIPUR</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">5.86</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MEGHALAYA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">3.29</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MIZORAM</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">3.14</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">NAGALAND</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">2.78</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ODISHA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">88.30</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">SIKKIM</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">1.56</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">TRIPURA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">7.53</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">WEST BENGAL</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">226.83</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">CHATTISGARH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">52.97</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">DADRA &amp; NAGAR HAVELI</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">0.94</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">DAMAN &amp; DIU</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">0.68</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">GOA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">5.15</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">GUJARAT</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">108.27</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MADHYA PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">153.02</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MAHARASHTRA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">285.15</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ANDHRA PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">141.88</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">KARNATAKA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">165.65</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">KERALA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">90.36</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">LAKSHADWEEP</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">0.10</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">PUDUCHERRY</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">3.79</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">TAMILNADU</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">215.38</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">TELANGANA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">112.86</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>ALL INDIA</strong></span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>2874.1</strong></span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align:right">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">This information was given by the Union Minister for Petroleum and Natural Gas&nbsp;Shri Dharmendra Pradhan in a written reply in the Rajya Sabha today.</span></span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">****</span></span></p>
+
+<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>YKB/SK</strong></span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 1696712)</span>
+                <span id="lblViews">Visitor Counter : 805</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1696731' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1696737' target="_blank">
+                            Manipuri </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1696963' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1696941' target="_blank">
+                            Odia </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1696712"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1696712"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1696712"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1696712"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1696712"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Petroleum & Natural Gas
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Refilling of LPG Cylinders
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          10 FEB 2021 1:24PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:justify"><span style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">In order to provide clean cooking fuel to poor households, t</span><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">he Government had launched &ldquo;Pradhan Mantri Ujjwala Yojana&rdquo;(PMUY) scheme to provide 5 Crore deposit-free LPG connections, which were subsequently increased to 8 Crore. The target of Scheme has already been achieved in September, 2019.</span><strong> </strong><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Implementation of PMUY has resulted increase in national LPG coverage to from 61.9 % as on 01.04.2016 to 99.5% as on 01.01.2021. </span><span style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">As on 01.01.2021, total number of LPG consumers is 28.74 crore.&nbsp; State/UT details are at </span><strong>Annexure. </strong><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Further, in budget announcement made on 1<sup>st</sup> February, 2021, the Finance Minister has announced to provide 1 crore more LPG connections under PMUY.</span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Further, Oil Marketing Companies have commissioned 7208 LPG distributorships from 01.04.2016 to 01.01.2021 to meet the increased demand of LPG consumers. As on 01.01.2021, there are 199 LPG bottling plants running across the country. Generally, OMCs endeavour to make delivery of refill within 48 hours after the booking of the refills. The prices of petroleum products including LPG in the country are linked to the prices of respective products in the international market. </span></span></span></p>
+
+<p style="text-align:right"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u><span style="color:black">Annexure</span></u></strong></span></span></p>
+
+<table border="1" bordercolor="#ccc" cellpadding="5" cellspacing="0" class="Table" style="border-collapse:collapse">
+	<tbody>
+		<tr>
+			<td colspan="2" style="width:485.2pt">
+			<p style="text-align:right"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Fig. in Lakh</strong></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>STATE/UT</strong></span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Domestic LPG Customers</strong></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">CHANDIGARH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">2.81</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">DELHI</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">50.23</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">HARYANA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">71.38</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">HIMACHAL PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">20.32</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">UT of J &amp; K</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">32.20</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">UT of LADAKH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">0.83</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">PUNJAB</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">87.87</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">RAJASTHAN</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">166.32</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">UTTAR PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">419.84</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">UTTARAKHAND</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">27.56</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ANDAMAN &amp; NICOBAR</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">1.16</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ARUNACHAL PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">2.80</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ASSAM</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">73.18</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">BIHAR</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">184.76</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">JHARKHAND</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">57.39</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MANIPUR</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">5.86</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MEGHALAYA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">3.29</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MIZORAM</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">3.14</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">NAGALAND</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">2.78</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ODISHA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">88.30</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">SIKKIM</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">1.56</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">TRIPURA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">7.53</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">WEST BENGAL</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">226.83</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">CHATTISGARH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">52.97</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">DADRA &amp; NAGAR HAVELI</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">0.94</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">DAMAN &amp; DIU</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">0.68</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">GOA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">5.15</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">GUJARAT</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">108.27</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MADHYA PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">153.02</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MAHARASHTRA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">285.15</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">ANDHRA PRADESH</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">141.88</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">KARNATAKA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">165.65</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">KERALA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">90.36</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">LAKSHADWEEP</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">0.10</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">PUDUCHERRY</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">3.79</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">TAMILNADU</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">215.38</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">TELANGANA</span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">112.86</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:298.45pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>ALL INDIA</strong></span></span></p>
+			</td>
+			<td style="width:186.75pt">
+			<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>2874.1</strong></span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align:right">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">This information was given by the Union Minister for Petroleum and Natural Gas&nbsp;Shri Dharmendra Pradhan in a written reply in the Rajya Sabha today.</span></span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">****</span></span></p>
+
+<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>YKB/SK</strong></span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 1696712)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712&text=Refilling of LPG Cylinders' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Refilling of LPG Cylinders&body=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712&title=Refilling of LPG Cylinders&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712&text=Refilling of LPG Cylinders' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Refilling of LPG Cylinders&body=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=1696712&title=Refilling of LPG Cylinders&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Refilling of LPG Cylinders" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>In order to provide clean cooking fuel to poor households, t&lt;/span>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>he Government had launched &amp;ldquo;Pradhan Mantri Ujjwala Yojana&amp;rdquo;(PMUY) scheme to provide 5 Crore deposit-free LPG connections, which were subsequently increased to 8 Crore. The target of Scheme has already been achieved in September, 2019.&lt;/span>&lt;strong> &lt;/strong>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>Implementation of PMUY has resulted increase in national LPG coverage to from 61.9 % as on 01.04.2016 to 99.5% as on 01.01.2021. &lt;/span>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>As on 01.01.2021, total number of LPG consumers is 28.74 crore.&amp;nbsp; State/UT details are at &lt;/span>&lt;strong>Annexure. &lt;/strong>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>Further, in budget announcement made on 1st February, 2021, the Finance Minister has announced to provide 1 crore more LPG connections under PMUY.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>Further, Oil Marketing Companies have commissioned 7208 LPG distributorships from 01.04.2016 to 01.01.2021 to meet the increased demand of LPG consumers. As on 01.01.2021, there are 199 LPG bottling plants running across the country. Generally, OMCs endeavour to make delivery of refill within 48 hours after the booking of the refills. The prices of petroleum products including LPG in the country are linked to the prices of respective products in the international market. &lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:right&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>&lt;span style=&quot;color:black&quot;>Annexure&lt;/span>&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;table border=&quot;1&quot; bordercolor=&quot;#ccc&quot; cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; class=&quot;Table&quot; style=&quot;border-collapse:collapse&quot;>
+	&lt;tbody>
+		&lt;tr>
+			&lt;td colspan=&quot;2&quot; style=&quot;width:485.2pt&quot;>
+			&lt;p style=&quot;text-align:right&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Fig. in Lakh&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>STATE/UT&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Domestic LPG Customers&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>CHANDIGARH&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>2.81&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>DELHI&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>50.23&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>HARYANA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>71.38&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>HIMACHAL PRADESH&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>20.32&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>UT of J &amp;amp; K&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>32.20&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>UT of LADAKH&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>0.83&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>PUNJAB&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>87.87&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>RAJASTHAN&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>166.32&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>UTTAR PRADESH&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>419.84&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>UTTARAKHAND&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>27.56&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>ANDAMAN &amp;amp; NICOBAR&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>1.16&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>ARUNACHAL PRADESH&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>2.80&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>ASSAM&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>73.18&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>BIHAR&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>184.76&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>JHARKHAND&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>57.39&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>MANIPUR&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>5.86&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>MEGHALAYA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>3.29&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>MIZORAM&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>3.14&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>NAGALAND&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>2.78&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>ODISHA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>88.30&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>SIKKIM&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>1.56&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>TRIPURA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>7.53&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>WEST BENGAL&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>226.83&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>CHATTISGARH&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>52.97&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>DADRA &amp;amp; NAGAR HAVELI&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>0.94&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>DAMAN &amp;amp; DIU&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>0.68&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>GOA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>5.15&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>GUJARAT&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>108.27&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>MADHYA PRADESH&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>153.02&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>MAHARASHTRA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>285.15&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>ANDHRA PRADESH&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>141.88&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>KARNATAKA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>165.65&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>KERALA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>90.36&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>LAKSHADWEEP&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>0.10&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>PUDUCHERRY&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>3.79&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>TAMILNADU&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>215.38&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>TELANGANA&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>112.86&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:298.45pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>ALL INDIA&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:186.75pt&quot;>
+			&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>2874.1&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+	&lt;/tbody>
+&lt;/table>
+
+&lt;p style=&quot;text-align:right&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>This information was given by the Union Minister for Petroleum and Natural Gas&amp;nbsp;Shri Dharmendra Pradhan in a written reply in the Rajya Sabha today.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>****&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>YKB/SK&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="cKpyKsD5nTjPVue8FHibgAryOPCm-TA0FYXnVADiLQapYDwOgmdn8PoyIHQjW_ZQ4nUrPu6pBcD0vQn7pX5Tw4tM8kNffiRV8BMgPvxBrdyN83gpJYx6jw=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

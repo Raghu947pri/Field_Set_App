@@ -1,0 +1,1444 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Updates on Key Sectors in View of Developments in West Asia" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2240360" /><meta property="og:description" content="Updates on the preparedness and response measures being undertaken by the Government of India in view of the recent developments in West Asia are shared below. These relate to energy supply management" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="ubhwv3ix2unnc2y2y7qa-f-e0f622b2f-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":25,"ak.ipv":4,"ak.proto":"h2","ak.rid":"7942ce","ak.r":44638,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":16385,"ak.gh":"23.211.179.20","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1796917216","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==SuREWO9ca5fK02NsgNux6dlNu3pGVxg+znoG20f6M3Bv+Fz1TsxO17Ck4YIHgneGdre6OiZPSpXKwPFjxh16aboHQwTVeMPLuNP694BHLvMZtlEWtxocX5fAyasbIiGXI7EekQM2s/LoB2Z5vN/iX4IpR3OTO3D2YClhnYpJhNjvFLgkZeofTt+THJGWnrxo3Po2k+QKjSaiUgHFUV5gdNu83zus6vfcxWrXxDfGQWtFk4F3QrW1+1AgSLspH6bZ7Llolr9mag8NnuT0AmS1PU/qpJo8zCAYXbhLeeFudEpDyvE3iNKNEgsuGNSVG32lcQZkCigRUhFfdBCC8sqSHdr7j5ZKtGkwo4AP681KoD9NvB9W4Xg2nA7OZ59fjjMH1N2XcowjgMC2Obdg+mMJAYvy0ZJ9GOdWbVhALeKZ+GI=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2240360&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="FlszkrdvwHKSqwIibyk3mUz+BIxVKMpUPgBWYmy1m0nebaUYiaNHPu/dvq8ipRf/asVlwGEoNgsqxEa6+PlXocBOzCEHAL3dG9IaGrnoSIeHxb3W0XL1TSA2ns9cEIzO+s955B1tkV9sWfMEVcEEFIj+w6OR2nlKxa9SLgxT9Q/raoZ7+z+9E8c/f0mVFX2X0QcqRB4NFBMM7vKMpzgmbbRawlVhQqzlq/5IeudeHfkZWzPSQq8d7TLHAd55+grZGHETXR5ZzqmCBPkbkhtMC4J61R8=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2240360" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Petroleum & Natural Gas
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Updates on Key Sectors in View of Developments in West Asia
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>LPG Control Order amendment mandates surrender of LPG connections by Consumers having PNG supply; Decision aims to Optimise LPG Availability<br/><br/>Consumers advised to use digital platforms to book LPG Cylinders<br/><br/>Citizens encouraged to opt for PNG wherever feasible<br/><br/>Raids being conducted across states to check hoarding and black marketing<br/><br/>22 States and UTs have set up control rooms to monitor situation;  Others in the Process of Doing So<br/>Indian vessel Jag Laadki sails safely for India after Fujairah terminal incident.<br/><br/>Ports Across the Country Monitoring Vessel Movements and Cargo Operations<br/><br/>Indian Missions in West Asia Operating 24&#215;7 Helplines and Assisting Indian Community</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              15 MAR 2026 3:50PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Updates on the preparedness and response measures being undertaken by the Government of India in view of the recent developments in West Asia are shared below. These relate to energy supply management, maritime operations, the welfare of Indian nationals in the region and public communication measures.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Energy Supply and Fuel Availability</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Steps have been taken to ensure stable availability of petroleum products and LPG across the country. Necessary arrangements are in place to maintain regular supply and distribution. The current position is as follows:</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Crude/Refineries</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">All refineries are operating at high capacity and maintaining adequate crude oil inventories. Our country remains self-sufficient in the production of petrol and diesel and, no imports of petrol and diesel are required to meet domestic demand. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Retail Outlets</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>No cases of fuel dry-outs</strong> have been reported at retail outlets by Oil Marketing Companies, and supplies of petrol and diesel continue to be maintained regularly.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Citizens are advised not to resort to panic buying as adequate stocks of petrol and diesel are available across the country. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Natural Gas</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Priority sectors continue to receive protected gas supplies, including 100% supply to PNG and CNG, while supplies to industrial and commercial consumers are being regulated at about 80%.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Commercial LPG consumers in major cities and urban areas are encouraged to opt for PNG connections and may apply through email, letter or the customer portal of City Gas Distribution (CGD) companies.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">A meeting was held on 14 March 2026 by senior officials of the Ministry of Petroleum and Natural Gas with PNGRB and CGD entities to review the status of PNG connections and LPG-to-PNG conversion. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>LPG</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">LPG supply continues to be monitored in view of the prevailing geopolitical situation.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>No reported dry-outs at LPG distributorships.</strong></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">LPG bookings have shown a decline, with about <strong>77 lakh bookings recorded yesterday compared to 88.8 lakh bookings on 13 March 2026</strong>.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Online LPG cylinder bookings have increased from <strong>84% to about 87%</strong>.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Several States and UTs including Bihar, Delhi, Haryana and Rajasthan have issued orders for allocation of non-domestic LPG in line with Government guidelines.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Commercial LPG cylinders have been placed at the disposal of State Governments for priority distribution and are now available to consumers in 30 States and UTs. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Meetings conducted by State Governments</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">State Governments and UTs continue to play an important role in monitoring the supply of essential commodities including petrol, diesel and LPG.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">High-level meetings have been conducted in several States and UTs to review LPG supply, ensure continuity of distribution and prevent black marketing and panic booking.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">22 States and UTs have established control rooms to monitor the situation and several States are also conducting media briefings to keep citizens informed. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Enforcement action</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">State Governments are undertaking enforcement measures to prevent hoarding and black marketing of petrol, diesel and LPG.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Raids are being carried out in several States including Andhra Pradesh and Bihar to check hoarding and black marketing of LPG cylinders.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Officials of PSU Oil Marketing Companies are also conducting surprise inspections at LPG distributorships to ensure smooth supply and prevent irregularities. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Other Government Measures</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Government continues to prioritise the interests of domestic consumers and ensure uninterrupted LPG supply, particularly for households and priority sectors such as hospitals and educational institutions.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Domestic LPG production from refineries has been maximised and several supply and demand-side measures have been implemented.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">An amendment to the LPG Control Order issued on 14 March 2026 requires consumers with PNG connections to surrender their domestic LPG connections and prohibits new LPG connections for PNG consumers.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Booking intervals have been rationalised to 25 days in urban areas and up to 45 days in rural areas to ensure equitable distribution.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">An additional allocation of 48,000 KL of kerosene has been provided to States and UTs to support alternate fuel needs.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Alternate fuels such as kerosene and coal have been activated for certain sectors, including hospitality and restaurants, to ease pressure on LPG supplies.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">PSU Oil Marketing Companies are promoting digital bookings, discouraging panic bookings and keeping LPG distributorships open on Sundays to facilitate smooth supply. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Public Advisory</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Citizens are advised not to panic as the Government remains committed to maintaining adequate LPG availability for households and essential sectors.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">LPG cylinders can be booked through multiple digital platforms including IVRS calls, SMS booking, WhatsApp booking and mobile applications of Oil Marketing Companies.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Consumers are requested to avoid panic bookings, use digital booking platforms and avoid unnecessary visits to LPG distributors.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Citizens are encouraged to opt for alternate fuels such as PNG wherever possible.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Government and PSU Oil Marketing Companies continue to spread awareness regarding uninterrupted LPG deliveries and the recent decline in panic bookings.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Citizens and media organisations are requested to rely on official information sources and help disseminate accurate information to avoid unnecessary panic.</span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Maritime Safety and Shipping Operations</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Appropriate measures are in place to ensure the safety of Indian vessels and seafarers operating in the region. Coordination with shipping authorities and industry stakeholders is being maintained to support smooth maritime operations.</span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">All Indian seafarers in the region are safe and no shipping incident involving Indian seafarers has been reported in the past 24 hours. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">On 14 March 2026, while the Indian-flag vessel Jag Laadki was loading crude oil at the Fujairah Single Point Mooring, the Fujairah oil terminal was attacked. The vessel sailed safely from Fujairah at 1030 hrs IST today carrying about 80,800 MT of Murban crude oil and is bound for India. The vessel and all Indian seafarers onboard are safe. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Two Indian-flag LPG carriers, Shivalik and Nanda Devi, carrying about 92,712 MT of LPG, which had crossed the Strait of Hormuz on 14 March 2026, are currently on passage to India and are scheduled to reach Mundra Port on 16 March and Kandla Port on 17 March respectively. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">At present, 22 Indian-flagged vessels with 611 seafarers remain west of the Persian Gulf region. The Directorate General of Shipping continues to monitor the situation in coordination with ship owners, RPSL agencies and Indian Missions. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Since the activation of the DG Shipping Control Room, 2,995 phone calls and more than 5,357 emails have been handled from seafarers, their families and maritime stakeholders seeking information and assistance. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">DG Shipping has facilitated the safe repatriation of 276 Indian seafarers from the Gulf region so far, including 23 repatriations in the past 24 hours from airports and regional locations. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Ports across the country are closely monitoring vessel movements and cargo operations in view of the evolving maritime situation. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry continues to coordinate with the Ministry of External Affairs, Indian Missions, shipping companies and maritime stakeholders to ensure the safety and welfare of Indian seafarers while maintaining the continuity of maritime trade and port operations.</span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Safety of Indian Nationals in the Region</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Indian Missions and Posts remain in touch with the Indian community and are providing assistance wherever required. Necessary advisories continue to be issued for the safety and well-being of Indian nationals.</span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">The Ministry of External Affairs continues to closely monitor the evolving situation in West Asia and the Gulf region. The safety, well-being and security of Indian nationals in the region remain the Government&rsquo;s highest priority. </span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">A dedicated MEA control room remains operational to respond to queries from Indian nationals and their families, while coordination is also being maintained with State Governments and Union Territories.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Indian Missions and Posts across the region are functioning round-the-clock, operating 24&times;7 helplines, maintaining contact with Indian community organisations and issuing regular advisories. </span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Missions remain in touch with local authorities and are extending assistance to stranded Indians and short-term visitors, including visa support, logistical assistance and transit facilitation. Missions are also rendering support to Indian seafarers in the region.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Since 28 February 2026, around 1,94,000 passengers have returned from the region to India.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">In the UAE, airlines are operating revised and limited flight schedules as per instructions of the UAE civil aviation authorities. Flights are operating from Abu Dhabi, Dubai, Ras Al Khaimah, Sharjah and Fujairah to various destinations in India. Passengers are advised to check with the respective airlines for updated schedules.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">In Saudi Arabia, flights are operating from various airports to different destinations in India.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Flights are also operating from Oman to different destinations in India.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Qatar airspace is partially open, with Qatar Airways operating limited flights to India, including one flight to Delhi today.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">For Indian nationals in Bahrain, Kuwait and Iraq, where airspace remains closed, transit through Saudi Arabia is being facilitated.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">In earlier incidents, five Indian nationals have unfortunately lost their lives in the ongoing conflict and one Indian national remains missing. Indian Missions in Oman, Iraq and the UAE remain in contact with the concerned authorities regarding the missing individual and for the early repatriation of the mortal remains of the deceased.</span></span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Government continues to maintain coordination among the concerned Ministries and agencies and is taking necessary steps to ensure preparedness across key sectors and safeguard national interests.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>***</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>MN</strong></span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2240360)</span>
+                <span id="lblViews">Visitor Counter : 10747</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240392' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240380' target="_blank">
+                            Marathi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240376' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240460' target="_blank">
+                            Assamese </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240435' target="_blank">
+                            Bengali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240476' target="_blank">
+                            Bengali-TR </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240652' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240366' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240427' target="_blank">
+                            Odia </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240398' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240422' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240384' target="_blank">
+                            Kannada </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2240412' target="_blank">
+                            Malayalam </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2240360"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2240360"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2240360"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2240360"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2240360"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Petroleum & Natural Gas
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Updates on Key Sectors in View of Developments in West Asia
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>LPG Control Order amendment mandates surrender of LPG connections by Consumers having PNG supply; Decision aims to Optimise LPG Availability<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Consumers advised to use digital platforms to book LPG Cylinders<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Citizens encouraged to opt for PNG wherever feasible<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Raids being conducted across states to check hoarding and black marketing<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>22 States and UTs have set up control rooms to monitor situation;  Others in the Process of Doing So<div style='height:30px;width:100%;'></div>Indian vessel Jag Laadki sails safely for India after Fujairah terminal incident.<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Ports Across the Country Monitoring Vessel Movements and Cargo Operations<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Indian Missions in West Asia Operating 24&#215;7 Helplines and Assisting Indian Community
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          15 MAR 2026 3:50PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Updates on the preparedness and response measures being undertaken by the Government of India in view of the recent developments in West Asia are shared below. These relate to energy supply management, maritime operations, the welfare of Indian nationals in the region and public communication measures.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Energy Supply and Fuel Availability</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Steps have been taken to ensure stable availability of petroleum products and LPG across the country. Necessary arrangements are in place to maintain regular supply and distribution. The current position is as follows:</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Crude/Refineries</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">All refineries are operating at high capacity and maintaining adequate crude oil inventories. Our country remains self-sufficient in the production of petrol and diesel and, no imports of petrol and diesel are required to meet domestic demand. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Retail Outlets</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>No cases of fuel dry-outs</strong> have been reported at retail outlets by Oil Marketing Companies, and supplies of petrol and diesel continue to be maintained regularly.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Citizens are advised not to resort to panic buying as adequate stocks of petrol and diesel are available across the country. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Natural Gas</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Priority sectors continue to receive protected gas supplies, including 100% supply to PNG and CNG, while supplies to industrial and commercial consumers are being regulated at about 80%.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Commercial LPG consumers in major cities and urban areas are encouraged to opt for PNG connections and may apply through email, letter or the customer portal of City Gas Distribution (CGD) companies.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">A meeting was held on 14 March 2026 by senior officials of the Ministry of Petroleum and Natural Gas with PNGRB and CGD entities to review the status of PNG connections and LPG-to-PNG conversion. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>LPG</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">LPG supply continues to be monitored in view of the prevailing geopolitical situation.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>No reported dry-outs at LPG distributorships.</strong></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">LPG bookings have shown a decline, with about <strong>77 lakh bookings recorded yesterday compared to 88.8 lakh bookings on 13 March 2026</strong>.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Online LPG cylinder bookings have increased from <strong>84% to about 87%</strong>.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Several States and UTs including Bihar, Delhi, Haryana and Rajasthan have issued orders for allocation of non-domestic LPG in line with Government guidelines.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Commercial LPG cylinders have been placed at the disposal of State Governments for priority distribution and are now available to consumers in 30 States and UTs. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Meetings conducted by State Governments</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">State Governments and UTs continue to play an important role in monitoring the supply of essential commodities including petrol, diesel and LPG.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">High-level meetings have been conducted in several States and UTs to review LPG supply, ensure continuity of distribution and prevent black marketing and panic booking.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">22 States and UTs have established control rooms to monitor the situation and several States are also conducting media briefings to keep citizens informed. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Enforcement action</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">State Governments are undertaking enforcement measures to prevent hoarding and black marketing of petrol, diesel and LPG.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Raids are being carried out in several States including Andhra Pradesh and Bihar to check hoarding and black marketing of LPG cylinders.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Officials of PSU Oil Marketing Companies are also conducting surprise inspections at LPG distributorships to ensure smooth supply and prevent irregularities. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Other Government Measures</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Government continues to prioritise the interests of domestic consumers and ensure uninterrupted LPG supply, particularly for households and priority sectors such as hospitals and educational institutions.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Domestic LPG production from refineries has been maximised and several supply and demand-side measures have been implemented.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">An amendment to the LPG Control Order issued on 14 March 2026 requires consumers with PNG connections to surrender their domestic LPG connections and prohibits new LPG connections for PNG consumers.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Booking intervals have been rationalised to 25 days in urban areas and up to 45 days in rural areas to ensure equitable distribution.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">An additional allocation of 48,000 KL of kerosene has been provided to States and UTs to support alternate fuel needs.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Alternate fuels such as kerosene and coal have been activated for certain sectors, including hospitality and restaurants, to ease pressure on LPG supplies.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">PSU Oil Marketing Companies are promoting digital bookings, discouraging panic bookings and keeping LPG distributorships open on Sundays to facilitate smooth supply. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Public Advisory</u></strong></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Citizens are advised not to panic as the Government remains committed to maintaining adequate LPG availability for households and essential sectors.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">LPG cylinders can be booked through multiple digital platforms including IVRS calls, SMS booking, WhatsApp booking and mobile applications of Oil Marketing Companies.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Consumers are requested to avoid panic bookings, use digital booking platforms and avoid unnecessary visits to LPG distributors.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Citizens are encouraged to opt for alternate fuels such as PNG wherever possible.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Government and PSU Oil Marketing Companies continue to spread awareness regarding uninterrupted LPG deliveries and the recent decline in panic bookings.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Citizens and media organisations are requested to rely on official information sources and help disseminate accurate information to avoid unnecessary panic.</span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Maritime Safety and Shipping Operations</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Appropriate measures are in place to ensure the safety of Indian vessels and seafarers operating in the region. Coordination with shipping authorities and industry stakeholders is being maintained to support smooth maritime operations.</span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">All Indian seafarers in the region are safe and no shipping incident involving Indian seafarers has been reported in the past 24 hours. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">On 14 March 2026, while the Indian-flag vessel Jag Laadki was loading crude oil at the Fujairah Single Point Mooring, the Fujairah oil terminal was attacked. The vessel sailed safely from Fujairah at 1030 hrs IST today carrying about 80,800 MT of Murban crude oil and is bound for India. The vessel and all Indian seafarers onboard are safe. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Two Indian-flag LPG carriers, Shivalik and Nanda Devi, carrying about 92,712 MT of LPG, which had crossed the Strait of Hormuz on 14 March 2026, are currently on passage to India and are scheduled to reach Mundra Port on 16 March and Kandla Port on 17 March respectively. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">At present, 22 Indian-flagged vessels with 611 seafarers remain west of the Persian Gulf region. The Directorate General of Shipping continues to monitor the situation in coordination with ship owners, RPSL agencies and Indian Missions. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Since the activation of the DG Shipping Control Room, 2,995 phone calls and more than 5,357 emails have been handled from seafarers, their families and maritime stakeholders seeking information and assistance. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">DG Shipping has facilitated the safe repatriation of 276 Indian seafarers from the Gulf region so far, including 23 repatriations in the past 24 hours from airports and regional locations. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Ports across the country are closely monitoring vessel movements and cargo operations in view of the evolving maritime situation. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry continues to coordinate with the Ministry of External Affairs, Indian Missions, shipping companies and maritime stakeholders to ensure the safety and welfare of Indian seafarers while maintaining the continuity of maritime trade and port operations.</span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Safety of Indian Nationals in the Region</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Indian Missions and Posts remain in touch with the Indian community and are providing assistance wherever required. Necessary advisories continue to be issued for the safety and well-being of Indian nationals.</span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">The Ministry of External Affairs continues to closely monitor the evolving situation in West Asia and the Gulf region. The safety, well-being and security of Indian nationals in the region remain the Government&rsquo;s highest priority. </span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">A dedicated MEA control room remains operational to respond to queries from Indian nationals and their families, while coordination is also being maintained with State Governments and Union Territories.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Indian Missions and Posts across the region are functioning round-the-clock, operating 24&times;7 helplines, maintaining contact with Indian community organisations and issuing regular advisories. </span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Missions remain in touch with local authorities and are extending assistance to stranded Indians and short-term visitors, including visa support, logistical assistance and transit facilitation. Missions are also rendering support to Indian seafarers in the region.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Since 28 February 2026, around 1,94,000 passengers have returned from the region to India.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">In the UAE, airlines are operating revised and limited flight schedules as per instructions of the UAE civil aviation authorities. Flights are operating from Abu Dhabi, Dubai, Ras Al Khaimah, Sharjah and Fujairah to various destinations in India. Passengers are advised to check with the respective airlines for updated schedules.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">In Saudi Arabia, flights are operating from various airports to different destinations in India.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Flights are also operating from Oman to different destinations in India.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Qatar airspace is partially open, with Qatar Airways operating limited flights to India, including one flight to Delhi today.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">For Indian nationals in Bahrain, Kuwait and Iraq, where airspace remains closed, transit through Saudi Arabia is being facilitated.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">In earlier incidents, five Indian nationals have unfortunately lost their lives in the ongoing conflict and one Indian national remains missing. Indian Missions in Oman, Iraq and the UAE remain in contact with the concerned authorities regarding the missing individual and for the early repatriation of the mortal remains of the deceased.</span></span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Government continues to maintain coordination among the concerned Ministries and agencies and is taking necessary steps to ensure preparedness across key sectors and safeguard national interests.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>***</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>MN</strong></span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2240360)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360&text=Updates on Key Sectors in View of Developments in West Asia' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Updates on Key Sectors in View of Developments in West Asia&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360&title=Updates on Key Sectors in View of Developments in West Asia&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360&text=Updates on Key Sectors in View of Developments in West Asia' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Updates on Key Sectors in View of Developments in West Asia&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2240360&title=Updates on Key Sectors in View of Developments in West Asia&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Updates on Key Sectors in View of Developments in West Asia" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>LPG Control Order amendment mandates surrender of LPG connections by Consumers having PNG supply; Decision aims to Optimise LPG Availability&lt;br/>&lt;br/>Consumers advised to use digital platforms to book LPG Cylinders&lt;br/>&lt;br/>Citizens encouraged to opt for PNG wherever feasible&lt;br/>&lt;br/>Raids being conducted across states to check hoarding and black marketing&lt;br/>&lt;br/>22 States and UTs have set up control rooms to monitor situation;  Others in the Process of Doing So&lt;br/>Indian vessel Jag Laadki sails safely for India after Fujairah terminal incident.&lt;br/>&lt;br/>Ports Across the Country Monitoring Vessel Movements and Cargo Operations&lt;br/>&lt;br/>Indian Missions in West Asia Operating 24&amp;#215;7 Helplines and Assisting Indian Community" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Updates on the preparedness and response measures being undertaken by the Government of India in view of the recent developments in West Asia are shared below. These relate to energy supply management, maritime operations, the welfare of Indian nationals in the region and public communication measures.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Energy Supply and Fuel Availability&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Steps have been taken to ensure stable availability of petroleum products and LPG across the country. Necessary arrangements are in place to maintain regular supply and distribution. The current position is as follows:&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Crude/Refineries&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>All refineries are operating at high capacity and maintaining adequate crude oil inventories. Our country remains self-sufficient in the production of petrol and diesel and, no imports of petrol and diesel are required to meet domestic demand. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Retail Outlets&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>No cases of fuel dry-outs&lt;/strong> have been reported at retail outlets by Oil Marketing Companies, and supplies of petrol and diesel continue to be maintained regularly.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Citizens are advised not to resort to panic buying as adequate stocks of petrol and diesel are available across the country. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Natural Gas&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Priority sectors continue to receive protected gas supplies, including 100% supply to PNG and CNG, while supplies to industrial and commercial consumers are being regulated at about 80%.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Commercial LPG consumers in major cities and urban areas are encouraged to opt for PNG connections and may apply through email, letter or the customer portal of City Gas Distribution (CGD) companies.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>A meeting was held on 14 March 2026 by senior officials of the Ministry of Petroleum and Natural Gas with PNGRB and CGD entities to review the status of PNG connections and LPG-to-PNG conversion. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>LPG&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>LPG supply continues to be monitored in view of the prevailing geopolitical situation.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>No reported dry-outs at LPG distributorships.&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>LPG bookings have shown a decline, with about &lt;strong>77 lakh bookings recorded yesterday compared to 88.8 lakh bookings on 13 March 2026&lt;/strong>.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Online LPG cylinder bookings have increased from &lt;strong>84% to about 87%&lt;/strong>.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Several States and UTs including Bihar, Delhi, Haryana and Rajasthan have issued orders for allocation of non-domestic LPG in line with Government guidelines.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Commercial LPG cylinders have been placed at the disposal of State Governments for priority distribution and are now available to consumers in 30 States and UTs. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Meetings conducted by State Governments&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>State Governments and UTs continue to play an important role in monitoring the supply of essential commodities including petrol, diesel and LPG.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>High-level meetings have been conducted in several States and UTs to review LPG supply, ensure continuity of distribution and prevent black marketing and panic booking.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>22 States and UTs have established control rooms to monitor the situation and several States are also conducting media briefings to keep citizens informed. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Enforcement action&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>State Governments are undertaking enforcement measures to prevent hoarding and black marketing of petrol, diesel and LPG.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Raids are being carried out in several States including Andhra Pradesh and Bihar to check hoarding and black marketing of LPG cylinders.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Officials of PSU Oil Marketing Companies are also conducting surprise inspections at LPG distributorships to ensure smooth supply and prevent irregularities. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Other Government Measures&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Government continues to prioritise the interests of domestic consumers and ensure uninterrupted LPG supply, particularly for households and priority sectors such as hospitals and educational institutions.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Domestic LPG production from refineries has been maximised and several supply and demand-side measures have been implemented.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>An amendment to the LPG Control Order issued on 14 March 2026 requires consumers with PNG connections to surrender their domestic LPG connections and prohibits new LPG connections for PNG consumers.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Booking intervals have been rationalised to 25 days in urban areas and up to 45 days in rural areas to ensure equitable distribution.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>An additional allocation of 48,000 KL of kerosene has been provided to States and UTs to support alternate fuel needs.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Alternate fuels such as kerosene and coal have been activated for certain sectors, including hospitality and restaurants, to ease pressure on LPG supplies.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>PSU Oil Marketing Companies are promoting digital bookings, discouraging panic bookings and keeping LPG distributorships open on Sundays to facilitate smooth supply. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Public Advisory&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Citizens are advised not to panic as the Government remains committed to maintaining adequate LPG availability for households and essential sectors.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>LPG cylinders can be booked through multiple digital platforms including IVRS calls, SMS booking, WhatsApp booking and mobile applications of Oil Marketing Companies.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Consumers are requested to avoid panic bookings, use digital booking platforms and avoid unnecessary visits to LPG distributors.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Citizens are encouraged to opt for alternate fuels such as PNG wherever possible.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Government and PSU Oil Marketing Companies continue to spread awareness regarding uninterrupted LPG deliveries and the recent decline in panic bookings.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Citizens and media organisations are requested to rely on official information sources and help disseminate accurate information to avoid unnecessary panic.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Maritime Safety and Shipping Operations&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Appropriate measures are in place to ensure the safety of Indian vessels and seafarers operating in the region. Coordination with shipping authorities and industry stakeholders is being maintained to support smooth maritime operations.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>All Indian seafarers in the region are safe and no shipping incident involving Indian seafarers has been reported in the past 24 hours. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>On 14 March 2026, while the Indian-flag vessel Jag Laadki was loading crude oil at the Fujairah Single Point Mooring, the Fujairah oil terminal was attacked. The vessel sailed safely from Fujairah at 1030 hrs IST today carrying about 80,800 MT of Murban crude oil and is bound for India. The vessel and all Indian seafarers onboard are safe. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Two Indian-flag LPG carriers, Shivalik and Nanda Devi, carrying about 92,712 MT of LPG, which had crossed the Strait of Hormuz on 14 March 2026, are currently on passage to India and are scheduled to reach Mundra Port on 16 March and Kandla Port on 17 March respectively. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>At present, 22 Indian-flagged vessels with 611 seafarers remain west of the Persian Gulf region. The Directorate General of Shipping continues to monitor the situation in coordination with ship owners, RPSL agencies and Indian Missions. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Since the activation of the DG Shipping Control Room, 2,995 phone calls and more than 5,357 emails have been handled from seafarers, their families and maritime stakeholders seeking information and assistance. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>DG Shipping has facilitated the safe repatriation of 276 Indian seafarers from the Gulf region so far, including 23 repatriations in the past 24 hours from airports and regional locations. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Ports across the country are closely monitoring vessel movements and cargo operations in view of the evolving maritime situation. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Ministry continues to coordinate with the Ministry of External Affairs, Indian Missions, shipping companies and maritime stakeholders to ensure the safety and welfare of Indian seafarers while maintaining the continuity of maritime trade and port operations.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Safety of Indian Nationals in the Region&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Indian Missions and Posts remain in touch with the Indian community and are providing assistance wherever required. Necessary advisories continue to be issued for the safety and well-being of Indian nationals.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>The Ministry of External Affairs continues to closely monitor the evolving situation in West Asia and the Gulf region. The safety, well-being and security of Indian nationals in the region remain the Government&amp;rsquo;s highest priority. &lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>A dedicated MEA control room remains operational to respond to queries from Indian nationals and their families, while coordination is also being maintained with State Governments and Union Territories.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>Indian Missions and Posts across the region are functioning round-the-clock, operating 24&amp;times;7 helplines, maintaining contact with Indian community organisations and issuing regular advisories. &lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>Missions remain in touch with local authorities and are extending assistance to stranded Indians and short-term visitors, including visa support, logistical assistance and transit facilitation. Missions are also rendering support to Indian seafarers in the region.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>Since 28 February 2026, around 1,94,000 passengers have returned from the region to India.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>In the UAE, airlines are operating revised and limited flight schedules as per instructions of the UAE civil aviation authorities. Flights are operating from Abu Dhabi, Dubai, Ras Al Khaimah, Sharjah and Fujairah to various destinations in India. Passengers are advised to check with the respective airlines for updated schedules.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>In Saudi Arabia, flights are operating from various airports to different destinations in India.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>Flights are also operating from Oman to different destinations in India.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>Qatar airspace is partially open, with Qatar Airways operating limited flights to India, including one flight to Delhi today.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>For Indian nationals in Bahrain, Kuwait and Iraq, where airspace remains closed, transit through Saudi Arabia is being facilitated.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>In earlier incidents, five Indian nationals have unfortunately lost their lives in the ongoing conflict and one Indian national remains missing. Indian Missions in Oman, Iraq and the UAE remain in contact with the concerned authorities regarding the missing individual and for the early repatriation of the mortal remains of the deceased.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Government continues to maintain coordination among the concerned Ministries and agencies and is taking necessary steps to ensure preparedness across key sectors and safeguard national interests.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>***&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>MN&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+</form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

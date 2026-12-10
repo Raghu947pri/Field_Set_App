@@ -160,6 +160,30 @@ class Builder:
               f"history ends {latest_hist['effective_date']} (Delhi Rs {latest_hist['price_rs']}); current {self.price_now['effective_date'].iloc[0]} (Delhi Rs {now['Delhi']})")
         for chk in manual.validate_all(self.manual):
             v.add(**chk)
+        # Cross-source: our calculated PMUY effective price (IOCL Delhi price - targeted
+        # subsidy in force) must equal the effective price the Government itself states.
+        nat = self.manual.get("national_stats")
+        regimes = manual.subsidy_regimes(self.manual)
+        if nat is not None and not nat.empty and regimes:
+            hist = pd.concat([ph[ph.city == "Delhi"][["effective_date", "price_rs"]],
+                              self.price_now[self.price_now.city == "Delhi"][["effective_date", "price_rs"]]]).sort_values("effective_date")
+            stated = nat[nat.metric == "pmuy_effective_price_delhi_rs"]
+            mism, n = [], 0
+            for _, r in stated.iterrows():
+                ref = r["as_on"] or r["published_on"]
+                if not ref:
+                    continue
+                price = hist[hist.effective_date <= ref].price_rs
+                reg = next((g for g in regimes if g["effective_from"] <= ref and (not g.get("effective_to") or ref <= g["effective_to"])), None)
+                if price.empty or reg is None:
+                    continue
+                n += 1
+                calc = float(price.iloc[-1]) - reg["subsidy_rs_per_cylinder"]
+                if abs(calc - float(r["value"])) > 0.5:
+                    mism.append(f"{ref}: stated {r['value']} vs calculated {calc:.0f}")
+            v.add("cross.pmuy_effective_price", "iocl_indane_14kg_history",
+                  "Calculated PMUY effective price (Delhi price - subsidy in force) equals the price the Government states",
+                  not mism, "; ".join(mism) if mism else f"{n} official statements matched")
 
     # -------------------------------------------------------------------------- states
     def build_states(self) -> dict:
@@ -208,6 +232,16 @@ class Builder:
                 "bsc_done": float(bsc.loc[c, "bsc_done"]) if c in bsc.index else None,
                 "hoses_replaced": float(bsc.loc[c, "hoses_replaced"]) if c in bsc.index else None,
             }
+            rf = refills.get(c, {})
+            pick = lambda metric, key: rf.get(metric, {}).get(key)  # noqa: E731
+            m.update({
+                "pmuy_pcc_fy26": pick("pcc", "2025-26"),
+                "pmuy_pcc_fy25": pick("pcc", "2024-25"),
+                "zero_refill_fy25": pick("zero_refill_beneficiaries", "2024-25"),
+                "pmuy_connections_2025_04": pick("pmuy_connections_as_on", "2025-04-01"),
+                "pmuy_connections_2024_04": pick("pmuy_connections_as_on", "2024-04-01"),
+                "pmuy_connections_2021_04": pick("pmuy_connections_as_on", "2021-04-01"),
+            })
             kg = safe_div(m["domestic_sales_tmt_h1"] * 1e6 if m["domestic_sales_tmt_h1"] is not None else None, m["active_domestic_customers"])
             poor_total = sum(x for x in (schemes["pmuy"].get(c), m["state_scheme_connections"], m["csr_connections"]) if x is not None)
             calc = {
@@ -221,6 +255,10 @@ class Builder:
                 "pmuy_change_q1_h1": (m["pmuy_connections"] - m["pmuy_connections_q1"]) if None not in (m["pmuy_connections"], m["pmuy_connections_q1"]) else None,
                 "pmuy_share_of_poor_household_schemes_pct": _r(safe_div(schemes["pmuy"].get(c), poor_total) * 100 if poor_total else None),
                 "hose_replacement_rate_pct": _r(safe_div(m["hoses_replaced"], m["bsc_done"]) * 100 if m["bsc_done"] else None),
+                "pmuy_pcc_change_fy25_fy26": _r(m["pmuy_pcc_fy26"] - m["pmuy_pcc_fy25"]) if None not in (m["pmuy_pcc_fy26"], m["pmuy_pcc_fy25"]) else None,
+                "zero_refill_share_fy25_pct": _r(safe_div(m["zero_refill_fy25"], m["pmuy_connections_2025_04"]) * 100 if m["pmuy_connections_2025_04"] and m["zero_refill_fy25"] is not None else None),
+                "pmuy_growth_fy25_pct": _r((safe_div(m["pmuy_connections_2025_04"], m["pmuy_connections_2024_04"]) - 1) * 100 if m["pmuy_connections_2024_04"] and m["pmuy_connections_2025_04"] is not None else None),
+                "pmuy_cagr_2021_2025_pct": _r(((m["pmuy_connections_2025_04"] / m["pmuy_connections_2021_04"]) ** 0.25 - 1) * 100 if m["pmuy_connections_2021_04"] and m["pmuy_connections_2025_04"] else None),
             }
             out.append({"code": c, "name": s.name, "kind": s.kind, "region": s.region,
                         "metrics": m, "calculated": calc, "refills": refills.get(c, {})})
@@ -232,6 +270,12 @@ class Builder:
                              period="Apr-Sep 2026" if k == "domestic_sales_tmt_h1" else None)
             self.observe("ppac_lpg_profile_q1_fy27", "pmuy_connections", "state", c, m["pmuy_connections_q1"], "connections", as_on=self.q1_as_on)
             self.observe("ppac_pmuy_statewise", "pmuy_connections", "state", c, m["pmuy_connections_aug"], "connections", as_on=self.xlsx.as_on.iloc[0])
+            for metric, fys in rf.items():
+                for key, val in fys.items():
+                    src = "ls18_us3110_2026" if metric == "pcc" and key >= "2023-24" else ("ls18_us3088_2025" if metric == "pmuy_connections_as_on" else "ls18_us1869_2025")
+                    self.observe(src, f"refills.{metric}", "state", c, val, manual.STATE_METRICS[metric][1],
+                                 as_on=key if metric == "pmuy_connections_as_on" else None,
+                                 period=None if metric == "pmuy_connections_as_on" else f"FY {key}")
             self.observe("pmuy_bsc_state", "bsc_done", "state", c, m["bsc_done"], "households", period="FY 2024-25")
             self.observe("pmuy_bsc_state", "hoses_replaced", "state", c, m["hoses_replaced"], "hoses", period="FY 2024-25")
 

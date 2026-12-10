@@ -37,6 +37,9 @@ class Indicator:
 
 H1 = "ppac_lpg_profile_h1_fy27"
 Q1 = "ppac_lpg_profile_q1_fy27"
+LS3110 = "ls18_us3110_2026"
+LS1869 = "ls18_us1869_2025"
+LS3088 = "ls18_us3088_2025"
 
 CATALOGUE: tuple[Indicator, ...] = (
     # ----------------------------------------------------------------- observed (state)
@@ -104,6 +107,37 @@ CATALOGUE: tuple[Indicator, ...] = (
     Indicator("hose_replacement_rate_pct", "Hose replacement rate in safety checks", "%", "calculated", "district",
               "Share of checked households whose hose was replaced with a Suraksha hose (FY 2024-25 campaign).",
               ("pmuy_bsc_district",), formula="hoses_replaced / bsc_done x 100"),
+    # ------------------------------------------- PMUY usage (Lok Sabha answers, IOCL for PSU OMCs)
+    Indicator("pmuy_pcc_fy26", "PMUY refills per connection, FY 2025-26", "refills/year", "observed", "state",
+              "Per-connection consumption of PMUY beneficiaries: 14.2-kg refill equivalents taken per PMUY connection in the year.",
+              (LS3110,), direction="up",
+              caveats=("An average: it does not show how many households refill regularly.",
+                       "Connections released during the year pull the average down because they had less time to refill.")),
+    Indicator("pmuy_pcc_fy25", "PMUY refills per connection, FY 2024-25", "refills/year", "observed", "state",
+              "Per-connection consumption of PMUY beneficiaries in FY 2024-25 (14.2-kg refill equivalents).",
+              (LS3110,), direction="up", caveats=("An average: it does not show how many households refill regularly.",)),
+    Indicator("pmuy_pcc_change_fy25_fy26", "Change in PMUY refills per connection, FY 2024-25 -> FY 2025-26", "refills/year", "calculated", "state",
+              "Year-on-year change in per-connection consumption. Negative values mark States where PMUY refill use fell.",
+              (LS3110,), formula="pmuy_pcc_fy26 - pmuy_pcc_fy25", direction="up",
+              caveats=("FY 2025-26 ended as the West Asia supply crisis began (March 2026).",)),
+    Indicator("zero_refill_fy25", "PMUY consumers who took no refill, FY 2024-25", "beneficiaries", "observed", "state",
+              "Number of PMUY consumers who did not take a single refill during FY 2024-25.", (LS1869,),
+              caveats=("A connection with no refill in a year may still be used in other years.",)),
+    Indicator("zero_refill_share_fy25_pct", "Share of PMUY connections with no refill, FY 2024-25", "%", "calculated", "state",
+              "PMUY consumers who took no refill in FY 2024-25 as a share of PMUY connections at the end of that year.",
+              (LS1869, LS3088), formula="zero_refill_fy25 / pmuy_connections_2025_04 x 100", direction="down",
+              caveats=("Denominator: PMUY connections as on 01.04.2025 (Lok Sabha US 3088, Annexure-A).",
+                       "The two tables come from different answers of the same Ministry; both cite IOCL for the PSU OMCs.")),
+    Indicator("pmuy_connections_2025_04", "PMUY connections as on 01.04.2025", "connections", "observed", "state",
+              "PMUY connections by State as on 1 April 2025.", (LS3088,)),
+    Indicator("pmuy_growth_fy25_pct", "Growth in PMUY connections, 01.04.2024 -> 01.04.2025", "%", "calculated", "state",
+              "Year-on-year change in the PMUY connection count.", (LS3088,),
+              formula="(pmuy_connections_2025_04 / pmuy_connections_2024_04 - 1) x 100",
+              caveats=("Only 0.92 lakh connections were released nationally in FY 2024-25, so changes are small and can be negative after record clean-up.",)),
+    Indicator("pmuy_cagr_2021_2025_pct", "Annual growth in PMUY connections, 01.04.2021 -> 01.04.2025 (CAGR)", "%", "calculated", "state",
+              "Compound annual growth of the PMUY connection count over the Ujjwala 2.0 and 75-lakh expansion years.", (LS3088,),
+              formula="((pmuy_connections_2025_04 / pmuy_connections_2021_04) ^ (1/4) - 1) x 100",
+              caveats=("Growth reflects how many new connections were allotted to the State, not demand alone.",)),
 )
 
 BY_ID = {i.id: i for i in CATALOGUE}

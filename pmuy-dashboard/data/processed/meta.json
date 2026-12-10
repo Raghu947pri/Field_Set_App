@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10T16:07:24.712759+00:00",
- "run_id": "a8500d93-501b-4408-99c5-935bcc931d44",
+ "generated_at": "2026-12-10T21:13:39.047092+00:00",
+ "run_id": "944b20cf-173d-45ac-83ff-854963146506",
  "pipeline_version": "1.0.0",
  "data_mode": "historical",
  "data_mode_label": "Historical data - official releases ingested by the pipeline; not a live feed",
@@ -10,9 +10,9 @@
   "pmuy_portal": "2026-09-23",
   "prices": "2026-06-07"
  },
- "observations": 1886,
+ "observations": 2600,
  "checks": {
-  "pass": 71,
+  "pass": 78,
   "warn": 1,
   "fail": 0
  }

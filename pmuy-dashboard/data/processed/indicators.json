@@ -340,5 +340,199 @@
   "formula": "hoses_replaced / bsc_done x 100",
   "direction": "neutral",
   "caveats": []
+ },
+ {
+  "id": "pmuy_pcc_fy26",
+  "label": "PMUY refills per connection, FY 2025-26",
+  "unit": "refills/year",
+  "kind": "observed",
+  "level": "state",
+  "description": "Per-connection consumption of PMUY beneficiaries: 14.2-kg refill equivalents taken per PMUY connection in the year.",
+  "source_ids": [
+   "ls18_us3110_2026"
+  ],
+  "formula": null,
+  "direction": "up",
+  "caveats": [
+   "An average: it does not show how many households refill regularly.",
+   "Connections released during the year pull the average down because they had less time to refill."
+  ]
+ },
+ {
+  "id": "pmuy_pcc_fy25",
+  "label": "PMUY refills per connection, FY 2024-25",
+  "unit": "refills/year",
+  "kind": "observed",
+  "level": "state",
+  "description": "Per-connection consumption of PMUY beneficiaries in FY 2024-25 (14.2-kg refill equivalents).",
+  "source_ids": [
+   "ls18_us3110_2026"
+  ],
+  "formula": null,
+  "direction": "up",
+  "caveats": [
+   "An average: it does not show how many households refill regularly."
+  ]
+ },
+ {
+  "id": "pmuy_pcc_change_fy25_fy26",
+  "label": "Change in PMUY refills per connection, FY 2024-25 -> FY 2025-26",
+  "unit": "refills/year",
+  "kind": "calculated",
+  "level": "state",
+  "description": "Year-on-year change in per-connection consumption. Negative values mark States where PMUY refill use fell.",
+  "source_ids": [
+   "ls18_us3110_2026"
+  ],
+  "formula": "pmuy_pcc_fy26 - pmuy_pcc_fy25",
+  "direction": "up",
+  "caveats": [
+   "FY 2025-26 ended as the West Asia supply crisis began (March 2026)."
+  ]
+ },
+ {
+  "id": "zero_refill_fy25",
+  "label": "PMUY consumers who took no refill, FY 2024-25",
+  "unit": "beneficiaries",
+  "kind": "observed",
+  "level": "state",
+  "description": "Number of PMUY consumers who did not take a single refill during FY 2024-25.",
+  "source_ids": [
+   "ls18_us1869_2025"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": [
+   "A connection with no refill in a year may still be used in other years."
+  ]
+ },
+ {
+  "id": "zero_refill_share_fy25_pct",
+  "label": "Share of PMUY connections with no refill, FY 2024-25",
+  "unit": "%",
+  "kind": "calculated",
+  "level": "state",
+  "description": "PMUY consumers who took no refill in FY 2024-25 as a share of PMUY connections at the end of that year.",
+  "source_ids": [
+   "ls18_us1869_2025",
+   "ls18_us3088_2025"
+  ],
+  "formula": "zero_refill_fy25 / pmuy_connections_2025_04 x 100",
+  "direction": "down",
+  "caveats": [
+   "Denominator: PMUY connections as on 01.04.2025 (Lok Sabha US 3088, Annexure-A).",
+   "The two tables come from different answers of the same Ministry; both cite IOCL for the PSU OMCs."
+  ]
+ },
+ {
+  "id": "pmuy_connections_2025_04",
+  "label": "PMUY connections as on 01.04.2025",
+  "unit": "connections",
+  "kind": "observed",
+  "level": "state",
+  "description": "PMUY connections by State as on 1 April 2025.",
+  "source_ids": [
+   "ls18_us3088_2025"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": []
+ },
+ {
+  "id": "pmuy_growth_fy25_pct",
+  "label": "Growth in PMUY connections, 01.04.2024 -> 01.04.2025",
+  "unit": "%",
+  "kind": "calculated",
+  "level": "state",
+  "description": "Year-on-year change in the PMUY connection count.",
+  "source_ids": [
+   "ls18_us3088_2025"
+  ],
+  "formula": "(pmuy_connections_2025_04 / pmuy_connections_2024_04 - 1) x 100",
+  "direction": "neutral",
+  "caveats": [
+   "Only 0.92 lakh connections were released nationally in FY 2024-25, so changes are small and can be negative after record clean-up."
+  ]
+ },
+ {
+  "id": "pmuy_cagr_2021_2025_pct",
+  "label": "Annual growth in PMUY connections, 01.04.2021 -> 01.04.2025 (CAGR)",
+  "unit": "%",
+  "kind": "calculated",
+  "level": "state",
+  "description": "Compound annual growth of the PMUY connection count over the Ujjwala 2.0 and 75-lakh expansion years.",
+  "source_ids": [
+   "ls18_us3088_2025"
+  ],
+  "formula": "((pmuy_connections_2025_04 / pmuy_connections_2021_04) ^ (1/4) - 1) x 100",
+  "direction": "neutral",
+  "caveats": [
+   "Growth reflects how many new connections were allotted to the State, not demand alone."
+  ]
+ },
+ {
+  "id": "refills.connections_released",
+  "label": "PMUY connections released in the year",
+  "unit": "connections",
+  "kind": "observed",
+  "level": "state",
+  "description": "PMUY connections released in the year as stated in Parliament answers of the Ministry of Petroleum & Natural Gas.",
+  "source_ids": [
+   "ls18_us1869_2025"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": [
+   "Transcribed from the annexure table of the cited answer."
+  ]
+ },
+ {
+  "id": "refills.pcc",
+  "label": "PMUY per-capita consumption (refills per year)",
+  "unit": "refills/year",
+  "kind": "observed",
+  "level": "state",
+  "description": "PMUY per-capita consumption (refills per year) as stated in Parliament answers of the Ministry of Petroleum & Natural Gas.",
+  "source_ids": [
+   "ls18_us1869_2025",
+   "ls18_us3110_2026"
+  ],
+  "formula": null,
+  "direction": "up",
+  "caveats": [
+   "Transcribed from the annexure table of the cited answer."
+  ]
+ },
+ {
+  "id": "refills.pmuy_connections_as_on",
+  "label": "PMUY connections (as on date)",
+  "unit": "connections",
+  "kind": "observed",
+  "level": "state",
+  "description": "PMUY connections (as on date) as stated in Parliament answers of the Ministry of Petroleum & Natural Gas.",
+  "source_ids": [
+   "ls18_us3088_2025"
+  ],
+  "formula": null,
+  "direction": "neutral",
+  "caveats": [
+   "Transcribed from the annexure table of the cited answer."
+  ]
+ },
+ {
+  "id": "refills.zero_refill_beneficiaries",
+  "label": "PMUY beneficiaries with no refill in the year",
+  "unit": "beneficiaries",
+  "kind": "observed",
+  "level": "state",
+  "description": "PMUY beneficiaries with no refill in the year as stated in Parliament answers of the Ministry of Petroleum & Natural Gas.",
+  "source_ids": [
+   "ls18_us1869_2025"
+  ],
+  "formula": null,
+  "direction": "down",
+  "caveats": [
+   "Transcribed from the annexure table of the cited answer."
+  ]
  }
 ]

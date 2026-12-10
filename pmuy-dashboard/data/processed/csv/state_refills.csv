@@ -1,0 +1,712 @@
+state_label,fiscal_year,metric,value,unit,source_id,table_ref
+Andaman and Nicobar Islands,2023-24,pcc,5.60,refills/year,ls18_us3110_2026,Annexure-A
+Andaman and Nicobar Islands,2024-25,pcc,6.06,refills/year,ls18_us3110_2026,Annexure-A
+Andaman and Nicobar Islands,2025-26,pcc,5.30,refills/year,ls18_us3110_2026,Annexure-A
+Andhra Pradesh,2023-24,pcc,3.73,refills/year,ls18_us3110_2026,Annexure-A
+Andhra Pradesh,2024-25,pcc,4.42,refills/year,ls18_us3110_2026,Annexure-A
+Andhra Pradesh,2025-26,pcc,4.67,refills/year,ls18_us3110_2026,Annexure-A
+Arunachal Pradesh,2023-24,pcc,3.77,refills/year,ls18_us3110_2026,Annexure-A
+Arunachal Pradesh,2024-25,pcc,4.14,refills/year,ls18_us3110_2026,Annexure-A
+Arunachal Pradesh,2025-26,pcc,4.21,refills/year,ls18_us3110_2026,Annexure-A
+Assam,2023-24,pcc,2.96,refills/year,ls18_us3110_2026,Annexure-A
+Assam,2024-25,pcc,3.36,refills/year,ls18_us3110_2026,Annexure-A
+Assam,2025-26,pcc,3.74,refills/year,ls18_us3110_2026,Annexure-A
+Bihar,2023-24,pcc,3.82,refills/year,ls18_us3110_2026,Annexure-A
+Bihar,2024-25,pcc,4.15,refills/year,ls18_us3110_2026,Annexure-A
+Bihar,2025-26,pcc,4.60,refills/year,ls18_us3110_2026,Annexure-A
+Chandigarh,2023-24,pcc,4.88,refills/year,ls18_us3110_2026,Annexure-A
+Chandigarh,2024-25,pcc,7.26,refills/year,ls18_us3110_2026,Annexure-A
+Chandigarh,2025-26,pcc,7.17,refills/year,ls18_us3110_2026,Annexure-A
+Chhattisgarh,2023-24,pcc,1.92,refills/year,ls18_us3110_2026,Annexure-A
+Chhattisgarh,2024-25,pcc,2.39,refills/year,ls18_us3110_2026,Annexure-A
+Chhattisgarh,2025-26,pcc,2.57,refills/year,ls18_us3110_2026,Annexure-A
+Dadra & Nagar Haveli and Daman & Diu,2023-24,pcc,4.92,refills/year,ls18_us3110_2026,Annexure-A
+Dadra & Nagar Haveli and Daman & Diu,2024-25,pcc,4.92,refills/year,ls18_us3110_2026,Annexure-A
+Dadra & Nagar Haveli and Daman & Diu,2025-26,pcc,4.79,refills/year,ls18_us3110_2026,Annexure-A
+Delhi,2023-24,pcc,6.61,refills/year,ls18_us3110_2026,Annexure-A
+Delhi,2024-25,pcc,7.57,refills/year,ls18_us3110_2026,Annexure-A
+Delhi,2025-26,pcc,7.45,refills/year,ls18_us3110_2026,Annexure-A
+Goa,2023-24,pcc,3.93,refills/year,ls18_us3110_2026,Annexure-A
+Goa,2024-25,pcc,4.27,refills/year,ls18_us3110_2026,Annexure-A
+Goa,2025-26,pcc,4.67,refills/year,ls18_us3110_2026,Annexure-A
+Gujarat,2023-24,pcc,4.76,refills/year,ls18_us3110_2026,Annexure-A
+Gujarat,2024-25,pcc,5.31,refills/year,ls18_us3110_2026,Annexure-A
+Gujarat,2025-26,pcc,5.65,refills/year,ls18_us3110_2026,Annexure-A
+Haryana,2023-24,pcc,6.10,refills/year,ls18_us3110_2026,Annexure-A
+Haryana,2024-25,pcc,6.76,refills/year,ls18_us3110_2026,Annexure-A
+Haryana,2025-26,pcc,6.81,refills/year,ls18_us3110_2026,Annexure-A
+Himachal Pradesh,2023-24,pcc,4.08,refills/year,ls18_us3110_2026,Annexure-A
+Himachal Pradesh,2024-25,pcc,4.47,refills/year,ls18_us3110_2026,Annexure-A
+Himachal Pradesh,2025-26,pcc,4.34,refills/year,ls18_us3110_2026,Annexure-A
+Jammu and Kashmir,2023-24,pcc,3.43,refills/year,ls18_us3110_2026,Annexure-A
+Jammu and Kashmir,2024-25,pcc,4.03,refills/year,ls18_us3110_2026,Annexure-A
+Jammu and Kashmir,2025-26,pcc,4.30,refills/year,ls18_us3110_2026,Annexure-A
+Jharkhand,2023-24,pcc,2.73,refills/year,ls18_us3110_2026,Annexure-A
+Jharkhand,2024-25,pcc,3.20,refills/year,ls18_us3110_2026,Annexure-A
+Jharkhand,2025-26,pcc,3.80,refills/year,ls18_us3110_2026,Annexure-A
+Karnataka,2023-24,pcc,4.76,refills/year,ls18_us3110_2026,Annexure-A
+Karnataka,2024-25,pcc,5.35,refills/year,ls18_us3110_2026,Annexure-A
+Karnataka,2025-26,pcc,5.60,refills/year,ls18_us3110_2026,Annexure-A
+Kerala,2023-24,pcc,3.99,refills/year,ls18_us3110_2026,Annexure-A
+Kerala,2024-25,pcc,4.40,refills/year,ls18_us3110_2026,Annexure-A
+Kerala,2025-26,pcc,4.79,refills/year,ls18_us3110_2026,Annexure-A
+Ladakh,2023-24,pcc,2.97,refills/year,ls18_us3110_2026,Annexure-A
+Ladakh,2024-25,pcc,4.54,refills/year,ls18_us3110_2026,Annexure-A
+Ladakh,2025-26,pcc,5.32,refills/year,ls18_us3110_2026,Annexure-A
+Lakshadweep,2023-24,pcc,3.82,refills/year,ls18_us3110_2026,Annexure-A
+Lakshadweep,2024-25,pcc,3.60,refills/year,ls18_us3110_2026,Annexure-A
+Lakshadweep,2025-26,pcc,4.26,refills/year,ls18_us3110_2026,Annexure-A
+Madhya Pradesh,2023-24,pcc,3.11,refills/year,ls18_us3110_2026,Annexure-A
+Madhya Pradesh,2024-25,pcc,3.50,refills/year,ls18_us3110_2026,Annexure-A
+Madhya Pradesh,2025-26,pcc,3.81,refills/year,ls18_us3110_2026,Annexure-A
+Maharashtra,2023-24,pcc,4.62,refills/year,ls18_us3110_2026,Annexure-A
+Maharashtra,2024-25,pcc,5.19,refills/year,ls18_us3110_2026,Annexure-A
+Maharashtra,2025-26,pcc,5.45,refills/year,ls18_us3110_2026,Annexure-A
+Manipur,2023-24,pcc,4.24,refills/year,ls18_us3110_2026,Annexure-A
+Manipur,2024-25,pcc,4.40,refills/year,ls18_us3110_2026,Annexure-A
+Manipur,2025-26,pcc,4.60,refills/year,ls18_us3110_2026,Annexure-A
+Meghalaya,2023-24,pcc,2.40,refills/year,ls18_us3110_2026,Annexure-A
+Meghalaya,2024-25,pcc,2.60,refills/year,ls18_us3110_2026,Annexure-A
+Meghalaya,2025-26,pcc,2.97,refills/year,ls18_us3110_2026,Annexure-A
+Mizoram,2023-24,pcc,4.70,refills/year,ls18_us3110_2026,Annexure-A
+Mizoram,2024-25,pcc,5.37,refills/year,ls18_us3110_2026,Annexure-A
+Mizoram,2025-26,pcc,5.60,refills/year,ls18_us3110_2026,Annexure-A
+Nagaland,2023-24,pcc,3.23,refills/year,ls18_us3110_2026,Annexure-A
+Nagaland,2024-25,pcc,3.97,refills/year,ls18_us3110_2026,Annexure-A
+Nagaland,2025-26,pcc,4.41,refills/year,ls18_us3110_2026,Annexure-A
+Odisha,2023-24,pcc,3.46,refills/year,ls18_us3110_2026,Annexure-A
+Odisha,2024-25,pcc,4.03,refills/year,ls18_us3110_2026,Annexure-A
+Odisha,2025-26,pcc,4.44,refills/year,ls18_us3110_2026,Annexure-A
+Puducherry,2023-24,pcc,6.25,refills/year,ls18_us3110_2026,Annexure-A
+Puducherry,2024-25,pcc,6.91,refills/year,ls18_us3110_2026,Annexure-A
+Puducherry,2025-26,pcc,7.05,refills/year,ls18_us3110_2026,Annexure-A
+Punjab,2023-24,pcc,5.52,refills/year,ls18_us3110_2026,Annexure-A
+Punjab,2024-25,pcc,5.63,refills/year,ls18_us3110_2026,Annexure-A
+Punjab,2025-26,pcc,5.54,refills/year,ls18_us3110_2026,Annexure-A
+Rajasthan,2023-24,pcc,4.45,refills/year,ls18_us3110_2026,Annexure-A
+Rajasthan,2024-25,pcc,4.93,refills/year,ls18_us3110_2026,Annexure-A
+Rajasthan,2025-26,pcc,5.13,refills/year,ls18_us3110_2026,Annexure-A
+Sikkim,2023-24,pcc,3.62,refills/year,ls18_us3110_2026,Annexure-A
+Sikkim,2024-25,pcc,4.77,refills/year,ls18_us3110_2026,Annexure-A
+Sikkim,2025-26,pcc,5.27,refills/year,ls18_us3110_2026,Annexure-A
+Tamil Nadu,2023-24,pcc,4.38,refills/year,ls18_us3110_2026,Annexure-A
+Tamil Nadu,2024-25,pcc,4.81,refills/year,ls18_us3110_2026,Annexure-A
+Tamil Nadu,2025-26,pcc,5.08,refills/year,ls18_us3110_2026,Annexure-A
+Telangana,2023-24,pcc,3.47,refills/year,ls18_us3110_2026,Annexure-A
+Telangana,2024-25,pcc,3.67,refills/year,ls18_us3110_2026,Annexure-A
+Telangana,2025-26,pcc,3.72,refills/year,ls18_us3110_2026,Annexure-A
+Tripura,2023-24,pcc,2.67,refills/year,ls18_us3110_2026,Annexure-A
+Tripura,2024-25,pcc,3.20,refills/year,ls18_us3110_2026,Annexure-A
+Tripura,2025-26,pcc,3.71,refills/year,ls18_us3110_2026,Annexure-A
+Uttar Pradesh,2023-24,pcc,4.56,refills/year,ls18_us3110_2026,Annexure-A
+Uttar Pradesh,2024-25,pcc,5.08,refills/year,ls18_us3110_2026,Annexure-A
+Uttar Pradesh,2025-26,pcc,5.43,refills/year,ls18_us3110_2026,Annexure-A
+Uttarakhand,2023-24,pcc,4.88,refills/year,ls18_us3110_2026,Annexure-A
+Uttarakhand,2024-25,pcc,5.04,refills/year,ls18_us3110_2026,Annexure-A
+Uttarakhand,2025-26,pcc,5.22,refills/year,ls18_us3110_2026,Annexure-A
+West Bengal,2023-24,pcc,3.90,refills/year,ls18_us3110_2026,Annexure-A
+West Bengal,2024-25,pcc,4.78,refills/year,ls18_us3110_2026,Annexure-A
+West Bengal,2025-26,pcc,5.16,refills/year,ls18_us3110_2026,Annexure-A
+Chandigarh,2021-22,pcc,5.14,refills/year,ls18_us1869_2025,Annexure-B
+Chandigarh,2022-23,pcc,5.80,refills/year,ls18_us1869_2025,Annexure-B
+Delhi,2021-22,pcc,6.32,refills/year,ls18_us1869_2025,Annexure-B
+Delhi,2022-23,pcc,7.83,refills/year,ls18_us1869_2025,Annexure-B
+Haryana,2021-22,pcc,5.39,refills/year,ls18_us1869_2025,Annexure-B
+Haryana,2022-23,pcc,6.03,refills/year,ls18_us1869_2025,Annexure-B
+Himachal Pradesh,2021-22,pcc,4.08,refills/year,ls18_us1869_2025,Annexure-B
+Himachal Pradesh,2022-23,pcc,4.07,refills/year,ls18_us1869_2025,Annexure-B
+Jammu & Kashmir,2021-22,pcc,2.92,refills/year,ls18_us1869_2025,Annexure-B
+Jammu & Kashmir,2022-23,pcc,3.12,refills/year,ls18_us1869_2025,Annexure-B
+Ladakh,2021-22,pcc,3.49,refills/year,ls18_us1869_2025,Annexure-B
+Ladakh,2022-23,pcc,3.85,refills/year,ls18_us1869_2025,Annexure-B
+Punjab,2021-22,pcc,4.96,refills/year,ls18_us1869_2025,Annexure-B
+Punjab,2022-23,pcc,5.23,refills/year,ls18_us1869_2025,Annexure-B
+Rajasthan,2021-22,pcc,4.12,refills/year,ls18_us1869_2025,Annexure-B
+Rajasthan,2022-23,pcc,4.38,refills/year,ls18_us1869_2025,Annexure-B
+Uttar Pradesh,2021-22,pcc,4.14,refills/year,ls18_us1869_2025,Annexure-B
+Uttar Pradesh,2022-23,pcc,4.06,refills/year,ls18_us1869_2025,Annexure-B
+Uttarakhand,2021-22,pcc,4.77,refills/year,ls18_us1869_2025,Annexure-B
+Uttarakhand,2022-23,pcc,4.74,refills/year,ls18_us1869_2025,Annexure-B
+Andaman & Nicobar,2021-22,pcc,4.10,refills/year,ls18_us1869_2025,Annexure-B
+Andaman & Nicobar,2022-23,pcc,4.37,refills/year,ls18_us1869_2025,Annexure-B
+Arunachal Pradesh,2021-22,pcc,3.74,refills/year,ls18_us1869_2025,Annexure-B
+Arunachal Pradesh,2022-23,pcc,3.73,refills/year,ls18_us1869_2025,Annexure-B
+Assam,2021-22,pcc,2.72,refills/year,ls18_us1869_2025,Annexure-B
+Assam,2022-23,pcc,2.91,refills/year,ls18_us1869_2025,Annexure-B
+Bihar,2021-22,pcc,3.92,refills/year,ls18_us1869_2025,Annexure-B
+Bihar,2022-23,pcc,3.64,refills/year,ls18_us1869_2025,Annexure-B
+Jharkhand,2021-22,pcc,2.55,refills/year,ls18_us1869_2025,Annexure-B
+Jharkhand,2022-23,pcc,2.51,refills/year,ls18_us1869_2025,Annexure-B
+Manipur,2021-22,pcc,5.04,refills/year,ls18_us1869_2025,Annexure-B
+Manipur,2022-23,pcc,5.12,refills/year,ls18_us1869_2025,Annexure-B
+Meghalaya,2021-22,pcc,2.65,refills/year,ls18_us1869_2025,Annexure-B
+Meghalaya,2022-23,pcc,2.94,refills/year,ls18_us1869_2025,Annexure-B
+Mizoram,2021-22,pcc,4.80,refills/year,ls18_us1869_2025,Annexure-B
+Mizoram,2022-23,pcc,4.84,refills/year,ls18_us1869_2025,Annexure-B
+Nagaland,2021-22,pcc,3.46,refills/year,ls18_us1869_2025,Annexure-B
+Nagaland,2022-23,pcc,3.49,refills/year,ls18_us1869_2025,Annexure-B
+Odisha,2021-22,pcc,3.02,refills/year,ls18_us1869_2025,Annexure-B
+Odisha,2022-23,pcc,3.10,refills/year,ls18_us1869_2025,Annexure-B
+Sikkim,2021-22,pcc,3.46,refills/year,ls18_us1869_2025,Annexure-B
+Sikkim,2022-23,pcc,3.61,refills/year,ls18_us1869_2025,Annexure-B
+Tripura,2021-22,pcc,2.68,refills/year,ls18_us1869_2025,Annexure-B
+Tripura,2022-23,pcc,2.66,refills/year,ls18_us1869_2025,Annexure-B
+West Bengal,2021-22,pcc,3.49,refills/year,ls18_us1869_2025,Annexure-B
+West Bengal,2022-23,pcc,3.47,refills/year,ls18_us1869_2025,Annexure-B
+Chhattisgarh,2021-22,pcc,1.81,refills/year,ls18_us1869_2025,Annexure-B
+Chhattisgarh,2022-23,pcc,1.73,refills/year,ls18_us1869_2025,Annexure-B
+Dadra & Nagar Haveli,2021-22,pcc,4.34,refills/year,ls18_us1869_2025,Annexure-B
+Dadra & Nagar Haveli,2022-23,pcc,4.72,refills/year,ls18_us1869_2025,Annexure-B
+Goa,2021-22,pcc,4.62,refills/year,ls18_us1869_2025,Annexure-B
+Goa,2022-23,pcc,4.35,refills/year,ls18_us1869_2025,Annexure-B
+Gujarat,2021-22,pcc,4.49,refills/year,ls18_us1869_2025,Annexure-B
+Gujarat,2022-23,pcc,4.68,refills/year,ls18_us1869_2025,Annexure-B
+Madhya Pradesh,2021-22,pcc,2.92,refills/year,ls18_us1869_2025,Annexure-B
+Madhya Pradesh,2022-23,pcc,2.97,refills/year,ls18_us1869_2025,Annexure-B
+Maharashtra,2021-22,pcc,4.23,refills/year,ls18_us1869_2025,Annexure-B
+Maharashtra,2022-23,pcc,4.44,refills/year,ls18_us1869_2025,Annexure-B
+Andhra Pradesh,2021-22,pcc,3.81,refills/year,ls18_us1869_2025,Annexure-B
+Andhra Pradesh,2022-23,pcc,4.07,refills/year,ls18_us1869_2025,Annexure-B
+Karnataka,2021-22,pcc,4.53,refills/year,ls18_us1869_2025,Annexure-B
+Karnataka,2022-23,pcc,4.71,refills/year,ls18_us1869_2025,Annexure-B
+Kerala,2021-22,pcc,4.13,refills/year,ls18_us1869_2025,Annexure-B
+Kerala,2022-23,pcc,4.19,refills/year,ls18_us1869_2025,Annexure-B
+Lakshadweep,2021-22,pcc,4.05,refills/year,ls18_us1869_2025,Annexure-B
+Lakshadweep,2022-23,pcc,3.47,refills/year,ls18_us1869_2025,Annexure-B
+Pondicherry,2021-22,pcc,6.14,refills/year,ls18_us1869_2025,Annexure-B
+Pondicherry,2022-23,pcc,5.95,refills/year,ls18_us1869_2025,Annexure-B
+Tamil Nadu,2021-22,pcc,4.12,refills/year,ls18_us1869_2025,Annexure-B
+Tamil Nadu,2022-23,pcc,4.28,refills/year,ls18_us1869_2025,Annexure-B
+Telangana,2021-22,pcc,3.47,refills/year,ls18_us1869_2025,Annexure-B
+Telangana,2022-23,pcc,3.62,refills/year,ls18_us1869_2025,Annexure-B
+Andaman and Nicobar Islands,2020-21,zero_refill_beneficiaries,581,beneficiaries,ls18_us1869_2025,Annexure-C
+Andaman and Nicobar Islands,2021-22,zero_refill_beneficiaries,"2,574",beneficiaries,ls18_us1869_2025,Annexure-C
+Andaman and Nicobar Islands,2022-23,zero_refill_beneficiaries,"1,125",beneficiaries,ls18_us1869_2025,Annexure-C
+Andaman and Nicobar Islands,2023-24,zero_refill_beneficiaries,"1,041",beneficiaries,ls18_us1869_2025,Annexure-C
+Andaman and Nicobar Islands,2024-25,zero_refill_beneficiaries,"1,433",beneficiaries,ls18_us1869_2025,Annexure-C
+Andhra Pradesh,2020-21,zero_refill_beneficiaries,"1,093",beneficiaries,ls18_us1869_2025,Annexure-C
+Andhra Pradesh,2021-22,zero_refill_beneficiaries,"26,515",beneficiaries,ls18_us1869_2025,Annexure-C
+Andhra Pradesh,2022-23,zero_refill_beneficiaries,"31,670",beneficiaries,ls18_us1869_2025,Annexure-C
+Andhra Pradesh,2023-24,zero_refill_beneficiaries,"1,00,811",beneficiaries,ls18_us1869_2025,Annexure-C
+Andhra Pradesh,2024-25,zero_refill_beneficiaries,"60,447",beneficiaries,ls18_us1869_2025,Annexure-C
+Arunachal Pradesh,2020-21,zero_refill_beneficiaries,181,beneficiaries,ls18_us1869_2025,Annexure-C
+Arunachal Pradesh,2021-22,zero_refill_beneficiaries,"6,395",beneficiaries,ls18_us1869_2025,Annexure-C
+Arunachal Pradesh,2022-23,zero_refill_beneficiaries,"8,090",beneficiaries,ls18_us1869_2025,Annexure-C
+Arunachal Pradesh,2023-24,zero_refill_beneficiaries,"9,705",beneficiaries,ls18_us1869_2025,Annexure-C
+Arunachal Pradesh,2024-25,zero_refill_beneficiaries,"8,932",beneficiaries,ls18_us1869_2025,Annexure-C
+Assam,2020-21,zero_refill_beneficiaries,"67,701",beneficiaries,ls18_us1869_2025,Annexure-C
+Assam,2021-22,zero_refill_beneficiaries,"8,63,541",beneficiaries,ls18_us1869_2025,Annexure-C
+Assam,2022-23,zero_refill_beneficiaries,"10,51,029",beneficiaries,ls18_us1869_2025,Annexure-C
+Assam,2023-24,zero_refill_beneficiaries,"12,80,551",beneficiaries,ls18_us1869_2025,Annexure-C
+Assam,2024-25,zero_refill_beneficiaries,"14,88,148",beneficiaries,ls18_us1869_2025,Annexure-C
+Bihar,2020-21,zero_refill_beneficiaries,"1,14,455",beneficiaries,ls18_us1869_2025,Annexure-C
+Bihar,2021-22,zero_refill_beneficiaries,"7,48,881",beneficiaries,ls18_us1869_2025,Annexure-C
+Bihar,2022-23,zero_refill_beneficiaries,"10,70,552",beneficiaries,ls18_us1869_2025,Annexure-C
+Bihar,2023-24,zero_refill_beneficiaries,"13,94,091",beneficiaries,ls18_us1869_2025,Annexure-C
+Bihar,2024-25,zero_refill_beneficiaries,"15,20,952",beneficiaries,ls18_us1869_2025,Annexure-C
+Chandigarh,2021-22,zero_refill_beneficiaries,12,beneficiaries,ls18_us1869_2025,Annexure-C
+Chandigarh,2022-23,zero_refill_beneficiaries,9,beneficiaries,ls18_us1869_2025,Annexure-C
+Chandigarh,2023-24,zero_refill_beneficiaries,99,beneficiaries,ls18_us1869_2025,Annexure-C
+Chandigarh,2024-25,zero_refill_beneficiaries,43,beneficiaries,ls18_us1869_2025,Annexure-C
+Chhattisgarh,2020-21,zero_refill_beneficiaries,"2,05,484",beneficiaries,ls18_us1869_2025,Annexure-C
+Chhattisgarh,2021-22,zero_refill_beneficiaries,"10,79,938",beneficiaries,ls18_us1869_2025,Annexure-C
+Chhattisgarh,2022-23,zero_refill_beneficiaries,"12,71,260",beneficiaries,ls18_us1869_2025,Annexure-C
+Chhattisgarh,2023-24,zero_refill_beneficiaries,"12,62,743",beneficiaries,ls18_us1869_2025,Annexure-C
+Chhattisgarh,2024-25,zero_refill_beneficiaries,"12,32,813",beneficiaries,ls18_us1869_2025,Annexure-C
+Dadra & Nagar Haveli and Daman & Diu,2020-21,zero_refill_beneficiaries,46,beneficiaries,ls18_us1869_2025,Annexure-C
+Dadra & Nagar Haveli and Daman & Diu,2021-22,zero_refill_beneficiaries,184,beneficiaries,ls18_us1869_2025,Annexure-C
+Dadra & Nagar Haveli and Daman & Diu,2022-23,zero_refill_beneficiaries,44,beneficiaries,ls18_us1869_2025,Annexure-C
+Dadra & Nagar Haveli and Daman & Diu,2023-24,zero_refill_beneficiaries,449,beneficiaries,ls18_us1869_2025,Annexure-C
+Dadra & Nagar Haveli and Daman & Diu,2024-25,zero_refill_beneficiaries,660,beneficiaries,ls18_us1869_2025,Annexure-C
+Delhi,2020-21,zero_refill_beneficiaries,683,beneficiaries,ls18_us1869_2025,Annexure-C
+Delhi,2021-22,zero_refill_beneficiaries,"4,507",beneficiaries,ls18_us1869_2025,Annexure-C
+Delhi,2022-23,zero_refill_beneficiaries,"5,239",beneficiaries,ls18_us1869_2025,Annexure-C
+Delhi,2023-24,zero_refill_beneficiaries,"10,393",beneficiaries,ls18_us1869_2025,Annexure-C
+Delhi,2024-25,zero_refill_beneficiaries,"10,294",beneficiaries,ls18_us1869_2025,Annexure-C
+Goa,2020-21,zero_refill_beneficiaries,11,beneficiaries,ls18_us1869_2025,Annexure-C
+Goa,2021-22,zero_refill_beneficiaries,58,beneficiaries,ls18_us1869_2025,Annexure-C
+Goa,2022-23,zero_refill_beneficiaries,53,beneficiaries,ls18_us1869_2025,Annexure-C
+Goa,2023-24,zero_refill_beneficiaries,72,beneficiaries,ls18_us1869_2025,Annexure-C
+Goa,2024-25,zero_refill_beneficiaries,84,beneficiaries,ls18_us1869_2025,Annexure-C
+Gujarat,2020-21,zero_refill_beneficiaries,"27,437",beneficiaries,ls18_us1869_2025,Annexure-C
+Gujarat,2021-22,zero_refill_beneficiaries,"2,49,750",beneficiaries,ls18_us1869_2025,Annexure-C
+Gujarat,2022-23,zero_refill_beneficiaries,"2,44,519",beneficiaries,ls18_us1869_2025,Annexure-C
+Gujarat,2023-24,zero_refill_beneficiaries,"3,45,994",beneficiaries,ls18_us1869_2025,Annexure-C
+Gujarat,2024-25,zero_refill_beneficiaries,"2,92,156",beneficiaries,ls18_us1869_2025,Annexure-C
+Haryana,2020-21,zero_refill_beneficiaries,"7,916",beneficiaries,ls18_us1869_2025,Annexure-C
+Haryana,2021-22,zero_refill_beneficiaries,"44,614",beneficiaries,ls18_us1869_2025,Annexure-C
+Haryana,2022-23,zero_refill_beneficiaries,"38,539",beneficiaries,ls18_us1869_2025,Annexure-C
+Haryana,2023-24,zero_refill_beneficiaries,"57,640",beneficiaries,ls18_us1869_2025,Annexure-C
+Haryana,2024-25,zero_refill_beneficiaries,"44,458",beneficiaries,ls18_us1869_2025,Annexure-C
+Himachal Pradesh,2020-21,zero_refill_beneficiaries,167,beneficiaries,ls18_us1869_2025,Annexure-C
+Himachal Pradesh,2021-22,zero_refill_beneficiaries,"14,779",beneficiaries,ls18_us1869_2025,Annexure-C
+Himachal Pradesh,2022-23,zero_refill_beneficiaries,"14,522",beneficiaries,ls18_us1869_2025,Annexure-C
+Himachal Pradesh,2023-24,zero_refill_beneficiaries,"14,450",beneficiaries,ls18_us1869_2025,Annexure-C
+Himachal Pradesh,2024-25,zero_refill_beneficiaries,"14,541",beneficiaries,ls18_us1869_2025,Annexure-C
+UT of Jammu and Kashmir,2020-21,zero_refill_beneficiaries,"18,637",beneficiaries,ls18_us1869_2025,Annexure-C
+UT of Jammu and Kashmir,2021-22,zero_refill_beneficiaries,"1,42,560",beneficiaries,ls18_us1869_2025,Annexure-C
+UT of Jammu and Kashmir,2022-23,zero_refill_beneficiaries,"1,31,341",beneficiaries,ls18_us1869_2025,Annexure-C
+UT of Jammu and Kashmir,2023-24,zero_refill_beneficiaries,"1,87,121",beneficiaries,ls18_us1869_2025,Annexure-C
+UT of Jammu and Kashmir,2024-25,zero_refill_beneficiaries,"1,48,549",beneficiaries,ls18_us1869_2025,Annexure-C
+Jharkhand,2020-21,zero_refill_beneficiaries,"41,220",beneficiaries,ls18_us1869_2025,Annexure-C
+Jharkhand,2021-22,zero_refill_beneficiaries,"7,11,219",beneficiaries,ls18_us1869_2025,Annexure-C
+Jharkhand,2022-23,zero_refill_beneficiaries,"8,72,565",beneficiaries,ls18_us1869_2025,Annexure-C
+Jharkhand,2023-24,zero_refill_beneficiaries,"9,59,833",beneficiaries,ls18_us1869_2025,Annexure-C
+Jharkhand,2024-25,zero_refill_beneficiaries,"9,42,495",beneficiaries,ls18_us1869_2025,Annexure-C
+Karnataka,2020-21,zero_refill_beneficiaries,"14,208",beneficiaries,ls18_us1869_2025,Annexure-C
+Karnataka,2021-22,zero_refill_beneficiaries,"1,58,972",beneficiaries,ls18_us1869_2025,Annexure-C
+Karnataka,2022-23,zero_refill_beneficiaries,"2,01,699",beneficiaries,ls18_us1869_2025,Annexure-C
+Karnataka,2023-24,zero_refill_beneficiaries,"2,90,266",beneficiaries,ls18_us1869_2025,Annexure-C
+Karnataka,2024-25,zero_refill_beneficiaries,"2,77,586",beneficiaries,ls18_us1869_2025,Annexure-C
+Kerala,2020-21,zero_refill_beneficiaries,710,beneficiaries,ls18_us1869_2025,Annexure-C
+Kerala,2021-22,zero_refill_beneficiaries,"17,391",beneficiaries,ls18_us1869_2025,Annexure-C
+Kerala,2022-23,zero_refill_beneficiaries,"24,203",beneficiaries,ls18_us1869_2025,Annexure-C
+Kerala,2023-24,zero_refill_beneficiaries,"35,730",beneficiaries,ls18_us1869_2025,Annexure-C
+Kerala,2024-25,zero_refill_beneficiaries,"39,509",beneficiaries,ls18_us1869_2025,Annexure-C
+Ladakh,2020-21,zero_refill_beneficiaries,39,beneficiaries,ls18_us1869_2025,Annexure-C
+Ladakh,2021-22,zero_refill_beneficiaries,668,beneficiaries,ls18_us1869_2025,Annexure-C
+Ladakh,2022-23,zero_refill_beneficiaries,439,beneficiaries,ls18_us1869_2025,Annexure-C
+Ladakh,2023-24,zero_refill_beneficiaries,"2,311",beneficiaries,ls18_us1869_2025,Annexure-C
+Ladakh,2024-25,zero_refill_beneficiaries,752,beneficiaries,ls18_us1869_2025,Annexure-C
+Lakshadweep,2020-21,zero_refill_beneficiaries,2,beneficiaries,ls18_us1869_2025,Annexure-C
+Lakshadweep,2021-22,zero_refill_beneficiaries,20,beneficiaries,ls18_us1869_2025,Annexure-C
+Lakshadweep,2022-23,zero_refill_beneficiaries,26,beneficiaries,ls18_us1869_2025,Annexure-C
+Lakshadweep,2023-24,zero_refill_beneficiaries,24,beneficiaries,ls18_us1869_2025,Annexure-C
+Lakshadweep,2024-25,zero_refill_beneficiaries,22,beneficiaries,ls18_us1869_2025,Annexure-C
+Madhya Pradesh,2020-21,zero_refill_beneficiaries,"67,820",beneficiaries,ls18_us1869_2025,Annexure-C
+Madhya Pradesh,2021-22,zero_refill_beneficiaries,"10,29,582",beneficiaries,ls18_us1869_2025,Annexure-C
+Madhya Pradesh,2022-23,zero_refill_beneficiaries,"13,18,596",beneficiaries,ls18_us1869_2025,Annexure-C
+Madhya Pradesh,2023-24,zero_refill_beneficiaries,"16,08,366",beneficiaries,ls18_us1869_2025,Annexure-C
+Madhya Pradesh,2024-25,zero_refill_beneficiaries,"16,65,720",beneficiaries,ls18_us1869_2025,Annexure-C
+Maharashtra,2020-21,zero_refill_beneficiaries,"36,273",beneficiaries,ls18_us1869_2025,Annexure-C
+Maharashtra,2021-22,zero_refill_beneficiaries,"2,61,311",beneficiaries,ls18_us1869_2025,Annexure-C
+Maharashtra,2022-23,zero_refill_beneficiaries,"2,77,828",beneficiaries,ls18_us1869_2025,Annexure-C
+Maharashtra,2023-24,zero_refill_beneficiaries,"4,19,240",beneficiaries,ls18_us1869_2025,Annexure-C
+Maharashtra,2024-25,zero_refill_beneficiaries,"3,40,848",beneficiaries,ls18_us1869_2025,Annexure-C
+Manipur,2020-21,zero_refill_beneficiaries,"2,237",beneficiaries,ls18_us1869_2025,Annexure-C
+Manipur,2021-22,zero_refill_beneficiaries,"14,204",beneficiaries,ls18_us1869_2025,Annexure-C
+Manipur,2022-23,zero_refill_beneficiaries,"16,777",beneficiaries,ls18_us1869_2025,Annexure-C
+Manipur,2023-24,zero_refill_beneficiaries,"27,925",beneficiaries,ls18_us1869_2025,Annexure-C
+Manipur,2024-25,zero_refill_beneficiaries,"20,576",beneficiaries,ls18_us1869_2025,Annexure-C
+Meghalaya,2020-21,zero_refill_beneficiaries,"3,539",beneficiaries,ls18_us1869_2025,Annexure-C
+Meghalaya,2021-22,zero_refill_beneficiaries,"50,338",beneficiaries,ls18_us1869_2025,Annexure-C
+Meghalaya,2022-23,zero_refill_beneficiaries,"53,686",beneficiaries,ls18_us1869_2025,Annexure-C
+Meghalaya,2023-24,zero_refill_beneficiaries,"67,288",beneficiaries,ls18_us1869_2025,Annexure-C
+Meghalaya,2024-25,zero_refill_beneficiaries,"92,539",beneficiaries,ls18_us1869_2025,Annexure-C
+Mizoram,2020-21,zero_refill_beneficiaries,44,beneficiaries,ls18_us1869_2025,Annexure-C
+Mizoram,2021-22,zero_refill_beneficiaries,"2,672",beneficiaries,ls18_us1869_2025,Annexure-C
+Mizoram,2022-23,zero_refill_beneficiaries,"3,037",beneficiaries,ls18_us1869_2025,Annexure-C
+Mizoram,2023-24,zero_refill_beneficiaries,"3,962",beneficiaries,ls18_us1869_2025,Annexure-C
+Mizoram,2024-25,zero_refill_beneficiaries,"5,804",beneficiaries,ls18_us1869_2025,Annexure-C
+Nagaland,2020-21,zero_refill_beneficiaries,160,beneficiaries,ls18_us1869_2025,Annexure-C
+Nagaland,2021-22,zero_refill_beneficiaries,"11,696",beneficiaries,ls18_us1869_2025,Annexure-C
+Nagaland,2022-23,zero_refill_beneficiaries,"16,164",beneficiaries,ls18_us1869_2025,Annexure-C
+Nagaland,2023-24,zero_refill_beneficiaries,"19,909",beneficiaries,ls18_us1869_2025,Annexure-C
+Nagaland,2024-25,zero_refill_beneficiaries,"24,140",beneficiaries,ls18_us1869_2025,Annexure-C
+Odisha,2020-21,zero_refill_beneficiaries,"36,865",beneficiaries,ls18_us1869_2025,Annexure-C
+Odisha,2021-22,zero_refill_beneficiaries,"6,46,511",beneficiaries,ls18_us1869_2025,Annexure-C
+Odisha,2022-23,zero_refill_beneficiaries,"8,14,363",beneficiaries,ls18_us1869_2025,Annexure-C
+Odisha,2023-24,zero_refill_beneficiaries,"9,29,890",beneficiaries,ls18_us1869_2025,Annexure-C
+Odisha,2024-25,zero_refill_beneficiaries,"8,34,455",beneficiaries,ls18_us1869_2025,Annexure-C
+Puducherry,2020-21,zero_refill_beneficiaries,5,beneficiaries,ls18_us1869_2025,Annexure-C
+Puducherry,2021-22,zero_refill_beneficiaries,485,beneficiaries,ls18_us1869_2025,Annexure-C
+Puducherry,2022-23,zero_refill_beneficiaries,509,beneficiaries,ls18_us1869_2025,Annexure-C
+Puducherry,2023-24,zero_refill_beneficiaries,"1,029",beneficiaries,ls18_us1869_2025,Annexure-C
+Puducherry,2024-25,zero_refill_beneficiaries,"1,004",beneficiaries,ls18_us1869_2025,Annexure-C
+Punjab,2020-21,zero_refill_beneficiaries,"9,754",beneficiaries,ls18_us1869_2025,Annexure-C
+Punjab,2021-22,zero_refill_beneficiaries,"73,458",beneficiaries,ls18_us1869_2025,Annexure-C
+Punjab,2022-23,zero_refill_beneficiaries,"90,233",beneficiaries,ls18_us1869_2025,Annexure-C
+Punjab,2023-24,zero_refill_beneficiaries,"93,622",beneficiaries,ls18_us1869_2025,Annexure-C
+Punjab,2024-25,zero_refill_beneficiaries,"1,21,114",beneficiaries,ls18_us1869_2025,Annexure-C
+Rajasthan,2020-21,zero_refill_beneficiaries,"50,869",beneficiaries,ls18_us1869_2025,Annexure-C
+Rajasthan,2021-22,zero_refill_beneficiaries,"3,32,010",beneficiaries,ls18_us1869_2025,Annexure-C
+Rajasthan,2022-23,zero_refill_beneficiaries,"3,29,397",beneficiaries,ls18_us1869_2025,Annexure-C
+Rajasthan,2023-24,zero_refill_beneficiaries,"5,59,606",beneficiaries,ls18_us1869_2025,Annexure-C
+Rajasthan,2024-25,zero_refill_beneficiaries,"6,46,146",beneficiaries,ls18_us1869_2025,Annexure-C
+Sikkim,2020-21,zero_refill_beneficiaries,12,beneficiaries,ls18_us1869_2025,Annexure-C
+Sikkim,2021-22,zero_refill_beneficiaries,"2,640",beneficiaries,ls18_us1869_2025,Annexure-C
+Sikkim,2022-23,zero_refill_beneficiaries,"2,763",beneficiaries,ls18_us1869_2025,Annexure-C
+Sikkim,2023-24,zero_refill_beneficiaries,"1,870",beneficiaries,ls18_us1869_2025,Annexure-C
+Sikkim,2024-25,zero_refill_beneficiaries,"3,131",beneficiaries,ls18_us1869_2025,Annexure-C
+Tamil Nadu,2020-21,zero_refill_beneficiaries,"19,337",beneficiaries,ls18_us1869_2025,Annexure-C
+Tamil Nadu,2021-22,zero_refill_beneficiaries,"3,04,694",beneficiaries,ls18_us1869_2025,Annexure-C
+Tamil Nadu,2022-23,zero_refill_beneficiaries,"2,69,965",beneficiaries,ls18_us1869_2025,Annexure-C
+Tamil Nadu,2023-24,zero_refill_beneficiaries,"3,52,734",beneficiaries,ls18_us1869_2025,Annexure-C
+Tamil Nadu,2024-25,zero_refill_beneficiaries,"3,91,044",beneficiaries,ls18_us1869_2025,Annexure-C
+Telangana,2020-21,zero_refill_beneficiaries,"2,836",beneficiaries,ls18_us1869_2025,Annexure-C
+Telangana,2021-22,zero_refill_beneficiaries,"1,04,256",beneficiaries,ls18_us1869_2025,Annexure-C
+Telangana,2022-23,zero_refill_beneficiaries,"73,935",beneficiaries,ls18_us1869_2025,Annexure-C
+Telangana,2023-24,zero_refill_beneficiaries,"1,32,982",beneficiaries,ls18_us1869_2025,Annexure-C
+Telangana,2024-25,zero_refill_beneficiaries,"1,38,890",beneficiaries,ls18_us1869_2025,Annexure-C
+Tripura,2020-21,zero_refill_beneficiaries,"20,195",beneficiaries,ls18_us1869_2025,Annexure-C
+Tripura,2021-22,zero_refill_beneficiaries,"98,602",beneficiaries,ls18_us1869_2025,Annexure-C
+Tripura,2022-23,zero_refill_beneficiaries,"1,05,116",beneficiaries,ls18_us1869_2025,Annexure-C
+Tripura,2023-24,zero_refill_beneficiaries,"1,21,223",beneficiaries,ls18_us1869_2025,Annexure-C
+Tripura,2024-25,zero_refill_beneficiaries,"1,30,407",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttar Pradesh,2020-21,zero_refill_beneficiaries,"2,09,511",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttar Pradesh,2021-22,zero_refill_beneficiaries,"12,04,963",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttar Pradesh,2022-23,zero_refill_beneficiaries,"16,81,620",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttar Pradesh,2023-24,zero_refill_beneficiaries,"15,21,472",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttar Pradesh,2024-25,zero_refill_beneficiaries,"18,27,825",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttarakhand,2020-21,zero_refill_beneficiaries,"3,048",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttarakhand,2021-22,zero_refill_beneficiaries,"34,264",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttarakhand,2022-23,zero_refill_beneficiaries,"44,203",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttarakhand,2023-24,zero_refill_beneficiaries,"58,421",beneficiaries,ls18_us1869_2025,Annexure-C
+Uttarakhand,2024-25,zero_refill_beneficiaries,"64,325",beneficiaries,ls18_us1869_2025,Annexure-C
+West Bengal,2020-21,zero_refill_beneficiaries,"91,222",beneficiaries,ls18_us1869_2025,Annexure-C
+West Bengal,2021-22,zero_refill_beneficiaries,"9,30,385",beneficiaries,ls18_us1869_2025,Annexure-C
+West Bengal,2022-23,zero_refill_beneficiaries,"18,19,143",beneficiaries,ls18_us1869_2025,Annexure-C
+West Bengal,2023-24,zero_refill_beneficiaries,"21,75,329",beneficiaries,ls18_us1869_2025,Annexure-C
+West Bengal,2024-25,zero_refill_beneficiaries,"20,87,818",beneficiaries,ls18_us1869_2025,Annexure-C
+Andaman and Nicobar Islands,2021-22,connections_released,811,connections,ls18_us1869_2025,Annexure-A
+Andaman and Nicobar Islands,2022-23,connections_released,46,connections,ls18_us1869_2025,Annexure-A
+Andaman and Nicobar Islands,2023-24,connections_released,383,connections,ls18_us1869_2025,Annexure-A
+Andhra Pradesh,2021-22,connections_released,"25,222",connections,ls18_us1869_2025,Annexure-A
+Andhra Pradesh,2022-23,connections_released,"95,672",connections,ls18_us1869_2025,Annexure-A
+Andhra Pradesh,2023-24,connections_released,"4,55,997",connections,ls18_us1869_2025,Annexure-A
+Andhra Pradesh,2024-25,connections_released,"3,203",connections,ls18_us1869_2025,Annexure-A
+Arunachal Pradesh,2021-22,connections_released,"3,457",connections,ls18_us1869_2025,Annexure-A
+Arunachal Pradesh,2022-23,connections_released,"1,514",connections,ls18_us1869_2025,Annexure-A
+Arunachal Pradesh,2023-24,connections_released,"4,544",connections,ls18_us1869_2025,Annexure-A
+Arunachal Pradesh,2024-25,connections_released,9,connections,ls18_us1869_2025,Annexure-A
+Assam,2021-22,connections_released,"5,11,073",connections,ls18_us1869_2025,Annexure-A
+Assam,2022-23,connections_released,"4,24,243",connections,ls18_us1869_2025,Annexure-A
+Assam,2023-24,connections_released,"6,77,955",connections,ls18_us1869_2025,Annexure-A
+Assam,2024-25,connections_released,"8,138",connections,ls18_us1869_2025,Annexure-A
+Bihar,2021-22,connections_released,"16,13,210",connections,ls18_us1869_2025,Annexure-A
+Bihar,2022-23,connections_released,"6,39,296",connections,ls18_us1869_2025,Annexure-A
+Bihar,2023-24,connections_released,"8,85,019",connections,ls18_us1869_2025,Annexure-A
+Bihar,2024-25,connections_released,"9,662",connections,ls18_us1869_2025,Annexure-A
+Chandigarh,2021-22,connections_released,5,connections,ls18_us1869_2025,Annexure-A
+Chandigarh,2022-23,connections_released,569,connections,ls18_us1869_2025,Annexure-A
+Chandigarh,2023-24,connections_released,"1,366",connections,ls18_us1869_2025,Annexure-A
+Chhattisgarh,2021-22,connections_released,"3,73,735",connections,ls18_us1869_2025,Annexure-A
+Chhattisgarh,2022-23,connections_released,"1,44,003",connections,ls18_us1869_2025,Annexure-A
+Chhattisgarh,2023-24,connections_released,"2,93,324",connections,ls18_us1869_2025,Annexure-A
+Chhattisgarh,2024-25,connections_released,"16,605",connections,ls18_us1869_2025,Annexure-A
+Dadra and Nagar Haveli & Daman and Diu,2021-22,connections_released,39,connections,ls18_us1869_2025,Annexure-A
+Dadra and Nagar Haveli & Daman and Diu,2022-23,connections_released,14,connections,ls18_us1869_2025,Annexure-A
+Dadra and Nagar Haveli & Daman and Diu,2023-24,connections_released,"2,795",connections,ls18_us1869_2025,Annexure-A
+Dadra and Nagar Haveli & Daman and Diu,2024-25,connections_released,2,connections,ls18_us1869_2025,Annexure-A
+Delhi,2021-22,connections_released,"22,638",connections,ls18_us1869_2025,Annexure-A
+Delhi,2022-23,connections_released,"43,594",connections,ls18_us1869_2025,Annexure-A
+Delhi,2023-24,connections_released,"1,14,936",connections,ls18_us1869_2025,Annexure-A
+Delhi,2024-25,connections_released,"2,941",connections,ls18_us1869_2025,Annexure-A
+Goa,2022-23,connections_released,141,connections,ls18_us1869_2025,Annexure-A
+Goa,2023-24,connections_released,692,connections,ls18_us1869_2025,Annexure-A
+Gujarat,2021-22,connections_released,"5,40,537",connections,ls18_us1869_2025,Annexure-A
+Gujarat,2022-23,connections_released,"4,06,881",connections,ls18_us1869_2025,Annexure-A
+Gujarat,2023-24,connections_released,"4,62,062",connections,ls18_us1869_2025,Annexure-A
+Gujarat,2024-25,connections_released,"4,795",connections,ls18_us1869_2025,Annexure-A
+Haryana,2021-22,connections_released,"13,675",connections,ls18_us1869_2025,Annexure-A
+Haryana,2022-23,connections_released,"29,097",connections,ls18_us1869_2025,Annexure-A
+Haryana,2023-24,connections_released,"3,45,912",connections,ls18_us1869_2025,Annexure-A
+Haryana,2024-25,connections_released,"2,333",connections,ls18_us1869_2025,Annexure-A
+Himachal Pradesh,2021-22,connections_released,"2,058",connections,ls18_us1869_2025,Annexure-A
+Himachal Pradesh,2022-23,connections_released,"2,525",connections,ls18_us1869_2025,Annexure-A
+Himachal Pradesh,2023-24,connections_released,"10,089",connections,ls18_us1869_2025,Annexure-A
+Himachal Pradesh,2024-25,connections_released,54,connections,ls18_us1869_2025,Annexure-A
+Jammu and Kashmir,2021-22,connections_released,"9,415",connections,ls18_us1869_2025,Annexure-A
+Jammu and Kashmir,2022-23,connections_released,"7,110",connections,ls18_us1869_2025,Annexure-A
+Jammu and Kashmir,2023-24,connections_released,"25,324",connections,ls18_us1869_2025,Annexure-A
+Jammu and Kashmir,2024-25,connections_released,367,connections,ls18_us1869_2025,Annexure-A
+Jharkhand,2021-22,connections_released,"2,19,486",connections,ls18_us1869_2025,Annexure-A
+Jharkhand,2022-23,connections_released,"1,74,072",connections,ls18_us1869_2025,Annexure-A
+Jharkhand,2023-24,connections_released,"2,49,411",connections,ls18_us1869_2025,Annexure-A
+Jharkhand,2024-25,connections_released,"1,559",connections,ls18_us1869_2025,Annexure-A
+Karnataka,2021-22,connections_released,"3,28,275",connections,ls18_us1869_2025,Annexure-A
+Karnataka,2022-23,connections_released,"2,93,751",connections,ls18_us1869_2025,Annexure-A
+Karnataka,2023-24,connections_released,"3,91,934",connections,ls18_us1869_2025,Annexure-A
+Karnataka,2024-25,connections_released,695,connections,ls18_us1869_2025,Annexure-A
+Kerala,2021-22,connections_released,"44,456",connections,ls18_us1869_2025,Annexure-A
+Kerala,2022-23,connections_released,"40,802",connections,ls18_us1869_2025,Annexure-A
+Kerala,2023-24,connections_released,"46,564",connections,ls18_us1869_2025,Annexure-A
+Kerala,2024-25,connections_released,97,connections,ls18_us1869_2025,Annexure-A
+Ladakh,2021-22,connections_released,28,connections,ls18_us1869_2025,Annexure-A
+Ladakh,2022-23,connections_released,1,connections,ls18_us1869_2025,Annexure-A
+Ladakh,2023-24,connections_released,2,connections,ls18_us1869_2025,Annexure-A
+Lakshadweep,2021-22,connections_released,10,connections,ls18_us1869_2025,Annexure-A
+Lakshadweep,2022-23,connections_released,14,connections,ls18_us1869_2025,Annexure-A
+Lakshadweep,2023-24,connections_released,61,connections,ls18_us1869_2025,Annexure-A
+Madhya Pradesh,2021-22,connections_released,"7,95,859",connections,ls18_us1869_2025,Annexure-A
+Madhya Pradesh,2022-23,connections_released,"2,92,462",connections,ls18_us1869_2025,Annexure-A
+Madhya Pradesh,2023-24,connections_released,"6,05,761",connections,ls18_us1869_2025,Annexure-A
+Madhya Pradesh,2024-25,connections_released,"15,730",connections,ls18_us1869_2025,Annexure-A
+Maharashtra,2021-22,connections_released,"2,81,997",connections,ls18_us1869_2025,Annexure-A
+Maharashtra,2022-23,connections_released,"1,94,467",connections,ls18_us1869_2025,Annexure-A
+Maharashtra,2023-24,connections_released,"3,27,823",connections,ls18_us1869_2025,Annexure-A
+Maharashtra,2024-25,connections_released,"3,523",connections,ls18_us1869_2025,Annexure-A
+Manipur,2021-22,connections_released,"22,025",connections,ls18_us1869_2025,Annexure-A
+Manipur,2022-23,connections_released,"23,691",connections,ls18_us1869_2025,Annexure-A
+Manipur,2023-24,connections_released,"22,970",connections,ls18_us1869_2025,Annexure-A
+Meghalaya,2021-22,connections_released,"22,628",connections,ls18_us1869_2025,Annexure-A
+Meghalaya,2022-23,connections_released,"41,847",connections,ls18_us1869_2025,Annexure-A
+Meghalaya,2023-24,connections_released,"1,01,774",connections,ls18_us1869_2025,Annexure-A
+Meghalaya,2024-25,connections_released,"1,385",connections,ls18_us1869_2025,Annexure-A
+Mizoram,2021-22,connections_released,"1,523",connections,ls18_us1869_2025,Annexure-A
+Mizoram,2022-23,connections_released,"3,962",connections,ls18_us1869_2025,Annexure-A
+Mizoram,2023-24,connections_released,"2,436",connections,ls18_us1869_2025,Annexure-A
+Mizoram,2024-25,connections_released,22,connections,ls18_us1869_2025,Annexure-A
+Nagaland,2021-22,connections_released,"21,977",connections,ls18_us1869_2025,Annexure-A
+Nagaland,2022-23,connections_released,"14,956",connections,ls18_us1869_2025,Annexure-A
+Nagaland,2023-24,connections_released,"30,324",connections,ls18_us1869_2025,Annexure-A
+Nagaland,2024-25,connections_released,68,connections,ls18_us1869_2025,Annexure-A
+Odisha,2021-22,connections_released,"4,55,549",connections,ls18_us1869_2025,Annexure-A
+Odisha,2022-23,connections_released,"1,37,729",connections,ls18_us1869_2025,Annexure-A
+Odisha,2023-24,connections_released,"2,26,972",connections,ls18_us1869_2025,Annexure-A
+Odisha,2024-25,connections_released,"2,798",connections,ls18_us1869_2025,Annexure-A
+Puducherry,2021-22,connections_released,655,connections,ls18_us1869_2025,Annexure-A
+Puducherry,2022-23,connections_released,616,connections,ls18_us1869_2025,Annexure-A
+Puducherry,2023-24,connections_released,"4,485",connections,ls18_us1869_2025,Annexure-A
+Puducherry,2024-25,connections_released,20,connections,ls18_us1869_2025,Annexure-A
+Punjab,2021-22,connections_released,"17,132",connections,ls18_us1869_2025,Annexure-A
+Punjab,2022-23,connections_released,"48,514",connections,ls18_us1869_2025,Annexure-A
+Punjab,2023-24,connections_released,"75,928",connections,ls18_us1869_2025,Annexure-A
+Punjab,2024-25,connections_released,53,connections,ls18_us1869_2025,Annexure-A
+Rajasthan,2021-22,connections_released,"2,64,503",connections,ls18_us1869_2025,Annexure-A
+Rajasthan,2022-23,connections_released,"3,10,247",connections,ls18_us1869_2025,Annexure-A
+Rajasthan,2023-24,connections_released,"4,51,692",connections,ls18_us1869_2025,Annexure-A
+Rajasthan,2024-25,connections_released,"7,030",connections,ls18_us1869_2025,Annexure-A
+Sikkim,2021-22,connections_released,"3,707",connections,ls18_us1869_2025,Annexure-A
+Sikkim,2022-23,connections_released,"1,341",connections,ls18_us1869_2025,Annexure-A
+Sikkim,2023-24,connections_released,"6,116",connections,ls18_us1869_2025,Annexure-A
+Tamil Nadu,2021-22,connections_released,"2,14,225",connections,ls18_us1869_2025,Annexure-A
+Tamil Nadu,2022-23,connections_released,"2,57,068",connections,ls18_us1869_2025,Annexure-A
+Tamil Nadu,2023-24,connections_released,"3,97,716",connections,ls18_us1869_2025,Annexure-A
+Tamil Nadu,2024-25,connections_released,"1,849",connections,ls18_us1869_2025,Annexure-A
+Telangana,2021-22,connections_released,"40,198",connections,ls18_us1869_2025,Annexure-A
+Telangana,2022-23,connections_released,"41,845",connections,ls18_us1869_2025,Annexure-A
+Telangana,2023-24,connections_released,"32,890",connections,ls18_us1869_2025,Annexure-A
+Telangana,2024-25,connections_released,336,connections,ls18_us1869_2025,Annexure-A
+Tripura,2021-22,connections_released,"5,827",connections,ls18_us1869_2025,Annexure-A
+Tripura,2022-23,connections_released,"11,673",connections,ls18_us1869_2025,Annexure-A
+Tripura,2023-24,connections_released,"31,959",connections,ls18_us1869_2025,Annexure-A
+Tripura,2024-25,connections_released,"1,060",connections,ls18_us1869_2025,Annexure-A
+Uttar Pradesh,2021-22,connections_released,"20,00,914",connections,ls18_us1869_2025,Annexure-A
+Uttar Pradesh,2022-23,connections_released,"7,98,372",connections,ls18_us1869_2025,Annexure-A
+Uttar Pradesh,2023-24,connections_released,"10,90,440",connections,ls18_us1869_2025,Annexure-A
+Uttar Pradesh,2024-25,connections_released,"5,861",connections,ls18_us1869_2025,Annexure-A
+Uttarakhand,2021-22,connections_released,"46,778",connections,ls18_us1869_2025,Annexure-A
+Uttarakhand,2022-23,connections_released,"48,157",connections,ls18_us1869_2025,Annexure-A
+Uttarakhand,2023-24,connections_released,"33,756",connections,ls18_us1869_2025,Annexure-A
+Uttarakhand,2024-25,connections_released,151,connections,ls18_us1869_2025,Annexure-A
+West Bengal,2021-22,connections_released,"20,96,373",connections,ls18_us1869_2025,Annexure-A
+West Bengal,2022-23,connections_released,"14,69,708",connections,ls18_us1869_2025,Annexure-A
+West Bengal,2023-24,connections_released,"6,107",connections,ls18_us1869_2025,Annexure-A
+West Bengal,2024-25,connections_released,"2,108",connections,ls18_us1869_2025,Annexure-A
+Andaman & Nicobar,2021-04-01,pmuy_connections_as_on,"12,602",connections,ls18_us3088_2025,Annexure-A
+Andaman & Nicobar,2022-04-01,pmuy_connections_as_on,"13,403",connections,ls18_us3088_2025,Annexure-A
+Andaman & Nicobar,2023-04-01,pmuy_connections_as_on,"13,447",connections,ls18_us3088_2025,Annexure-A
+Andaman & Nicobar,2024-04-01,pmuy_connections_as_on,"13,827",connections,ls18_us3088_2025,Annexure-A
+Andaman & Nicobar,2025-04-01,pmuy_connections_as_on,"13,822",connections,ls18_us3088_2025,Annexure-A
+Andaman & Nicobar,2025-09-01,pmuy_connections_as_on,"13,820",connections,ls18_us3088_2025,Annexure-A
+Andhra Pradesh,2021-04-01,pmuy_connections_as_on,"3,91,625",connections,ls18_us3088_2025,Annexure-A
+Andhra Pradesh,2022-04-01,pmuy_connections_as_on,"4,16,861",connections,ls18_us3088_2025,Annexure-A
+Andhra Pradesh,2023-04-01,pmuy_connections_as_on,"5,12,437",connections,ls18_us3088_2025,Annexure-A
+Andhra Pradesh,2024-04-01,pmuy_connections_as_on,"9,68,332",connections,ls18_us3088_2025,Annexure-A
+Andhra Pradesh,2025-04-01,pmuy_connections_as_on,"9,73,213",connections,ls18_us3088_2025,Annexure-A
+Andhra Pradesh,2025-09-01,pmuy_connections_as_on,"9,71,410",connections,ls18_us3088_2025,Annexure-A
+Arunachal Pradesh,2021-04-01,pmuy_connections_as_on,"44,670",connections,ls18_us3088_2025,Annexure-A
+Arunachal Pradesh,2022-04-01,pmuy_connections_as_on,"47,818",connections,ls18_us3088_2025,Annexure-A
+Arunachal Pradesh,2023-04-01,pmuy_connections_as_on,"49,247",connections,ls18_us3088_2025,Annexure-A
+Arunachal Pradesh,2024-04-01,pmuy_connections_as_on,"53,789",connections,ls18_us3088_2025,Annexure-A
+Arunachal Pradesh,2025-04-01,pmuy_connections_as_on,"53,794",connections,ls18_us3088_2025,Annexure-A
+Arunachal Pradesh,2025-09-01,pmuy_connections_as_on,"53,692",connections,ls18_us3088_2025,Annexure-A
+Assam,2021-04-01,pmuy_connections_as_on,"34,74,326",connections,ls18_us3088_2025,Annexure-A
+Assam,2022-04-01,pmuy_connections_as_on,"39,79,854",connections,ls18_us3088_2025,Annexure-A
+Assam,2023-04-01,pmuy_connections_as_on,"44,14,806",connections,ls18_us3088_2025,Annexure-A
+Assam,2024-04-01,pmuy_connections_as_on,"50,92,071",connections,ls18_us3088_2025,Annexure-A
+Assam,2025-04-01,pmuy_connections_as_on,"50,97,344",connections,ls18_us3088_2025,Annexure-A
+Assam,2025-09-01,pmuy_connections_as_on,"50,94,699",connections,ls18_us3088_2025,Annexure-A
+Bihar,2021-04-01,pmuy_connections_as_on,"85,23,573",connections,ls18_us3088_2025,Annexure-A
+Bihar,2022-04-01,pmuy_connections_as_on,"1,00,94,557",connections,ls18_us3088_2025,Annexure-A
+Bihar,2023-04-01,pmuy_connections_as_on,"1,07,33,364",connections,ls18_us3088_2025,Annexure-A
+Bihar,2024-04-01,pmuy_connections_as_on,"1,16,19,851",connections,ls18_us3088_2025,Annexure-A
+Bihar,2025-04-01,pmuy_connections_as_on,"1,16,28,502",connections,ls18_us3088_2025,Annexure-A
+Bihar,2025-09-01,pmuy_connections_as_on,"1,16,25,634",connections,ls18_us3088_2025,Annexure-A
+Chandigarh,2021-04-01,pmuy_connections_as_on,87,connections,ls18_us3088_2025,Annexure-A
+Chandigarh,2022-04-01,pmuy_connections_as_on,92,connections,ls18_us3088_2025,Annexure-A
+Chandigarh,2023-04-01,pmuy_connections_as_on,659,connections,ls18_us3088_2025,Annexure-A
+Chandigarh,2024-04-01,pmuy_connections_as_on,"2,025",connections,ls18_us3088_2025,Annexure-A
+Chandigarh,2025-04-01,pmuy_connections_as_on,"2,028",connections,ls18_us3088_2025,Annexure-A
+Chandigarh,2025-09-01,pmuy_connections_as_on,"2,025",connections,ls18_us3088_2025,Annexure-A
+Chhattisgarh,2021-04-01,pmuy_connections_as_on,"29,88,523",connections,ls18_us3088_2025,Annexure-A
+Chhattisgarh,2022-04-01,pmuy_connections_as_on,"33,51,181",connections,ls18_us3088_2025,Annexure-A
+Chhattisgarh,2023-04-01,pmuy_connections_as_on,"34,92,221",connections,ls18_us3088_2025,Annexure-A
+Chhattisgarh,2024-04-01,pmuy_connections_as_on,"37,85,197",connections,ls18_us3088_2025,Annexure-A
+Chhattisgarh,2025-04-01,pmuy_connections_as_on,"38,01,362",connections,ls18_us3088_2025,Annexure-A
+Chhattisgarh,2025-09-01,pmuy_connections_as_on,"38,00,785",connections,ls18_us3088_2025,Annexure-A
+Dadra Nagar-Haveli Daman & Diu,2021-04-01,pmuy_connections_as_on,"15,166",connections,ls18_us3088_2025,Annexure-A
+Dadra Nagar-Haveli Daman & Diu,2022-04-01,pmuy_connections_as_on,"15,050",connections,ls18_us3088_2025,Annexure-A
+Dadra Nagar-Haveli Daman & Diu,2023-04-01,pmuy_connections_as_on,"15,033",connections,ls18_us3088_2025,Annexure-A
+Dadra Nagar-Haveli Daman & Diu,2024-04-01,pmuy_connections_as_on,"17,812",connections,ls18_us3088_2025,Annexure-A
+Dadra Nagar-Haveli Daman & Diu,2025-04-01,pmuy_connections_as_on,"17,791",connections,ls18_us3088_2025,Annexure-A
+Dadra Nagar-Haveli Daman & Diu,2025-09-01,pmuy_connections_as_on,"17,742",connections,ls18_us3088_2025,Annexure-A
+Delhi,2021-04-01,pmuy_connections_as_on,"76,190",connections,ls18_us3088_2025,Annexure-A
+Delhi,2022-04-01,pmuy_connections_as_on,"98,756",connections,ls18_us3088_2025,Annexure-A
+Delhi,2023-04-01,pmuy_connections_as_on,"1,42,164",connections,ls18_us3088_2025,Annexure-A
+Delhi,2024-04-01,pmuy_connections_as_on,"2,56,931",connections,ls18_us3088_2025,Annexure-A
+Delhi,2025-04-01,pmuy_connections_as_on,"2,59,579",connections,ls18_us3088_2025,Annexure-A
+Delhi,2025-09-01,pmuy_connections_as_on,"2,58,973",connections,ls18_us3088_2025,Annexure-A
+Goa,2021-04-01,pmuy_connections_as_on,"1,081",connections,ls18_us3088_2025,Annexure-A
+Goa,2022-04-01,pmuy_connections_as_on,"1,081",connections,ls18_us3088_2025,Annexure-A
+Goa,2023-04-01,pmuy_connections_as_on,"1,265",connections,ls18_us3088_2025,Annexure-A
+Goa,2024-04-01,pmuy_connections_as_on,"1,956",connections,ls18_us3088_2025,Annexure-A
+Goa,2025-04-01,pmuy_connections_as_on,"1,955",connections,ls18_us3088_2025,Annexure-A
+Goa,2025-09-01,pmuy_connections_as_on,"1,949",connections,ls18_us3088_2025,Annexure-A
+Gujarat,2021-04-01,pmuy_connections_as_on,"28,99,233",connections,ls18_us3088_2025,Annexure-A
+Gujarat,2022-04-01,pmuy_connections_as_on,"34,38,252",connections,ls18_us3088_2025,Annexure-A
+Gujarat,2023-04-01,pmuy_connections_as_on,"38,43,237",connections,ls18_us3088_2025,Annexure-A
+Gujarat,2024-04-01,pmuy_connections_as_on,"43,04,694",connections,ls18_us3088_2025,Annexure-A
+Gujarat,2025-04-01,pmuy_connections_as_on,"43,08,245",connections,ls18_us3088_2025,Annexure-A
+Gujarat,2025-09-01,pmuy_connections_as_on,"43,05,956",connections,ls18_us3088_2025,Annexure-A
+Haryana,2021-04-01,pmuy_connections_as_on,"7,26,751",connections,ls18_us3088_2025,Annexure-A
+Haryana,2022-04-01,pmuy_connections_as_on,"7,38,980",connections,ls18_us3088_2025,Annexure-A
+Haryana,2023-04-01,pmuy_connections_as_on,"7,67,322",connections,ls18_us3088_2025,Annexure-A
+Haryana,2024-04-01,pmuy_connections_as_on,"11,12,992",connections,ls18_us3088_2025,Annexure-A
+Haryana,2025-04-01,pmuy_connections_as_on,"11,15,081",connections,ls18_us3088_2025,Annexure-A
+Haryana,2025-09-01,pmuy_connections_as_on,"11,13,412",connections,ls18_us3088_2025,Annexure-A
+Himachal Pradesh,2021-04-01,pmuy_connections_as_on,"1,35,960",connections,ls18_us3088_2025,Annexure-A
+Himachal Pradesh,2022-04-01,pmuy_connections_as_on,"1,38,382",connections,ls18_us3088_2025,Annexure-A
+Himachal Pradesh,2023-04-01,pmuy_connections_as_on,"1,40,822",connections,ls18_us3088_2025,Annexure-A
+Himachal Pradesh,2024-04-01,pmuy_connections_as_on,"1,50,837",connections,ls18_us3088_2025,Annexure-A
+Himachal Pradesh,2025-04-01,pmuy_connections_as_on,"1,50,692",connections,ls18_us3088_2025,Annexure-A
+Himachal Pradesh,2025-09-01,pmuy_connections_as_on,"1,50,514",connections,ls18_us3088_2025,Annexure-A
+Jammu & Kashmir,2021-04-01,pmuy_connections_as_on,"12,30,134",connections,ls18_us3088_2025,Annexure-A
+Jammu & Kashmir,2022-04-01,pmuy_connections_as_on,"12,38,847",connections,ls18_us3088_2025,Annexure-A
+Jammu & Kashmir,2023-04-01,pmuy_connections_as_on,"12,45,438",connections,ls18_us3088_2025,Annexure-A
+Jammu & Kashmir,2024-04-01,pmuy_connections_as_on,"12,69,743",connections,ls18_us3088_2025,Annexure-A
+Jammu & Kashmir,2025-04-01,pmuy_connections_as_on,"12,69,651",connections,ls18_us3088_2025,Annexure-A
+Jammu & Kashmir,2025-09-01,pmuy_connections_as_on,"12,69,261",connections,ls18_us3088_2025,Annexure-A
+Jharkhand,2021-04-01,pmuy_connections_as_on,"32,58,502",connections,ls18_us3088_2025,Annexure-A
+Jharkhand,2022-04-01,pmuy_connections_as_on,"34,74,963",connections,ls18_us3088_2025,Annexure-A
+Jharkhand,2023-04-01,pmuy_connections_as_on,"36,46,220",connections,ls18_us3088_2025,Annexure-A
+Jharkhand,2024-04-01,pmuy_connections_as_on,"38,95,366",connections,ls18_us3088_2025,Annexure-A
+Jharkhand,2025-04-01,pmuy_connections_as_on,"38,94,458",connections,ls18_us3088_2025,Annexure-A
+Jharkhand,2025-09-01,pmuy_connections_as_on,"38,92,955",connections,ls18_us3088_2025,Annexure-A
+Karnataka,2021-04-01,pmuy_connections_as_on,"31,43,099",connections,ls18_us3088_2025,Annexure-A
+Karnataka,2022-04-01,pmuy_connections_as_on,"34,66,468",connections,ls18_us3088_2025,Annexure-A
+Karnataka,2023-04-01,pmuy_connections_as_on,"37,57,704",connections,ls18_us3088_2025,Annexure-A
+Karnataka,2024-04-01,pmuy_connections_as_on,"41,48,108",connections,ls18_us3088_2025,Annexure-A
+Karnataka,2025-04-01,pmuy_connections_as_on,"41,46,532",connections,ls18_us3088_2025,Annexure-A
+Karnataka,2025-09-01,pmuy_connections_as_on,"41,41,882",connections,ls18_us3088_2025,Annexure-A
+Kerala,2021-04-01,pmuy_connections_as_on,"2,56,136",connections,ls18_us3088_2025,Annexure-A
+Kerala,2022-04-01,pmuy_connections_as_on,"3,00,498",connections,ls18_us3088_2025,Annexure-A
+Kerala,2023-04-01,pmuy_connections_as_on,"3,41,187",connections,ls18_us3088_2025,Annexure-A
+Kerala,2024-04-01,pmuy_connections_as_on,"3,87,761",connections,ls18_us3088_2025,Annexure-A
+Kerala,2025-04-01,pmuy_connections_as_on,"3,87,759",connections,ls18_us3088_2025,Annexure-A
+Kerala,2025-09-01,pmuy_connections_as_on,"3,87,466",connections,ls18_us3088_2025,Annexure-A
+Ladakh,2021-04-01,pmuy_connections_as_on,"11,072",connections,ls18_us3088_2025,Annexure-A
+Ladakh,2022-04-01,pmuy_connections_as_on,"11,099",connections,ls18_us3088_2025,Annexure-A
+Ladakh,2023-04-01,pmuy_connections_as_on,"11,090",connections,ls18_us3088_2025,Annexure-A
+Ladakh,2024-04-01,pmuy_connections_as_on,"11,089",connections,ls18_us3088_2025,Annexure-A
+Ladakh,2025-04-01,pmuy_connections_as_on,"11,085",connections,ls18_us3088_2025,Annexure-A
+Ladakh,2025-09-01,pmuy_connections_as_on,"11,080",connections,ls18_us3088_2025,Annexure-A
+Lakshwadeep,2021-04-01,pmuy_connections_as_on,292,connections,ls18_us3088_2025,Annexure-A
+Lakshwadeep,2022-04-01,pmuy_connections_as_on,302,connections,ls18_us3088_2025,Annexure-A
+Lakshwadeep,2023-04-01,pmuy_connections_as_on,309,connections,ls18_us3088_2025,Annexure-A
+Lakshwadeep,2024-04-01,pmuy_connections_as_on,365,connections,ls18_us3088_2025,Annexure-A
+Lakshwadeep,2025-04-01,pmuy_connections_as_on,370,connections,ls18_us3088_2025,Annexure-A
+Lakshwadeep,2025-09-01,pmuy_connections_as_on,370,connections,ls18_us3088_2025,Annexure-A
+Madhya Pradesh,2021-04-01,pmuy_connections_as_on,"71,43,875",connections,ls18_us3088_2025,Annexure-A
+Madhya Pradesh,2022-04-01,pmuy_connections_as_on,"79,38,596",connections,ls18_us3088_2025,Annexure-A
+Madhya Pradesh,2023-04-01,pmuy_connections_as_on,"82,27,427",connections,ls18_us3088_2025,Annexure-A
+Madhya Pradesh,2024-04-01,pmuy_connections_as_on,"88,32,154",connections,ls18_us3088_2025,Annexure-A
+Madhya Pradesh,2025-04-01,pmuy_connections_as_on,"88,46,577",connections,ls18_us3088_2025,Annexure-A
+Madhya Pradesh,2025-09-01,pmuy_connections_as_on,"88,44,252",connections,ls18_us3088_2025,Annexure-A
+Maharashtra,2021-04-01,pmuy_connections_as_on,"44,19,772",connections,ls18_us3088_2025,Annexure-A
+Maharashtra,2022-04-01,pmuy_connections_as_on,"46,98,339",connections,ls18_us3088_2025,Annexure-A
+Maharashtra,2023-04-01,pmuy_connections_as_on,"48,90,055",connections,ls18_us3088_2025,Annexure-A
+Maharashtra,2024-04-01,pmuy_connections_as_on,"52,15,785",connections,ls18_us3088_2025,Annexure-A
+Maharashtra,2025-04-01,pmuy_connections_as_on,"52,17,287",connections,ls18_us3088_2025,Annexure-A
+Maharashtra,2025-09-01,pmuy_connections_as_on,"52,12,649",connections,ls18_us3088_2025,Annexure-A
+Manipur,2021-04-01,pmuy_connections_as_on,"1,56,398",connections,ls18_us3088_2025,Annexure-A
+Manipur,2022-04-01,pmuy_connections_as_on,"1,78,392",connections,ls18_us3088_2025,Annexure-A
+Manipur,2023-04-01,pmuy_connections_as_on,"2,02,029",connections,ls18_us3088_2025,Annexure-A
+Manipur,2024-04-01,pmuy_connections_as_on,"2,24,999",connections,ls18_us3088_2025,Annexure-A
+Manipur,2025-04-01,pmuy_connections_as_on,"2,24,916",connections,ls18_us3088_2025,Annexure-A
+Manipur,2025-09-01,pmuy_connections_as_on,"2,24,879",connections,ls18_us3088_2025,Annexure-A
+Meghalaya,2021-04-01,pmuy_connections_as_on,"1,50,526",connections,ls18_us3088_2025,Annexure-A
+Meghalaya,2022-04-01,pmuy_connections_as_on,"1,73,142",connections,ls18_us3088_2025,Annexure-A
+Meghalaya,2023-04-01,pmuy_connections_as_on,"2,14,928",connections,ls18_us3088_2025,Annexure-A
+Meghalaya,2024-04-01,pmuy_connections_as_on,"3,16,624",connections,ls18_us3088_2025,Annexure-A
+Meghalaya,2025-04-01,pmuy_connections_as_on,"3,17,155",connections,ls18_us3088_2025,Annexure-A
+Meghalaya,2025-09-01,pmuy_connections_as_on,"3,16,942",connections,ls18_us3088_2025,Annexure-A
+Mizoram,2021-04-01,pmuy_connections_as_on,"28,122",connections,ls18_us3088_2025,Annexure-A
+Mizoram,2022-04-01,pmuy_connections_as_on,"29,645",connections,ls18_us3088_2025,Annexure-A
+Mizoram,2023-04-01,pmuy_connections_as_on,"33,595",connections,ls18_us3088_2025,Annexure-A
+Mizoram,2024-04-01,pmuy_connections_as_on,"36,031",connections,ls18_us3088_2025,Annexure-A
+Mizoram,2025-04-01,pmuy_connections_as_on,"36,006",connections,ls18_us3088_2025,Annexure-A
+Mizoram,2025-09-01,pmuy_connections_as_on,"35,985",connections,ls18_us3088_2025,Annexure-A
+Nagaland,2021-04-01,pmuy_connections_as_on,"54,096",connections,ls18_us3088_2025,Annexure-A
+Nagaland,2022-04-01,pmuy_connections_as_on,"77,111",connections,ls18_us3088_2025,Annexure-A
+Nagaland,2023-04-01,pmuy_connections_as_on,"91,807",connections,ls18_us3088_2025,Annexure-A
+Nagaland,2024-04-01,pmuy_connections_as_on,"1,22,199",connections,ls18_us3088_2025,Annexure-A
+Nagaland,2025-04-01,pmuy_connections_as_on,"1,22,138",connections,ls18_us3088_2025,Annexure-A
+Nagaland,2025-09-01,pmuy_connections_as_on,"1,22,047",connections,ls18_us3088_2025,Annexure-A
+Odisha,2021-04-01,pmuy_connections_as_on,"47,36,666",connections,ls18_us3088_2025,Annexure-A
+Odisha,2022-04-01,pmuy_connections_as_on,"51,88,279",connections,ls18_us3088_2025,Annexure-A
+Odisha,2023-04-01,pmuy_connections_as_on,"53,19,685",connections,ls18_us3088_2025,Annexure-A
+Odisha,2024-04-01,pmuy_connections_as_on,"55,47,343",connections,ls18_us3088_2025,Annexure-A
+Odisha,2025-04-01,pmuy_connections_as_on,"55,49,146",connections,ls18_us3088_2025,Annexure-A
+Odisha,2025-09-01,pmuy_connections_as_on,"55,47,370",connections,ls18_us3088_2025,Annexure-A
+Puducherry,2021-04-01,pmuy_connections_as_on,"13,568",connections,ls18_us3088_2025,Annexure-A
+Puducherry,2022-04-01,pmuy_connections_as_on,"14,218",connections,ls18_us3088_2025,Annexure-A
+Puducherry,2023-04-01,pmuy_connections_as_on,"14,833",connections,ls18_us3088_2025,Annexure-A
+Puducherry,2024-04-01,pmuy_connections_as_on,"19,322",connections,ls18_us3088_2025,Annexure-A
+Puducherry,2025-04-01,pmuy_connections_as_on,"19,389",connections,ls18_us3088_2025,Annexure-A
+Puducherry,2025-09-01,pmuy_connections_as_on,"19,408",connections,ls18_us3088_2025,Annexure-A
+Punjab,2021-04-01,pmuy_connections_as_on,"12,19,883",connections,ls18_us3088_2025,Annexure-A
+Punjab,2022-04-01,pmuy_connections_as_on,"12,35,939",connections,ls18_us3088_2025,Annexure-A
+Punjab,2023-04-01,pmuy_connections_as_on,"12,83,976",connections,ls18_us3088_2025,Annexure-A
+Punjab,2024-04-01,pmuy_connections_as_on,"13,59,705",connections,ls18_us3088_2025,Annexure-A
+Punjab,2025-04-01,pmuy_connections_as_on,"13,59,256",connections,ls18_us3088_2025,Annexure-A
+Punjab,2025-09-01,pmuy_connections_as_on,"13,57,645",connections,ls18_us3088_2025,Annexure-A
+Rajasthan,2021-04-01,pmuy_connections_as_on,"63,59,564",connections,ls18_us3088_2025,Annexure-A
+Rajasthan,2022-04-01,pmuy_connections_as_on,"66,20,356",connections,ls18_us3088_2025,Annexure-A
+Rajasthan,2023-04-01,pmuy_connections_as_on,"69,27,163",connections,ls18_us3088_2025,Annexure-A
+Rajasthan,2024-04-01,pmuy_connections_as_on,"73,77,084",connections,ls18_us3088_2025,Annexure-A
+Rajasthan,2025-04-01,pmuy_connections_as_on,"73,81,006",connections,ls18_us3088_2025,Annexure-A
+Rajasthan,2025-09-01,pmuy_connections_as_on,"73,76,637",connections,ls18_us3088_2025,Annexure-A
+Sikkim,2021-04-01,pmuy_connections_as_on,"8,752",connections,ls18_us3088_2025,Annexure-A
+Sikkim,2022-04-01,pmuy_connections_as_on,"12,457",connections,ls18_us3088_2025,Annexure-A
+Sikkim,2023-04-01,pmuy_connections_as_on,"13,795",connections,ls18_us3088_2025,Annexure-A
+Sikkim,2024-04-01,pmuy_connections_as_on,"19,911",connections,ls18_us3088_2025,Annexure-A
+Sikkim,2025-04-01,pmuy_connections_as_on,"19,872",connections,ls18_us3088_2025,Annexure-A
+Sikkim,2025-09-01,pmuy_connections_as_on,"19,867",connections,ls18_us3088_2025,Annexure-A
+Tamil Nadu,2021-04-01,pmuy_connections_as_on,"32,37,695",connections,ls18_us3088_2025,Annexure-A
+Tamil Nadu,2022-04-01,pmuy_connections_as_on,"34,50,256",connections,ls18_us3088_2025,Annexure-A
+Tamil Nadu,2023-04-01,pmuy_connections_as_on,"37,04,058",connections,ls18_us3088_2025,Annexure-A
+Tamil Nadu,2024-04-01,pmuy_connections_as_on,"41,01,978",connections,ls18_us3088_2025,Annexure-A
+Tamil Nadu,2025-04-01,pmuy_connections_as_on,"40,99,805",connections,ls18_us3088_2025,Annexure-A
+Tamil Nadu,2025-09-01,pmuy_connections_as_on,"40,96,816",connections,ls18_us3088_2025,Annexure-A
+Telangana,2021-04-01,pmuy_connections_as_on,"10,71,393",connections,ls18_us3088_2025,Annexure-A
+Telangana,2022-04-01,pmuy_connections_as_on,"11,11,322",connections,ls18_us3088_2025,Annexure-A
+Telangana,2023-04-01,pmuy_connections_as_on,"11,52,850",connections,ls18_us3088_2025,Annexure-A
+Telangana,2024-04-01,pmuy_connections_as_on,"11,85,624",connections,ls18_us3088_2025,Annexure-A
+Telangana,2025-04-01,pmuy_connections_as_on,"11,84,171",connections,ls18_us3088_2025,Annexure-A
+Telangana,2025-09-01,pmuy_connections_as_on,"11,82,783",connections,ls18_us3088_2025,Annexure-A
+Tripura,2021-04-01,pmuy_connections_as_on,"2,71,530",connections,ls18_us3088_2025,Annexure-A
+Tripura,2022-04-01,pmuy_connections_as_on,"2,71,904",connections,ls18_us3088_2025,Annexure-A
+Tripura,2023-04-01,pmuy_connections_as_on,"2,83,503",connections,ls18_us3088_2025,Annexure-A
+Tripura,2024-04-01,pmuy_connections_as_on,"3,15,462",connections,ls18_us3088_2025,Annexure-A
+Tripura,2025-04-01,pmuy_connections_as_on,"3,16,411",connections,ls18_us3088_2025,Annexure-A
+Tripura,2025-09-01,pmuy_connections_as_on,"3,16,367",connections,ls18_us3088_2025,Annexure-A
+Uttar Pradesh,2021-04-01,pmuy_connections_as_on,"1,47,33,034",connections,ls18_us3088_2025,Annexure-A
+Uttar Pradesh,2022-04-01,pmuy_connections_as_on,"1,67,18,454",connections,ls18_us3088_2025,Annexure-A
+Uttar Pradesh,2023-04-01,pmuy_connections_as_on,"1,75,03,067",connections,ls18_us3088_2025,Annexure-A
+Uttar Pradesh,2024-04-01,pmuy_connections_as_on,"1,85,92,478",connections,ls18_us3088_2025,Annexure-A
+Uttar Pradesh,2025-04-01,pmuy_connections_as_on,"1,85,93,754",connections,ls18_us3088_2025,Annexure-A
+Uttar Pradesh,2025-09-01,pmuy_connections_as_on,"1,85,83,589",connections,ls18_us3088_2025,Annexure-A
+Uttarakhand,2021-04-01,pmuy_connections_as_on,"4,03,234",connections,ls18_us3088_2025,Annexure-A
+Uttarakhand,2022-04-01,pmuy_connections_as_on,"4,49,877",connections,ls18_us3088_2025,Annexure-A
+Uttarakhand,2023-04-01,pmuy_connections_as_on,"4,96,450",connections,ls18_us3088_2025,Annexure-A
+Uttarakhand,2024-04-01,pmuy_connections_as_on,"5,30,167",connections,ls18_us3088_2025,Annexure-A
+Uttarakhand,2025-04-01,pmuy_connections_as_on,"5,30,076",connections,ls18_us3088_2025,Annexure-A
+Uttarakhand,2025-09-01,pmuy_connections_as_on,"5,29,457",connections,ls18_us3088_2025,Annexure-A
+West Bengal,2021-04-01,pmuy_connections_as_on,"88,39,050",connections,ls18_us3088_2025,Annexure-A
+West Bengal,2022-04-01,pmuy_connections_as_on,"1,09,08,400",connections,ls18_us3088_2025,Annexure-A
+West Bengal,2023-04-01,pmuy_connections_as_on,"1,23,72,225",connections,ls18_us3088_2025,Annexure-A
+West Bengal,2024-04-01,pmuy_connections_as_on,"1,23,76,395",connections,ls18_us3088_2025,Annexure-A
+West Bengal,2025-04-01,pmuy_connections_as_on,"1,23,74,688",connections,ls18_us3088_2025,Annexure-A
+West Bengal,2025-09-01,pmuy_connections_as_on,"1,23,71,742",connections,ls18_us3088_2025,Annexure-A

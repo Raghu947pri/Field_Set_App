@@ -497,6 +497,55 @@
   "details": "history ends 2026-03-07 (Delhi Rs 913.0); current 2026-06-07 (Delhi Rs 942.0)"
  },
  {
+  "id": "manual.timeline.quotes",
+  "dataset": "manual/timeline.csv",
+  "description": "Every transcribed quote occurs verbatim in the archived official document",
+  "status": "pass",
+  "details": "50 rows verified"
+ },
+ {
+  "id": "manual.national_stats.quotes",
+  "dataset": "manual/national_stats.csv",
+  "description": "Every transcribed quote occurs verbatim in the archived official document",
+  "status": "pass",
+  "details": "89 rows verified"
+ },
+ {
+  "id": "manual.subsidy_regimes.quotes",
+  "dataset": "manual/subsidy_regimes.csv",
+  "description": "Every transcribed quote occurs verbatim in the archived official document",
+  "status": "pass",
+  "details": "5 rows verified"
+ },
+ {
+  "id": "manual.national_stats.value_in_quote",
+  "dataset": "manual/national_stats.csv",
+  "description": "Every national value is written in its own quote (unit conversions keep the digits)",
+  "status": "pass",
+  "details": "89 values checked"
+ },
+ {
+  "id": "manual.subsidy_regimes.no_overlap",
+  "dataset": "manual/subsidy_regimes.csv",
+  "description": "Subsidy regimes are ordered and do not overlap",
+  "status": "pass",
+  "details": "5 regimes in sequence"
+ },
+ {
+  "id": "manual.state_refills.values",
+  "dataset": "manual/state_refills.csv",
+  "description": "Every transcribed State value occurs in the archived Parliament answer",
+  "status": "pass",
+  "details": "711 values verified"
+ },
+ {
+  "id": "cross.pmuy_effective_price",
+  "dataset": "iocl_indane_14kg_history",
+  "description": "Calculated PMUY effective price (Delhi price - subsidy in force) equals the price the Government states",
+  "status": "pass",
+  "details": "9 official statements matched"
+ },
+ {
   "id": "districts.crosswalk",
   "dataset": "pmuy_bsc_district",
   "description": "District labels matched to boundary polygons",

@@ -1,0 +1,1214 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Year End Review 2025: Ministry of Petroleum &amp; Natural Gas" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2208694" /><meta property="og:description" content="The Ministry of Petroleum &amp; Natural Gas is responsible for exploration and production of oil and natural gas, refining, distribution and marketing of petroleum products, as well as their import, expor" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/image001ARK7.jpg" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/image001ARK7.jpg" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="ubhwvzqxibyjq2y2y6ra-f-f578e161d-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":16,"ak.ipv":4,"ak.proto":"h2","ak.rid":"622ea85","ak.r":41993,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":16384,"ak.gh":"23.52.43.188","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1796917154","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==7dn7Vh8FcRSfQpe1LP1Dwt+BBt9Oao3nWckQhtLQOwu2kDVCEZGtPI2iLUNi0nXF/l2av4nIvpku2p9gR4uTDsed315Ted2nfD6jMJcmJ0KmwXWyrjgVzFURIRoNYO2/6EYDUD7HtSxr84xF7Licp1lruOuc7R+DDeQNX5U2q+yTcojhV7sK3xK4O/dEh3UVqLDtoBkk5wm+U35sp2AA7wJ3of9YDPhsSsZWZAiPL8x8Quh27yXVXpkytIsEY7GfSQwcvEBqdRsNgJax9KMWWMuzddAF353Rc5JVVgCljQ1O/ZCaeAtJfbuTiYNjj1pTK9vFzpydZ9EDVBwMEtAXh33Sfnxopn1GGW0vwYdGF30qHqtcqMMQkpi2maU5eo9SwYQZP9lFXta8Efuzci8WO8SaMNNSKlSdVKfv0qhcNsY=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2208694&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="8XjxEdplao4QtB1blRph7hhLMMYhvo0PNrt+D4Lvy0RkY0nJYBVK6SP1I+C2d0uEKBiCu8zhTLSX/0w3QrOl+RCd7dUw+XcBIvTgI+SYM5e80H7suTIc3ALQN/60/weg6u9FM2cOhh7HquPsr9ywklssHrh2OtdoE7L4+zeIzyq6eoHGku2SfAAYoye6AA9pOsMzF1Mz8KIdKeqRclKkgypPOMxcjgTmCJq6EdlkS8QpeNT15yj74lvEDLLcqIIzfq3ABlbuJbkL0PfetZuRo3JXs88=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2208694" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Petroleum & Natural Gas
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Year End Review 2025: Ministry of Petroleum & Natural Gas
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>Ujjwala Yojana Continues to Expand Clean Cooking Access across the Country<br/><br/>Consumer safety strengthened through nationwide Basic Safety Check campaign<br/><br/>Fuel Retail Infrastructure Strengthened with Digital Payments, EV Charging and Multi-Fuel Energy Stations<br/><br/>APNA GHAR Initiative Strengthens Wayside Amenities for Truckers and Road Safety<br/><br/>Over 25,400 km Gas Pipeline Network Driving One Nation–One Gas Grid<br/>Transformational Reforms in Upstream Sector Through Oilfields Amendment Act and Petroleum &amp; Natural Gas Rules</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              26 DEC 2025 11:07AM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry of Petroleum &amp; Natural Gas is responsible for exploration and production of oil and natural gas, refining, distribution and marketing of petroleum products, as well as their import, export and conservation. Oil and gas continue to be critical inputs for India&rsquo;s rapidly growing economy. During the year 2025, the Ministry pursued a comprehensive and multi-dimensional approach to ensure affordable energy access, enhance domestic production, strengthen infrastructure, promote cleaner fuels and reinforce national energy security. These initiatives are aligned with the overarching national priorities of Energy Access, Energy Efficiency, Energy Sustainability and Energy Security.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Ensuring universal access to clean cooking fuel remained a flagship priority. <strong>Under the Pradhan Mantri Ujjwala Yojana, the number of beneficiaries reached about 10.35 crore as on 1 December 202</strong>5. To clear pending applications and achieve saturation of LPG access, the <strong>Government approved the release of 25 lakh additional LPG connections during FY 2025-26</strong>. The eligibility process was simplified through the introduction of a single Deprivation Declaration, replacing the earlier multi-point self-declaration system, thereby making access faster and more inclusive.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image001ARK7.jpg" style="height:550px; width:500px" /></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Affordability of LPG was supported through a targeted subsidy of ₹300 per 14.2 kg cylinder for up to nine refills per year for PMUY beneficiaries. This intervention resulted in a steady rise in LPG consumption. Average per capita consumption increased from about three refills in 2019-20 to 4.47 refills in FY 2024-25 and further to a pro-rated level of about 4.85 refills per annum during FY 2025-26, indicating sustained adoption of clean cooking fuel.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">To improve subsidy targeting and transparency, biometric Aadhaar authentication was accelerated. As on 1 December 2025, biometric authentication covered 71 percent of PMUY consumers and 62 percent of non-PMUY consumers. A special nationwide drive was launched in November 2025 to enable consumers to complete authentication through simplified mobile-based processes, free of cost. </span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Consumer safety was strengthened through the nationwide <strong>Basic Safety Check campaign</strong>. More than 12.12 crore free safety inspections were conducted at customer premises, and over 4.65 crore LPG hoses were replaced at discounted rates, significantly enhancing awareness and safety standards in domestic LPG usage.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image002FCJP.jpg" style="height:550px; width:500px" /></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry also focused on strengthening petroleum marketing infrastructure. <strong>Over 90,000 retail outlets were enabled with digital payment facilities, supported by more than 2.71 lakh POS terminals. </strong>Door-to-door delivery services were expanded through the commissioning of over 3,200 bowsers, improving accessibility in remote areas. <strong>Under Swachh Bharat Mission, toilet facilities were ensured at nearly all retail outlets, with a large number providing separate facilities for men and women.</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Electric mobility infrastructure expanded rapidly during the year. Under the FAME-II scheme, 8,932 EV charging stations were installed at retail outlets, while Oil Marketing Companies additionally set up over 18,500 charging stations from their own resources. The APNA GHAR initiative progressed with more than 500 truckers&rsquo; wayside amenities established, improving road safety and supporting rural employment.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Public Sector Oil Marketing Companies are setting up 4,000 Energy Stations during 2024-25 to 2028-29 along major corridors and other feasible locations. These stations are being developed as integrated mobility hubs offering conventional fuels such as petrol and diesel along with alternative fuels including biofuels, CNG, LNG (where feasible) and electric vehicle charging facilities. As on 1 November 2025, 1,064 Energy Stations have been set up across the country.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image003P1BW.jpg" style="height:550px; width:500px" /></span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Significant progress was made in expanding the gas-based economy. <strong>The length of operational natural gas pipelines in the country has increased from 15,340 km in 2014 to 25,429 km as on June 2025, with another 10,459 km under execution.</strong> Completion of these pipelines authorized by PNGRB and the Government of India will result in a fully connected national gas grid, ensuring wider availability of natural gas across regions and supporting balanced economic and social development.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">To address regional disparities in gas transportation costs, the Petroleum and Natural Gas Regulatory Board has implemented a <strong>Unified Pipeline Tariff regime</strong> under the mission of <strong>&ldquo;One Nation, One Grid, One Tariff&rdquo;</strong>. Introduced from 1 April 2023, the system standardizes transportation charges across the national gas grid, replacing the earlier distance-based tariff structure. At present, about 90 percent of operational pipelines are covered under the unified tariff regime, improving affordability and competitiveness of natural gas.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">City Gas Distribution coverage expanded to 307 geographical areas. As on September 2025, PNG domestic connections reached about 1.57 crore and CNG stations increased to over 8,400. Revised domestic gas allocation guidelines improved alignment with actual consumption patterns and reduced exposure of consumers to price volatility.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under the SATAT initiative, as on 1<sup>st</sup> November 2025, over 130 Compressed Bio Gas plants have been commissioned, with several more under construction. Mandatory blending obligations for CBG in CNG and PNG segments commenced from FY 2025-26, supported by financial assistance for pipeline connectivity and biomass aggregation.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Biofuels witnessed major gains during the year. Ethanol blending in petrol reached an average of 19.24 percent in ESY 2024-25, with cumulative foreign exchange savings exceeding ₹1.55 lakh crore and substantial carbon emission reductions. Advanced biofuels were promoted under the Pradhan Mantri JI-VAN Yojana, with operational second-generation ethanol plants at Panipat and Numaligarh marking key milestones.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Sustainable Aviation Fuel initiatives advanced during the year with the Government setting indicative blending targets of 1%, 2% and 5% SAF in Aviation Turbine Fuel for international flights from 2027, 2028 and 2030, respectively. <strong>In line with this roadmap, Indian Oil Corporation Limited became the first Indian company to receive ISCC CORSIA certification for SAF production at its Panipat Refinery, followed by the signing of an MoU between IOCL and Air India for SAF supply.</strong> Biodiesel blending also expanded during the year, supported by increased procurement volumes and diversification of feedstocks, strengthening the transition towards cleaner transport fuels.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The upstream sector underwent significant reforms with the enactment of the <strong>Oilfields (Regulation and Development) Amendment Act, 2025 and notification of the Petroleum and Natural Gas Rules, 2025</strong>. Under the Hydrocarbon Exploration Licensing Policy, 172 blocks covering more than 3.78 lakh sq km were awarded, attracting committed investments of about USD 4.36 billion. Exploration activity intensified through seismic surveys, drilling programmes and government-funded initiatives such as Mission Anveshan.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Strategic petroleum reserves were strengthened through renewed international partnerships and progress under Phase-II facilities, enhancing preparedness against supply disruptions. Overseas investments by Indian oil and gas PSUs continued to support energy security through diversification of supply sources.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Through sustained policy reforms, infrastructure expansion and clean energy initiatives, the Ministry of Petroleum &amp; Natural Gas made significant progress in strengthening energy access, affordability, sustainability and security during 2025, supporting India&rsquo;s journey towards a resilient and inclusive energy future.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">****</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>MN</strong></span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2208694)</span>
+                <span id="lblViews">Visitor Counter : 10038</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2214515' target="_blank">
+                            Malayalam </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2208944' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2208870' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2208818' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2208786' target="_blank">
+                            Manipuri </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2210703' target="_blank">
+                            Assamese </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2208913' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2208998' target="_blank">
+                            Odia </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2208805' target="_blank">
+                            Kannada </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2208694"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2208694"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2208694"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2208694"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2208694"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Petroleum & Natural Gas
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Year End Review 2025: Ministry of Petroleum & Natural Gas
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>Ujjwala Yojana Continues to Expand Clean Cooking Access across the Country<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Consumer safety strengthened through nationwide Basic Safety Check campaign<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Fuel Retail Infrastructure Strengthened with Digital Payments, EV Charging and Multi-Fuel Energy Stations<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>APNA GHAR Initiative Strengthens Wayside Amenities for Truckers and Road Safety<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Over 25,400 km Gas Pipeline Network Driving One Nation–One Gas Grid<div style='height:30px;width:100%;'></div>Transformational Reforms in Upstream Sector Through Oilfields Amendment Act and Petroleum &amp; Natural Gas Rules
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          26 DEC 2025 11:07AM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry of Petroleum &amp; Natural Gas is responsible for exploration and production of oil and natural gas, refining, distribution and marketing of petroleum products, as well as their import, export and conservation. Oil and gas continue to be critical inputs for India&rsquo;s rapidly growing economy. During the year 2025, the Ministry pursued a comprehensive and multi-dimensional approach to ensure affordable energy access, enhance domestic production, strengthen infrastructure, promote cleaner fuels and reinforce national energy security. These initiatives are aligned with the overarching national priorities of Energy Access, Energy Efficiency, Energy Sustainability and Energy Security.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Ensuring universal access to clean cooking fuel remained a flagship priority. <strong>Under the Pradhan Mantri Ujjwala Yojana, the number of beneficiaries reached about 10.35 crore as on 1 December 202</strong>5. To clear pending applications and achieve saturation of LPG access, the <strong>Government approved the release of 25 lakh additional LPG connections during FY 2025-26</strong>. The eligibility process was simplified through the introduction of a single Deprivation Declaration, replacing the earlier multi-point self-declaration system, thereby making access faster and more inclusive.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image001ARK7.jpg" style="height:550px; width:500px" /></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Affordability of LPG was supported through a targeted subsidy of ₹300 per 14.2 kg cylinder for up to nine refills per year for PMUY beneficiaries. This intervention resulted in a steady rise in LPG consumption. Average per capita consumption increased from about three refills in 2019-20 to 4.47 refills in FY 2024-25 and further to a pro-rated level of about 4.85 refills per annum during FY 2025-26, indicating sustained adoption of clean cooking fuel.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">To improve subsidy targeting and transparency, biometric Aadhaar authentication was accelerated. As on 1 December 2025, biometric authentication covered 71 percent of PMUY consumers and 62 percent of non-PMUY consumers. A special nationwide drive was launched in November 2025 to enable consumers to complete authentication through simplified mobile-based processes, free of cost. </span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Consumer safety was strengthened through the nationwide <strong>Basic Safety Check campaign</strong>. More than 12.12 crore free safety inspections were conducted at customer premises, and over 4.65 crore LPG hoses were replaced at discounted rates, significantly enhancing awareness and safety standards in domestic LPG usage.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image002FCJP.jpg" style="height:550px; width:500px" /></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry also focused on strengthening petroleum marketing infrastructure. <strong>Over 90,000 retail outlets were enabled with digital payment facilities, supported by more than 2.71 lakh POS terminals. </strong>Door-to-door delivery services were expanded through the commissioning of over 3,200 bowsers, improving accessibility in remote areas. <strong>Under Swachh Bharat Mission, toilet facilities were ensured at nearly all retail outlets, with a large number providing separate facilities for men and women.</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Electric mobility infrastructure expanded rapidly during the year. Under the FAME-II scheme, 8,932 EV charging stations were installed at retail outlets, while Oil Marketing Companies additionally set up over 18,500 charging stations from their own resources. The APNA GHAR initiative progressed with more than 500 truckers&rsquo; wayside amenities established, improving road safety and supporting rural employment.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Public Sector Oil Marketing Companies are setting up 4,000 Energy Stations during 2024-25 to 2028-29 along major corridors and other feasible locations. These stations are being developed as integrated mobility hubs offering conventional fuels such as petrol and diesel along with alternative fuels including biofuels, CNG, LNG (where feasible) and electric vehicle charging facilities. As on 1 November 2025, 1,064 Energy Stations have been set up across the country.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/image003P1BW.jpg" style="height:550px; width:500px" /></span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Significant progress was made in expanding the gas-based economy. <strong>The length of operational natural gas pipelines in the country has increased from 15,340 km in 2014 to 25,429 km as on June 2025, with another 10,459 km under execution.</strong> Completion of these pipelines authorized by PNGRB and the Government of India will result in a fully connected national gas grid, ensuring wider availability of natural gas across regions and supporting balanced economic and social development.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">To address regional disparities in gas transportation costs, the Petroleum and Natural Gas Regulatory Board has implemented a <strong>Unified Pipeline Tariff regime</strong> under the mission of <strong>&ldquo;One Nation, One Grid, One Tariff&rdquo;</strong>. Introduced from 1 April 2023, the system standardizes transportation charges across the national gas grid, replacing the earlier distance-based tariff structure. At present, about 90 percent of operational pipelines are covered under the unified tariff regime, improving affordability and competitiveness of natural gas.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">City Gas Distribution coverage expanded to 307 geographical areas. As on September 2025, PNG domestic connections reached about 1.57 crore and CNG stations increased to over 8,400. Revised domestic gas allocation guidelines improved alignment with actual consumption patterns and reduced exposure of consumers to price volatility.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under the SATAT initiative, as on 1<sup>st</sup> November 2025, over 130 Compressed Bio Gas plants have been commissioned, with several more under construction. Mandatory blending obligations for CBG in CNG and PNG segments commenced from FY 2025-26, supported by financial assistance for pipeline connectivity and biomass aggregation.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Biofuels witnessed major gains during the year. Ethanol blending in petrol reached an average of 19.24 percent in ESY 2024-25, with cumulative foreign exchange savings exceeding ₹1.55 lakh crore and substantial carbon emission reductions. Advanced biofuels were promoted under the Pradhan Mantri JI-VAN Yojana, with operational second-generation ethanol plants at Panipat and Numaligarh marking key milestones.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Sustainable Aviation Fuel initiatives advanced during the year with the Government setting indicative blending targets of 1%, 2% and 5% SAF in Aviation Turbine Fuel for international flights from 2027, 2028 and 2030, respectively. <strong>In line with this roadmap, Indian Oil Corporation Limited became the first Indian company to receive ISCC CORSIA certification for SAF production at its Panipat Refinery, followed by the signing of an MoU between IOCL and Air India for SAF supply.</strong> Biodiesel blending also expanded during the year, supported by increased procurement volumes and diversification of feedstocks, strengthening the transition towards cleaner transport fuels.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The upstream sector underwent significant reforms with the enactment of the <strong>Oilfields (Regulation and Development) Amendment Act, 2025 and notification of the Petroleum and Natural Gas Rules, 2025</strong>. Under the Hydrocarbon Exploration Licensing Policy, 172 blocks covering more than 3.78 lakh sq km were awarded, attracting committed investments of about USD 4.36 billion. Exploration activity intensified through seismic surveys, drilling programmes and government-funded initiatives such as Mission Anveshan.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Strategic petroleum reserves were strengthened through renewed international partnerships and progress under Phase-II facilities, enhancing preparedness against supply disruptions. Overseas investments by Indian oil and gas PSUs continued to support energy security through diversification of supply sources.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Through sustained policy reforms, infrastructure expansion and clean energy initiatives, the Ministry of Petroleum &amp; Natural Gas made significant progress in strengthening energy access, affordability, sustainability and security during 2025, supporting India&rsquo;s journey towards a resilient and inclusive energy future.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">****</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>MN</strong></span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2208694)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694&text=Year End Review 2025: Ministry of Petroleum & Natural Gas' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Year End Review 2025: Ministry of Petroleum & Natural Gas&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694&title=Year End Review 2025: Ministry of Petroleum & Natural Gas&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694&text=Year End Review 2025: Ministry of Petroleum & Natural Gas' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Year End Review 2025: Ministry of Petroleum & Natural Gas&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2208694&title=Year End Review 2025: Ministry of Petroleum & Natural Gas&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Year End Review 2025: Ministry of Petroleum &amp; Natural Gas" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>Ujjwala Yojana Continues to Expand Clean Cooking Access across the Country&lt;br/>&lt;br/>Consumer safety strengthened through nationwide Basic Safety Check campaign&lt;br/>&lt;br/>Fuel Retail Infrastructure Strengthened with Digital Payments, EV Charging and Multi-Fuel Energy Stations&lt;br/>&lt;br/>APNA GHAR Initiative Strengthens Wayside Amenities for Truckers and Road Safety&lt;br/>&lt;br/>Over 25,400 km Gas Pipeline Network Driving One Nation–One Gas Grid&lt;br/>Transformational Reforms in Upstream Sector Through Oilfields Amendment Act and Petroleum &amp;amp; Natural Gas Rules" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Ministry of Petroleum &amp;amp; Natural Gas is responsible for exploration and production of oil and natural gas, refining, distribution and marketing of petroleum products, as well as their import, export and conservation. Oil and gas continue to be critical inputs for India&amp;rsquo;s rapidly growing economy. During the year 2025, the Ministry pursued a comprehensive and multi-dimensional approach to ensure affordable energy access, enhance domestic production, strengthen infrastructure, promote cleaner fuels and reinforce national energy security. These initiatives are aligned with the overarching national priorities of Energy Access, Energy Efficiency, Energy Sustainability and Energy Security.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Ensuring universal access to clean cooking fuel remained a flagship priority. &lt;strong>Under the Pradhan Mantri Ujjwala Yojana, the number of beneficiaries reached about 10.35 crore as on 1 December 202&lt;/strong>5. To clear pending applications and achieve saturation of LPG access, the &lt;strong>Government approved the release of 25 lakh additional LPG connections during FY 2025-26&lt;/strong>. The eligibility process was simplified through the introduction of a single Deprivation Declaration, replacing the earlier multi-point self-declaration system, thereby making access faster and more inclusive.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;img src=&quot;https://static.pib.gov.in/WriteReadData/userfiles/image/image001ARK7.jpg&quot; style=&quot;height:550px; width:500px&quot; />&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Affordability of LPG was supported through a targeted subsidy of ₹300 per 14.2 kg cylinder for up to nine refills per year for PMUY beneficiaries. This intervention resulted in a steady rise in LPG consumption. Average per capita consumption increased from about three refills in 2019-20 to 4.47 refills in FY 2024-25 and further to a pro-rated level of about 4.85 refills per annum during FY 2025-26, indicating sustained adoption of clean cooking fuel.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>To improve subsidy targeting and transparency, biometric Aadhaar authentication was accelerated. As on 1 December 2025, biometric authentication covered 71 percent of PMUY consumers and 62 percent of non-PMUY consumers. A special nationwide drive was launched in November 2025 to enable consumers to complete authentication through simplified mobile-based processes, free of cost. &lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Consumer safety was strengthened through the nationwide &lt;strong>Basic Safety Check campaign&lt;/strong>. More than 12.12 crore free safety inspections were conducted at customer premises, and over 4.65 crore LPG hoses were replaced at discounted rates, significantly enhancing awareness and safety standards in domestic LPG usage.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;img src=&quot;https://static.pib.gov.in/WriteReadData/userfiles/image/image002FCJP.jpg&quot; style=&quot;height:550px; width:500px&quot; />&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Ministry also focused on strengthening petroleum marketing infrastructure. &lt;strong>Over 90,000 retail outlets were enabled with digital payment facilities, supported by more than 2.71 lakh POS terminals. &lt;/strong>Door-to-door delivery services were expanded through the commissioning of over 3,200 bowsers, improving accessibility in remote areas. &lt;strong>Under Swachh Bharat Mission, toilet facilities were ensured at nearly all retail outlets, with a large number providing separate facilities for men and women.&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Electric mobility infrastructure expanded rapidly during the year. Under the FAME-II scheme, 8,932 EV charging stations were installed at retail outlets, while Oil Marketing Companies additionally set up over 18,500 charging stations from their own resources. The APNA GHAR initiative progressed with more than 500 truckers&amp;rsquo; wayside amenities established, improving road safety and supporting rural employment.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Public Sector Oil Marketing Companies are setting up 4,000 Energy Stations during 2024-25 to 2028-29 along major corridors and other feasible locations. These stations are being developed as integrated mobility hubs offering conventional fuels such as petrol and diesel along with alternative fuels including biofuels, CNG, LNG (where feasible) and electric vehicle charging facilities. As on 1 November 2025, 1,064 Energy Stations have been set up across the country.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;img src=&quot;https://static.pib.gov.in/WriteReadData/userfiles/image/image003P1BW.jpg&quot; style=&quot;height:550px; width:500px&quot; />&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Significant progress was made in expanding the gas-based economy. &lt;strong>The length of operational natural gas pipelines in the country has increased from 15,340 km in 2014 to 25,429 km as on June 2025, with another 10,459 km under execution.&lt;/strong> Completion of these pipelines authorized by PNGRB and the Government of India will result in a fully connected national gas grid, ensuring wider availability of natural gas across regions and supporting balanced economic and social development.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>To address regional disparities in gas transportation costs, the Petroleum and Natural Gas Regulatory Board has implemented a &lt;strong>Unified Pipeline Tariff regime&lt;/strong> under the mission of &lt;strong>&amp;ldquo;One Nation, One Grid, One Tariff&amp;rdquo;&lt;/strong>. Introduced from 1 April 2023, the system standardizes transportation charges across the national gas grid, replacing the earlier distance-based tariff structure. At present, about 90 percent of operational pipelines are covered under the unified tariff regime, improving affordability and competitiveness of natural gas.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>City Gas Distribution coverage expanded to 307 geographical areas. As on September 2025, PNG domestic connections reached about 1.57 crore and CNG stations increased to over 8,400. Revised domestic gas allocation guidelines improved alignment with actual consumption patterns and reduced exposure of consumers to price volatility.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Under the SATAT initiative, as on 1st November 2025, over 130 Compressed Bio Gas plants have been commissioned, with several more under construction. Mandatory blending obligations for CBG in CNG and PNG segments commenced from FY 2025-26, supported by financial assistance for pipeline connectivity and biomass aggregation.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Biofuels witnessed major gains during the year. Ethanol blending in petrol reached an average of 19.24 percent in ESY 2024-25, with cumulative foreign exchange savings exceeding ₹1.55 lakh crore and substantial carbon emission reductions. Advanced biofuels were promoted under the Pradhan Mantri JI-VAN Yojana, with operational second-generation ethanol plants at Panipat and Numaligarh marking key milestones.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Sustainable Aviation Fuel initiatives advanced during the year with the Government setting indicative blending targets of 1%, 2% and 5% SAF in Aviation Turbine Fuel for international flights from 2027, 2028 and 2030, respectively. &lt;strong>In line with this roadmap, Indian Oil Corporation Limited became the first Indian company to receive ISCC CORSIA certification for SAF production at its Panipat Refinery, followed by the signing of an MoU between IOCL and Air India for SAF supply.&lt;/strong> Biodiesel blending also expanded during the year, supported by increased procurement volumes and diversification of feedstocks, strengthening the transition towards cleaner transport fuels.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The upstream sector underwent significant reforms with the enactment of the &lt;strong>Oilfields (Regulation and Development) Amendment Act, 2025 and notification of the Petroleum and Natural Gas Rules, 2025&lt;/strong>. Under the Hydrocarbon Exploration Licensing Policy, 172 blocks covering more than 3.78 lakh sq km were awarded, attracting committed investments of about USD 4.36 billion. Exploration activity intensified through seismic surveys, drilling programmes and government-funded initiatives such as Mission Anveshan.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Strategic petroleum reserves were strengthened through renewed international partnerships and progress under Phase-II facilities, enhancing preparedness against supply disruptions. Overseas investments by Indian oil and gas PSUs continued to support energy security through diversification of supply sources.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Through sustained policy reforms, infrastructure expansion and clean energy initiatives, the Ministry of Petroleum &amp;amp; Natural Gas made significant progress in strengthening energy access, affordability, sustainability and security during 2025, supporting India&amp;rsquo;s journey towards a resilient and inclusive energy future.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>****&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>MN&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="lbFakseeYy5v_NAaYPgJELir_Ai-timsY8AITIokD5F_kiKjbP2LutmkqlEVvM0lx4LXQ2i_0f3Jo_TysWUulniFn5Pue-nu"/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

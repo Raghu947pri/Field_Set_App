@@ -91,6 +91,55 @@
    "as_on": "2026-06-07",
    "source_id": "iocl_prices_current",
    "note": "Non-subsidised retail selling price (IOCL). PMUY beneficiaries receive a targeted subsidy in their bank account."
+  },
+  {
+   "id": "pmuy_pcc",
+   "label": "Average refills per PMUY connection",
+   "value": 4.71,
+   "unit": "refills/year",
+   "kind": "observed",
+   "as_on": null,
+   "period": "FY 2025-26",
+   "published_on": "2026-08-06",
+   "source_id": "ls18_us3110_2026",
+   "previous": {
+    "value": 4.47,
+    "period": "FY 2024-25"
+   },
+   "note": "Per-connection consumption: 14.2-kg refill equivalents per PMUY connection per year, reported by the PSU OMCs."
+  },
+  {
+   "id": "pmuy_refills_total",
+   "label": "Refills taken by PMUY beneficiaries in a year",
+   "value": 39.38,
+   "unit": "crore refills",
+   "kind": "observed",
+   "as_on": null,
+   "period": "FY 2023-24",
+   "published_on": "2024-12-02",
+   "source_id": "pib_2079736",
+   "note": null
+  },
+  {
+   "id": "pmuy_targeted_subsidy",
+   "label": "Targeted subsidy per refill (PMUY)",
+   "value": 300.0,
+   "unit": "Rs/cylinder",
+   "kind": "observed",
+   "as_on": "2026-04-01",
+   "source_id": "mopng_page47",
+   "note": "Up to 4 refills a year; credited to the bank account."
+  },
+  {
+   "id": "pmuy_effective_price_delhi",
+   "label": "Effective PMUY price, Delhi",
+   "value": 642.0,
+   "unit": "Rs",
+   "kind": "calculated",
+   "as_on": "2026-06-07",
+   "source_id": "iocl_prices_current",
+   "formula": "Delhi 14.2-kg retail price - targeted subsidy in force",
+   "note": "Within the annual refill cap; beyond it the full market price applies."
   }
  ],
  "series": {

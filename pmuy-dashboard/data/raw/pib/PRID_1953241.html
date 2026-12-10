@@ -1,0 +1,1160 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=1953241" /><meta property="og:description" content="In a move that will bring respite to households across the nation, the Government led by Prime Minister Sh. Narendra Modi, has announced a substantial reduction in the price of cooking gas. Effective " /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="ubhwvdqxibyjq2y2y67a-f-74ea3e75a-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":20,"ak.ipv":4,"ak.proto":"h2","ak.rid":"623412c","ak.r":41993,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":49155,"ak.gh":"23.52.43.188","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1796917182","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==pRbytpLH4MhWovgOEPVw6ciE6H5qYbeWWbYLka3aBSZHTFYsC0ARYZg5c5yYfx+76wGm5UX3yi4Rkmi9E11ERuWz7oBJApX0+0/WqL5wuUJX0x6SQ4oS3NRgPkw/tYsS508aR/+xbiAhRLJVtpxA482O+N272k3/N90K/aCaYZfHH5Uek6wbHCf2ne+PSnnRPSX98zYzG86kjoUMoal33zHKASwUv+bd50TFE+iRMTo0+bt2rc2DNyT8V/oh+1uVF0jNh7DRalHfzlIut0gDpBh7Y3h55D42Ii7ct+f3Bj5o324I11CojDSYk/3xg9RaWwVYVr/OYZgJDqXomw9wGoGkPY2ZQwskbjKHk9pGlgdKAVzOh52/qAYrXqExWzVxGz6VLXWJpRyts23vQF+UMwDN/16cChwXVjucroGli9Y=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=1953241&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="tckfjtEqbglNBaQ8/qmaHOcx80ryZBt5+MB0eJCNjeFEylzNcrg9ao/8wUwcXUw8O4sPWgSwIiUwjjL+Ir0rGmqlKUi/xGyAAzODiVVkD8Ij5Jrkuoy5To6hUomgfuNUv4JnwL/JmEk8o/QvvB3tQFDkMnFPFB/KGXr4Tfe9n9L9GuPSRpGPpYALx2CeUcqMyGKzpzRKUNCtqpYKrBQdMr/Q7q2tSeBQf7wGBqDHSshPUcg3WzMUTzuZYRcVcAjXHHkp4neyqUhqGzFFw7PdZaCNI+U=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="1953241" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Petroleum & Natural Gas
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>PM Ujjwala Yojana consumers will continue to the get subsidy of Rs 200/cylinder in their accounts<br/><br/>Government also approves 75 lakh additional Ujjwala connections, which will take total PMUY beneficiaries to 10.35 crores</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              29 AUG 2023 5:10PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In a move that will bring respite to households across the nation, the Government led by Prime Minister Sh. Narendra Modi, has announced a substantial reduction in the price of cooking gas. Effective 30.08.2023, the price of a 14.2 Kg LPG cylinder will be reduced by Rs 200 in all markets across the country. In Delhi for instance, the decision will bring down the cost of a 14.2 Kg cylinder from the existing Rs 1103 per cylinder to a more affordable Rs 903 per cylinder. Prime Minister Narendra Modi said, &quot;This is a gift to crores of my sisters of the country on the occasion of Raksha Bandhan. Our Government will always do everything possible that improves people&#39;s quality of life and benefits the poor and middle class.&quot;</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">This reduction is in addition to the existing targeted subsidy of Rs 200 per cylinder to PMUY households, which will continue. For PMUY households therefore, the effective price in Delhi after this reduction will be Rs 703 per cylinder.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">It may be noted that there are more than 31 Cr domestic LPG consumers in the country including 9.6 Cr PMUY beneficiary families and this reduction will help all LPG consumers in the country. To clear pending PMUY applications and to provide deposit free LPG connection to all eligible households, Government will shortly start distribution of PMUY connections to 75 lacs women from poor households who do not have an LPG connection. This will increase the total number of beneficiaries under PMUY from 9.6 cr to 10.35 cr.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">These decisions come as part of the Government&#39;s ongoing efforts to ease the financial burden on citizens and promote the welfare of households. The reduction in cooking gas prices reflects the Government&#39;s commitment to prioritize the well-being of its citizens and ensure access to essential commodities at reasonable rates.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Sh. Hardeep Singh Puri, Minister of Petroleum and Natural Gas, expressed his happiness with the decision, stating, &quot;We understand the challenges faced by households in managing their budgets. The reduction in cooking gas prices is aimed at providing direct relief to families and individuals, while also supporting Government&rsquo;s larger goal of ensuring affordable access to essential items.&quot;</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The reduction in cooking gas prices is expected to have a positive impact on the cost of living for a wide spectrum of society. Government&#39;s proactive step is projected to save significant expenses for households, making an appreciable contribution to the disposable income of citizens.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Government has been taking various steps to ease the burden of the people and this reduction in cooking gas prices is a testament to the Government&#39;s responsiveness to the needs of the people and its unwavering dedication to their welfare.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">***</span></span></p>
+
+<p><strong><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">RKJ/M</span></span></strong></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 1953241)</span>
+                <span id="lblViews">Visitor Counter : 19762</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953304' target="_blank">
+                            Khasi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953267' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953278' target="_blank">
+                            Marathi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953274' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953264' target="_blank">
+                            Nepali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953296' target="_blank">
+                            Manipuri </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953277' target="_blank">
+                            Bengali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953323' target="_blank">
+                            Assamese </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953357' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953252' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953328' target="_blank">
+                            Odia </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953297' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953314' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953298' target="_blank">
+                            Kannada </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1953315' target="_blank">
+                            Malayalam </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1953241"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1953241"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1953241"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1953241"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1953241"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Petroleum & Natural Gas
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>PM Ujjwala Yojana consumers will continue to the get subsidy of Rs 200/cylinder in their accounts<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Government also approves 75 lakh additional Ujjwala connections, which will take total PMUY beneficiaries to 10.35 crores
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          29 AUG 2023 5:10PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In a move that will bring respite to households across the nation, the Government led by Prime Minister Sh. Narendra Modi, has announced a substantial reduction in the price of cooking gas. Effective 30.08.2023, the price of a 14.2 Kg LPG cylinder will be reduced by Rs 200 in all markets across the country. In Delhi for instance, the decision will bring down the cost of a 14.2 Kg cylinder from the existing Rs 1103 per cylinder to a more affordable Rs 903 per cylinder. Prime Minister Narendra Modi said, &quot;This is a gift to crores of my sisters of the country on the occasion of Raksha Bandhan. Our Government will always do everything possible that improves people&#39;s quality of life and benefits the poor and middle class.&quot;</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">This reduction is in addition to the existing targeted subsidy of Rs 200 per cylinder to PMUY households, which will continue. For PMUY households therefore, the effective price in Delhi after this reduction will be Rs 703 per cylinder.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">It may be noted that there are more than 31 Cr domestic LPG consumers in the country including 9.6 Cr PMUY beneficiary families and this reduction will help all LPG consumers in the country. To clear pending PMUY applications and to provide deposit free LPG connection to all eligible households, Government will shortly start distribution of PMUY connections to 75 lacs women from poor households who do not have an LPG connection. This will increase the total number of beneficiaries under PMUY from 9.6 cr to 10.35 cr.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">These decisions come as part of the Government&#39;s ongoing efforts to ease the financial burden on citizens and promote the welfare of households. The reduction in cooking gas prices reflects the Government&#39;s commitment to prioritize the well-being of its citizens and ensure access to essential commodities at reasonable rates.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Sh. Hardeep Singh Puri, Minister of Petroleum and Natural Gas, expressed his happiness with the decision, stating, &quot;We understand the challenges faced by households in managing their budgets. The reduction in cooking gas prices is aimed at providing direct relief to families and individuals, while also supporting Government&rsquo;s larger goal of ensuring affordable access to essential items.&quot;</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The reduction in cooking gas prices is expected to have a positive impact on the cost of living for a wide spectrum of society. Government&#39;s proactive step is projected to save significant expenses for households, making an appreciable contribution to the disposable income of citizens.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Government has been taking various steps to ease the burden of the people and this reduction in cooking gas prices is a testament to the Government&#39;s responsiveness to the needs of the people and its unwavering dedication to their welfare.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">***</span></span></p>
+
+<p><strong><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">RKJ/M</span></span></strong></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 1953241)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241&text=Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)&body=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241&title=Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241&text=Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)&body=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=1953241&title=Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Prime Minister takes the bold step of reducing the LPG cylinder price by Rs 200/ cylinder for all the LPG consumers (33 crore connections)" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>PM Ujjwala Yojana consumers will continue to the get subsidy of Rs 200/cylinder in their accounts&lt;br/>&lt;br/>Government also approves 75 lakh additional Ujjwala connections, which will take total PMUY beneficiaries to 10.35 crores" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>In a move that will bring respite to households across the nation, the Government led by Prime Minister Sh. Narendra Modi, has announced a substantial reduction in the price of cooking gas. Effective 30.08.2023, the price of a 14.2 Kg LPG cylinder will be reduced by Rs 200 in all markets across the country. In Delhi for instance, the decision will bring down the cost of a 14.2 Kg cylinder from the existing Rs 1103 per cylinder to a more affordable Rs 903 per cylinder. Prime Minister Narendra Modi said, &amp;quot;This is a gift to crores of my sisters of the country on the occasion of Raksha Bandhan. Our Government will always do everything possible that improves people&amp;#39;s quality of life and benefits the poor and middle class.&amp;quot;&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>This reduction is in addition to the existing targeted subsidy of Rs 200 per cylinder to PMUY households, which will continue. For PMUY households therefore, the effective price in Delhi after this reduction will be Rs 703 per cylinder.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>It may be noted that there are more than 31 Cr domestic LPG consumers in the country including 9.6 Cr PMUY beneficiary families and this reduction will help all LPG consumers in the country. To clear pending PMUY applications and to provide deposit free LPG connection to all eligible households, Government will shortly start distribution of PMUY connections to 75 lacs women from poor households who do not have an LPG connection. This will increase the total number of beneficiaries under PMUY from 9.6 cr to 10.35 cr.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>These decisions come as part of the Government&amp;#39;s ongoing efforts to ease the financial burden on citizens and promote the welfare of households. The reduction in cooking gas prices reflects the Government&amp;#39;s commitment to prioritize the well-being of its citizens and ensure access to essential commodities at reasonable rates.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Sh. Hardeep Singh Puri, Minister of Petroleum and Natural Gas, expressed his happiness with the decision, stating, &amp;quot;We understand the challenges faced by households in managing their budgets. The reduction in cooking gas prices is aimed at providing direct relief to families and individuals, while also supporting Government&amp;rsquo;s larger goal of ensuring affordable access to essential items.&amp;quot;&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The reduction in cooking gas prices is expected to have a positive impact on the cost of living for a wide spectrum of society. Government&amp;#39;s proactive step is projected to save significant expenses for households, making an appreciable contribution to the disposable income of citizens.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Government has been taking various steps to ease the burden of the people and this reduction in cooking gas prices is a testament to the Government&amp;#39;s responsiveness to the needs of the people and its unwavering dedication to their welfare.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>***&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p>&lt;strong>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>RKJ/M&lt;/span>&lt;/span>&lt;/strong>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="MMa3SCQkO9XIwDh4tqN3IKzJqxEK_KAQ24-4Cug7zcI_tt_dgbimgvTXjkPjngqRSogm-oPy70-cj1nggY0FmVabZHXKd3cmWrY2VB9ra9OczpokNa3l3A=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

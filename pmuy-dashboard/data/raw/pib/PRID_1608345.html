@@ -1,0 +1,1544 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=1608345" /><meta property="og:description" content=" 
+
+
+	Insurance cover of Rs 50 Lakh per health worker fighting COVID-19 to be provided under Insurance Scheme
+	80 crore poor people will to get 5 kg wheat or rice and 1 kg of preferred pulses for f" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="ubhwufqx2unni2y2y5lq-f-ce5eb9bad-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":24,"ak.ipv":4,"ak.proto":"h2","ak.rid":"774ab0","ak.r":44638,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":49152,"ak.gh":"23.211.179.20","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1796917079","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==w6eziqjvSMYd4f/mPidfrqh0qabocIO336260KmfcKX2ekB/qf74LxobLwGjCwwTwL+EaI0vkQWw55O/L7c8sEyBANtXZ1bFJijqq4k3ud7Cj+YPQLsHrkq7WAliEcdnvGCbuKkcCWkBqQKcWX8PmJ7wUUhOfU1HqYL1EkywnNLtIoYhuCkkVCwFuWJ0dVFckTomCVawLNGbnlJcBGiGouaY5kvSG5JCfRv+f7asuo280RMW2Ac5/B7/ZIoaxSUEFJ6IKA11SBe6HZ2tWmn0ZhlpVElGHEKyKs9KH1yjhbr7dnExuoV6BBcLrLOrth6TIMeE7njz5PacRVeh9kIbX911ztVbTjR5HTqBLcc0stKTdv+LLK7GoCZvDBpfagPx9O3PfPicgYYyj7n6Ln5dn+pA3pZZUJ4Ny7EFOtC6udM=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=1608345&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="KPz8jczdLrVTK1nYNcO2LUhiMkcLy3no//vFoTqIHXSsI4VA7+T5ljf4EjpvAqJ0lM4IpPzKh0fi8MVb+kdY8EdxnWkxC8SI+F+J3jvGyD81SYJ3H6vNmTUgvM9Mxag6A2UhhPzMY3kS/LF5KOswRdhMFJeaApMko/iBPykgJF3w9PaOicD8TxGVxcIvSD/1Y/p9YKOsnv7jH0rYJVUb3jh0Atw/DUUq8apQOtw6JdddqmIWRzo3d6klbc4ywWAICIQwxNJyCA2bFhlsPtvTSilULHc=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="1608345" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Finance
+                </div>
+                <div id="lg_g">
+                </div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"></span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              26 MAR 2020 5:12PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:center">&nbsp;</p>
+
+<ul>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>Insurance cover of Rs 50 Lakh per health worker fighting COVID-19 to be provided under Insurance Scheme</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>80 crore poor people will to get 5 kg wheat or rice and 1 kg of preferred pulses for free every month for the next three months</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>20 crore women Jan Dhan account holders to get Rs 500 per month for next three months</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>Increase in MNREGA wage to Rs 202 a day from Rs 182 to benefit 13.62 crore families</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>An ex-gratia of Rs 1,000 to 3 crore poor senior citizen, poor widows and poor disabled</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>Government to front-load Rs 2,000 paid to farmers in first week of April under existing PM Kisan Yojana to benefit 8.7 crore farmers</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>Central Government has given orders to State Governments to use Building and Construction Workers Welfare Fund to provide relief to Construction Workers</strong></span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Union Finance &amp; Corporate Affairs Minister Smt. Niramla Sitharaman today announced <strong>Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus</strong>. While addressing the press conference here today, Smt. Sitharaman said &ldquo;Today&rsquo;s measures are intended at reaching out to the poorest of the poor, with food and money in hands, so that they do not face difficulties in buying essential supplies and meeting essential needs.&rdquo;</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Minister of State for Finance &amp; Corporate Affairs Shri Anurag Singh Thakur was also present besides Shri Atanu Chakraborty, Secretary, Department of Economic Affairs and Shri Debashish Panda, Secretary, Department of Financial Services. <strong>Following are the components of the Pradhan Mantri Garib Kalyan Package: &mdash;</strong></span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>PRADHAN MANTRI GARIB KALYAN PACKAGE</u></strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>I. Insurance scheme for health workers fighting COVID-19 in Government Hospitals and Health Care Centres </strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Safai karamcharis, ward-boys, nurses, ASHA workers, paramedics, technicians, doctors and specialists and other health workers would be covered by a Special insurance Scheme. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Any health professional, who while treating Covid-19 patients, meet with some accident, then he/she would be <strong>compensated with an amount of Rs 50 lakh under the scheme.</strong></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">All government health centres, wellness centres and hospitals of Centre as well as States would be covered <strong>under this scheme &nbsp;approximately 22 lakh health workers would be provided insurance</strong> cover to fight this pandemic. </span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>II.&nbsp; PM Garib Kalyan Ann (</strong><strong>अन्न</strong><strong>) Yojana</strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Government of India would not allow anybody, especially any poor family, to suffer on account of non-availability of foodgrains due to disruption in the next three months. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>80 crore individuals, i.e, roughly two-thirds of India&rsquo;s population would be covered under this scheme</strong>. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Each one of them would be provided double of their current entitlement over next three months.&nbsp; </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">This additionality would be free of cost.</span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Pulses: </u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">To ensure <strong>adequate availability of protein</strong> to all the above mentioned individuals, 1 kg per family, would be provided pulses according to regional preferences for next three months.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">These pulses would be provided <strong>free of cost</strong> by the Government of India. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>&nbsp;</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>III. Under Pradhan Mantri Garib Kalyan Yojana</strong>, </span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Benefit to farmers:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>The first instalment of Rs 2,000 due in 2020-21 will be front-loaded and paid in April 2020 itself under the PM KISAN Yojana.</strong></span></span></li>
+</ul>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">It would cover 8.7 crore farmers </span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>IV. Cash transfers Under PM Garib Kalyan Yojana</strong>: </span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Help to Poor:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">A total of <strong>20.40 crores PMJDY women account-holders</strong> would be given an ex-gratia of <strong>Rs 500 per month for next three months</strong>. </span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Gas cylinders: </u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under <strong>PM Garib Kalyan Y</strong><strong>ojana</strong>, <strong>gas cylinders</strong>, <strong>free of cost</strong>, would be provided to 8 crore poor families for the next three months.</span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Help to low wage earners in organised sectors:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Wage-earners below Rs 15,000 per month</strong> in <strong>businesses having less than 100 workers </strong>are at risk of losing their employment.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under this package, government proposes to pay <strong>24 percent of their monthly wages into their PF accounts for next three months</strong>. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">This would <strong>prevent disruption in their employment</strong>.</span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Support for senior citizens (above 60 years), widows and <em>Divyang</em>:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">There are around 3 crore aged widows and people in <em>Divyang</em> category who are vulnerable due to economic disruption caused by COVID-19. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Government will <strong>give them Rs 1,000 to tide over difficulties during next three months</strong>.</span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>MNREGA</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under PM Garib Kalyan Yojana, <strong>MNREGA wages would be increased by Rs 20 with effect from 1 April, 2020</strong>. Wage increase under MNREGA will provide an additional Rs 2,000 benefit annually to a worker.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">This will benefit approximately 13.62 crore families.</span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>V. Self-Help groups</strong>: </span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Women organised through 63 lakhs Self Help Groups (SHGs) support 6.85 crore households.</span></span></li>
+</ul>
+
+<ol style="list-style-type:lower-alpha">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Limit of collateral free lending would be increased from Rs 10 to Rs 20 lakhs.</span></span></li>
+</ol>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>VI. Other components of PM Garib Kalyan package</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Organised sector</u></strong><u>: </u></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Employees&rsquo; Provident Fund Regulations will be amended to include Pandemic as the reason to <strong>allow non-refundable advance of 75 percent of the amount or three months of the wages, whichever is lower, from their accounts</strong>. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Families of four crore workers registered under EPF can take benefit of this window.</span></span></li>
+</ul>
+
+<p style="margin-left:.5in; text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Building and Other Construction Workers Welfare Fund:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Welfare Fund for Building and Other Constructions Workers has been created under a Central Government Act.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">There are around 3.5 Crore registered workers in the Fund.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>State Governments will be given directions to utilise this fund to provide assistance and support to these workers to protect them against economic disruptions.</strong></span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>District Mineral Fund</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>The State Government will be asked to utilise the funds available under District Mineral Fund (DMF) for supplementing and augmenting facilities of medical testing, screening and other requirements in connection with preventing the spread of CVID-19 pandemic as well as treating the patients affected with this pandemic.</strong></span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">****</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">RM/KMN</span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 1608345)</span>
+                <span id="lblViews">Visitor Counter : 162022</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608379' target="_blank">
+                            Marathi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608402' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608410' target="_blank">
+                            Bengali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608370' target="_blank">
+                            Assamese </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608763' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608405' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608415' target="_blank">
+                            Odia </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608428' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608416' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608450' target="_blank">
+                            Kannada </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=1608472' target="_blank">
+                            Malayalam </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1608345"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1608345"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1608345"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1608345"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d1608345"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Finance
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          26 MAR 2020 5:12PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:center">&nbsp;</p>
+
+<ul>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>Insurance cover of Rs 50 Lakh per health worker fighting COVID-19 to be provided under Insurance Scheme</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>80 crore poor people will to get 5 kg wheat or rice and 1 kg of preferred pulses for free every month for the next three months</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>20 crore women Jan Dhan account holders to get Rs 500 per month for next three months</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>Increase in MNREGA wage to Rs 202 a day from Rs 182 to benefit 13.62 crore families</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>An ex-gratia of Rs 1,000 to 3 crore poor senior citizen, poor widows and poor disabled</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>Government to front-load Rs 2,000 paid to farmers in first week of April under existing PM Kisan Yojana to benefit 8.7 crore farmers</strong></span></span></li>
+	<li style="text-align: justify;"><span style="font-size:18px"><span style="font-family:Times New Roman,Times,serif"><strong>Central Government has given orders to State Governments to use Building and Construction Workers Welfare Fund to provide relief to Construction Workers</strong></span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Union Finance &amp; Corporate Affairs Minister Smt. Niramla Sitharaman today announced <strong>Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus</strong>. While addressing the press conference here today, Smt. Sitharaman said &ldquo;Today&rsquo;s measures are intended at reaching out to the poorest of the poor, with food and money in hands, so that they do not face difficulties in buying essential supplies and meeting essential needs.&rdquo;</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Minister of State for Finance &amp; Corporate Affairs Shri Anurag Singh Thakur was also present besides Shri Atanu Chakraborty, Secretary, Department of Economic Affairs and Shri Debashish Panda, Secretary, Department of Financial Services. <strong>Following are the components of the Pradhan Mantri Garib Kalyan Package: &mdash;</strong></span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>PRADHAN MANTRI GARIB KALYAN PACKAGE</u></strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>I. Insurance scheme for health workers fighting COVID-19 in Government Hospitals and Health Care Centres </strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Safai karamcharis, ward-boys, nurses, ASHA workers, paramedics, technicians, doctors and specialists and other health workers would be covered by a Special insurance Scheme. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Any health professional, who while treating Covid-19 patients, meet with some accident, then he/she would be <strong>compensated with an amount of Rs 50 lakh under the scheme.</strong></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">All government health centres, wellness centres and hospitals of Centre as well as States would be covered <strong>under this scheme &nbsp;approximately 22 lakh health workers would be provided insurance</strong> cover to fight this pandemic. </span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>II.&nbsp; PM Garib Kalyan Ann (</strong><strong>अन्न</strong><strong>) Yojana</strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Government of India would not allow anybody, especially any poor family, to suffer on account of non-availability of foodgrains due to disruption in the next three months. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>80 crore individuals, i.e, roughly two-thirds of India&rsquo;s population would be covered under this scheme</strong>. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Each one of them would be provided double of their current entitlement over next three months.&nbsp; </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">This additionality would be free of cost.</span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Pulses: </u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">To ensure <strong>adequate availability of protein</strong> to all the above mentioned individuals, 1 kg per family, would be provided pulses according to regional preferences for next three months.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">These pulses would be provided <strong>free of cost</strong> by the Government of India. </span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>&nbsp;</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>III. Under Pradhan Mantri Garib Kalyan Yojana</strong>, </span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Benefit to farmers:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>The first instalment of Rs 2,000 due in 2020-21 will be front-loaded and paid in April 2020 itself under the PM KISAN Yojana.</strong></span></span></li>
+</ul>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">It would cover 8.7 crore farmers </span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>IV. Cash transfers Under PM Garib Kalyan Yojana</strong>: </span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Help to Poor:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">A total of <strong>20.40 crores PMJDY women account-holders</strong> would be given an ex-gratia of <strong>Rs 500 per month for next three months</strong>. </span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Gas cylinders: </u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under <strong>PM Garib Kalyan Y</strong><strong>ojana</strong>, <strong>gas cylinders</strong>, <strong>free of cost</strong>, would be provided to 8 crore poor families for the next three months.</span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Help to low wage earners in organised sectors:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Wage-earners below Rs 15,000 per month</strong> in <strong>businesses having less than 100 workers </strong>are at risk of losing their employment.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under this package, government proposes to pay <strong>24 percent of their monthly wages into their PF accounts for next three months</strong>. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">This would <strong>prevent disruption in their employment</strong>.</span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Support for senior citizens (above 60 years), widows and <em>Divyang</em>:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">There are around 3 crore aged widows and people in <em>Divyang</em> category who are vulnerable due to economic disruption caused by COVID-19. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Government will <strong>give them Rs 1,000 to tide over difficulties during next three months</strong>.</span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>MNREGA</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under PM Garib Kalyan Yojana, <strong>MNREGA wages would be increased by Rs 20 with effect from 1 April, 2020</strong>. Wage increase under MNREGA will provide an additional Rs 2,000 benefit annually to a worker.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">This will benefit approximately 13.62 crore families.</span></span></li>
+</ul>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>V. Self-Help groups</strong>: </span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Women organised through 63 lakhs Self Help Groups (SHGs) support 6.85 crore households.</span></span></li>
+</ul>
+
+<ol style="list-style-type:lower-alpha">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Limit of collateral free lending would be increased from Rs 10 to Rs 20 lakhs.</span></span></li>
+</ol>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>VI. Other components of PM Garib Kalyan package</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Organised sector</u></strong><u>: </u></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Employees&rsquo; Provident Fund Regulations will be amended to include Pandemic as the reason to <strong>allow non-refundable advance of 75 percent of the amount or three months of the wages, whichever is lower, from their accounts</strong>. </span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Families of four crore workers registered under EPF can take benefit of this window.</span></span></li>
+</ul>
+
+<p style="margin-left:.5in; text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>Building and Other Construction Workers Welfare Fund:</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Welfare Fund for Building and Other Constructions Workers has been created under a Central Government Act.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">There are around 3.5 Crore registered workers in the Fund.</span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>State Governments will be given directions to utilise this fund to provide assistance and support to these workers to protect them against economic disruptions.</strong></span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><u>District Mineral Fund</u></strong></span></span></p>
+
+<ul>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>The State Government will be asked to utilise the funds available under District Mineral Fund (DMF) for supplementing and augmenting facilities of medical testing, screening and other requirements in connection with preventing the spread of CVID-19 pandemic as well as treating the patients affected with this pandemic.</strong></span></span></li>
+</ul>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">****</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">RM/KMN</span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 1608345)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345&text=Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus&body=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345&title=Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345&text=Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus&body=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=1608345&title=Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Finance Minister announces Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:center&quot;>&amp;nbsp;&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-size:18px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>Insurance cover of Rs 50 Lakh per health worker fighting COVID-19 to be provided under Insurance Scheme&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-size:18px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>80 crore poor people will to get 5 kg wheat or rice and 1 kg of preferred pulses for free every month for the next three months&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-size:18px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>20 crore women Jan Dhan account holders to get Rs 500 per month for next three months&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-size:18px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>Increase in MNREGA wage to Rs 202 a day from Rs 182 to benefit 13.62 crore families&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-size:18px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>An ex-gratia of Rs 1,000 to 3 crore poor senior citizen, poor widows and poor disabled&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-size:18px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>Government to front-load Rs 2,000 paid to farmers in first week of April under existing PM Kisan Yojana to benefit 8.7 crore farmers&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-size:18px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>Central Government has given orders to State Governments to use Building and Construction Workers Welfare Fund to provide relief to Construction Workers&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Union Finance &amp;amp; Corporate Affairs Minister Smt. Niramla Sitharaman today announced &lt;strong>Rs 1.70 Lakh Crore relief package under Pradhan Mantri Garib Kalyan Yojana for the poor to help them fight the battle against Corona Virus&lt;/strong>. While addressing the press conference here today, Smt. Sitharaman said &amp;ldquo;Today&amp;rsquo;s measures are intended at reaching out to the poorest of the poor, with food and money in hands, so that they do not face difficulties in buying essential supplies and meeting essential needs.&amp;rdquo;&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Minister of State for Finance &amp;amp; Corporate Affairs Shri Anurag Singh Thakur was also present besides Shri Atanu Chakraborty, Secretary, Department of Economic Affairs and Shri Debashish Panda, Secretary, Department of Financial Services. &lt;strong>Following are the components of the Pradhan Mantri Garib Kalyan Package: &amp;mdash;&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>PRADHAN MANTRI GARIB KALYAN PACKAGE&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>I. Insurance scheme for health workers fighting COVID-19 in Government Hospitals and Health Care Centres &lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Safai karamcharis, ward-boys, nurses, ASHA workers, paramedics, technicians, doctors and specialists and other health workers would be covered by a Special insurance Scheme. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Any health professional, who while treating Covid-19 patients, meet with some accident, then he/she would be &lt;strong>compensated with an amount of Rs 50 lakh under the scheme.&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>All government health centres, wellness centres and hospitals of Centre as well as States would be covered &lt;strong>under this scheme &amp;nbsp;approximately 22 lakh health workers would be provided insurance&lt;/strong> cover to fight this pandemic. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>II.&amp;nbsp; PM Garib Kalyan Ann (&lt;/strong>&lt;strong>अन्न&lt;/strong>&lt;strong>) Yojana&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Government of India would not allow anybody, especially any poor family, to suffer on account of non-availability of foodgrains due to disruption in the next three months. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>80 crore individuals, i.e, roughly two-thirds of India&amp;rsquo;s population would be covered under this scheme&lt;/strong>. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Each one of them would be provided double of their current entitlement over next three months.&amp;nbsp; &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>This additionality would be free of cost.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Pulses: &lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>To ensure &lt;strong>adequate availability of protein&lt;/strong> to all the above mentioned individuals, 1 kg per family, would be provided pulses according to regional preferences for next three months.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>These pulses would be provided &lt;strong>free of cost&lt;/strong> by the Government of India. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&amp;nbsp;&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>III. Under Pradhan Mantri Garib Kalyan Yojana&lt;/strong>, &lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Benefit to farmers:&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>The first instalment of Rs 2,000 due in 2020-21 will be front-loaded and paid in April 2020 itself under the PM KISAN Yojana.&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>It would cover 8.7 crore farmers &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>IV. Cash transfers Under PM Garib Kalyan Yojana&lt;/strong>: &lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Help to Poor:&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>A total of &lt;strong>20.40 crores PMJDY women account-holders&lt;/strong> would be given an ex-gratia of &lt;strong>Rs 500 per month for next three months&lt;/strong>. &lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Gas cylinders: &lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Under &lt;strong>PM Garib Kalyan Y&lt;/strong>&lt;strong>ojana&lt;/strong>, &lt;strong>gas cylinders&lt;/strong>, &lt;strong>free of cost&lt;/strong>, would be provided to 8 crore poor families for the next three months.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Help to low wage earners in organised sectors:&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Wage-earners below Rs 15,000 per month&lt;/strong> in &lt;strong>businesses having less than 100 workers &lt;/strong>are at risk of losing their employment.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Under this package, government proposes to pay &lt;strong>24 percent of their monthly wages into their PF accounts for next three months&lt;/strong>. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>This would &lt;strong>prevent disruption in their employment&lt;/strong>.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Support for senior citizens (above 60 years), widows and &lt;em>Divyang&lt;/em>:&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>There are around 3 crore aged widows and people in &lt;em>Divyang&lt;/em> category who are vulnerable due to economic disruption caused by COVID-19. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Government will &lt;strong>give them Rs 1,000 to tide over difficulties during next three months&lt;/strong>.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>MNREGA&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Under PM Garib Kalyan Yojana, &lt;strong>MNREGA wages would be increased by Rs 20 with effect from 1 April, 2020&lt;/strong>. Wage increase under MNREGA will provide an additional Rs 2,000 benefit annually to a worker.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>This will benefit approximately 13.62 crore families.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>V. Self-Help groups&lt;/strong>: &lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Women organised through 63 lakhs Self Help Groups (SHGs) support 6.85 crore households.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Limit of collateral free lending would be increased from Rs 10 to Rs 20 lakhs.&lt;/span>&lt;/span>&lt;/li>
+
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>VI. Other components of PM Garib Kalyan package&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Organised sector&lt;/u>&lt;/strong>&lt;u>: &lt;/u>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Employees&amp;rsquo; Provident Fund Regulations will be amended to include Pandemic as the reason to &lt;strong>allow non-refundable advance of 75 percent of the amount or three months of the wages, whichever is lower, from their accounts&lt;/strong>. &lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Families of four crore workers registered under EPF can take benefit of this window.&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;margin-left:.5in; text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>Building and Other Construction Workers Welfare Fund:&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Welfare Fund for Building and Other Constructions Workers has been created under a Central Government Act.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>There are around 3.5 Crore registered workers in the Fund.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>State Governments will be given directions to utilise this fund to provide assistance and support to these workers to protect them against economic disruptions.&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;u>District Mineral Fund&lt;/u>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>The State Government will be asked to utilise the funds available under District Mineral Fund (DMF) for supplementing and augmenting facilities of medical testing, screening and other requirements in connection with preventing the spread of CVID-19 pandemic as well as treating the patients affected with this pandemic.&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>****&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>RM/KMN&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="Qv2YXn3I4-R-4gpGfPTHwpBBe8OM5iaf5g5VvtmPytFzcKb-QC1V2o5VDWyb-aY3wmKP1XcFlOEJ0453mHn4z3XDzxDPoCmfWII1zjxsMWz6hsSN9BomJQ=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

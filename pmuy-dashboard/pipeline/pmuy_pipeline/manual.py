@@ -24,6 +24,7 @@ import html as htmllib
 import re
 import subprocess
 import shutil
+import unicodedata
 from pathlib import Path
 
 import pandas as pd
@@ -45,6 +46,7 @@ STATE_METRICS = {
     "targeted_subsidy_rs_crore": ("Targeted subsidy paid to PMUY beneficiaries", "Rs crore", "neutral"),
     "connections_released": ("PMUY connections released in the year", "connections", "neutral"),
     "zero_refill_beneficiaries": ("PMUY beneficiaries with no refill in the year", "beneficiaries", "down"),
+    "pmuy_connections_as_on": ("PMUY connections (as on date)", "connections", "neutral"),
 }
 
 
@@ -59,23 +61,56 @@ def load_all(manual_dir: Path) -> dict[str, pd.DataFrame]:
 
 # ------------------------------------------------------------------ text of raw files
 @functools.lru_cache(maxsize=None)
-def _raw_text(path: str) -> str:
+def _text_variants(path: str) -> tuple[str, ...]:
+    """Normalised text of an archived file. PDFs yield two extractions (layout and
+    reading order) because multi-column pages break sentences in one or the other."""
     p = Path(path)
     if not p.exists():
-        return ""
+        return ()
     if p.suffix.lower() == ".pdf":
         exe = shutil.which("pdftotext")
         if not exe:
-            return ""
-        raw = subprocess.run([exe, "-layout", str(p), "-"], capture_output=True, check=False).stdout.decode("utf-8", "replace")
-    else:
-        raw = p.read_text(encoding="utf-8", errors="ignore")
-        raw = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I)
-        raw = htmllib.unescape(re.sub(r"<[^>]+>", " ", raw))
-    return _norm_text(raw)
+            return ()
+        outs = []
+        for mode in (["-layout"], []):
+            raw = subprocess.run([exe, *mode, str(p), "-"], capture_output=True, check=False).stdout.decode("utf-8", "replace")
+            outs.append(_norm_text(raw))
+        return tuple(outs)
+    raw = p.read_text(encoding="utf-8", errors="ignore")
+    raw = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I)
+    raw = htmllib.unescape(re.sub(r"<[^>]+>", " ", raw))
+    return (_norm_text(raw),)
+
+
+def _raw_text(path: str) -> str:
+    """First (layout) extraction; used for numeric look-ups."""
+    v = _text_variants(path)
+    return v[0] if v else ""
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"\s+", "", s)
+
+
+def contains_quote(path: str, quote: str) -> bool:
+    """True when the quote occurs verbatim in the archived file, ignoring only
+    case, whitespace and typographic quote/dash variants. A quote may join
+    several excerpts with " ... " or " | "; each excerpt must occur."""
+    variants = _text_variants(path)
+    if not variants:
+        return False
+    parts = [x for x in re.split(r"\s*(?:\.\.\.|…|\|)\s*", quote) if x.strip()]
+    if not parts:
+        return False
+    for part in parts:
+        q = _norm_text(part)
+        if not any(q in v or _squash(q) in _squash(v) for v in variants):
+            return False
+    return True
 
 
 def _norm_text(s: str) -> str:
+    s = unicodedata.normalize("NFKC", s)  # ligatures such as "ﬁ" in PIB pages
     s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = s.replace("–", "-").replace("—", "-").replace("\xa0", " ").replace("₹", "Rs ")
     return re.sub(r"\s+", " ", s).strip().lower()
@@ -102,13 +137,28 @@ def validate_all(m: dict) -> list[dict]:
             q = r.get("quote", "")
             if not q or r["source_id"] not in paths:
                 continue
-            if _norm_text(q) not in _raw_text(paths[r["source_id"]]):
+            if not contains_quote(paths[r["source_id"]], q):
                 bad.append(f"row {i + 2} ({r['source_id']})")
         checks.append({"id": f"manual.{key}.quotes", "dataset": f"manual/{FILES[key]}",
                        "description": "Every transcribed quote occurs verbatim in the archived official document",
                        "ok": not bad and not missing_src,
                        "details": (f"unregistered sources: {missing_src}; " if missing_src else "") +
                                   (f"quote not found: {', '.join(bad[:10])}" if bad else f"{len(df)} rows verified")})
+    df = m.get("national_stats")
+    if df is not None and not df.empty:
+        bad = [f"row {i + 2}" for i, r in df.iterrows()
+               if (re.sub(r"\D", "", r["value"]).rstrip("0") or "0") not in re.sub(r"\D", "", r.get("quote", ""))]
+        checks.append({"id": "manual.national_stats.value_in_quote", "dataset": "manual/national_stats.csv",
+                       "description": "Every national value is written in its own quote (unit conversions keep the digits)",
+                       "ok": not bad, "details": f"value not in quote: {', '.join(bad[:10])}" if bad else f"{len(df)} values checked"})
+    df = m.get("subsidy_regimes")
+    if df is not None and not df.empty:
+        d = df.sort_values("effective_from")
+        overl = [f"{a} / {b}" for (a, ta), (b, _) in zip(d[["effective_from", "effective_to"]].values[:-1], d[["effective_from", "effective_to"]].values[1:])
+                 if not ta or ta >= b]
+        checks.append({"id": "manual.subsidy_regimes.no_overlap", "dataset": "manual/subsidy_regimes.csv",
+                       "description": "Subsidy regimes are ordered and do not overlap",
+                       "ok": not overl, "details": f"overlapping: {overl}" if overl else f"{len(d)} regimes in sequence"})
     df = m.get("state_refills")
     if df is not None and not df.empty:
         bad, unknown = [], []
@@ -176,15 +226,30 @@ def budget(m: dict) -> list[dict]:
     return [{**{k: (r[k] or None) for k in df.columns}, "amount_rs_crore": _num(r["amount_rs_crore"])} for _, r in df.iterrows()]
 
 
+def canonical(rows: list[dict], metric: str) -> list[dict]:
+    """One value per fiscal year: full-year figures only, the most recently published
+    one winning. Earlier or partial-year statements stay in the revisions list."""
+    best: dict[str, dict] = {}
+    for r in rows:
+        if r["metric"] != metric or not r.get("fiscal_year") or r.get("partial") or r["value"] is None:
+            continue
+        cur = best.get(r["fiscal_year"])
+        if cur is None or (r.get("published_on") or "0") > (cur.get("published_on") or "0"):
+            best[r["fiscal_year"]] = r
+    return [best[k] for k in sorted(best)]
+
+
 def refills(m: dict) -> dict:
     nat = m.get("national_stats")
     st = m.get("state_refills")
     national = [] if nat is None or nat.empty else [
         {**{k: (r[k] or None) for k in nat.columns}, "value": _num(r["value"])} for _, r in nat.iterrows()]
+    series = {k: canonical(national, k) for k in ("pmuy_pcc", "pmuy_refills_total_crore", "pmuy_beneficiaries_refilling_crore")}
     state = [] if st is None or st.empty else [
         {**{k: (r[k] or None) for k in st.columns}, "state_code": state_code(r["state_label"]), "value": _num(r["value"])}
         for _, r in st.iterrows()]
-    return {"national": national, "state": state, "metrics": {k: {"label": v[0], "unit": v[1], "direction": v[2]} for k, v in STATE_METRICS.items()}}
+    return {"national": national, "series": series, "state": state,
+            "metrics": {k: {"label": v[0], "unit": v[1], "direction": v[2]} for k, v in STATE_METRICS.items()}}
 
 
 def state_refills(m: dict) -> dict:
@@ -230,20 +295,20 @@ def effective_pmuy_prices(delhi: list[dict], regimes: list[dict]) -> list[dict]:
 
 def national_kpis(m: dict, delhi_now: float, price_date: str) -> list[dict]:
     kpis = []
-    nat = m.get("national_stats")
-    if nat is not None and not nat.empty:
-        pcc = nat[nat["metric"] == "pmuy_pcc"]
-        if not pcc.empty:
-            r = pcc.sort_values("period").iloc[-1]
-            kpis.append({"id": "pmuy_pcc", "label": f"Average refills per PMUY beneficiary ({r['period']})", "value": _num(r["value"]),
-                         "unit": "refills/year", "kind": "observed", "as_on": r["as_on"] or None, "period": r["period"],
-                         "source_id": r["source_id"], "note": "Per-capita consumption (PCC) of 14.2-kg refills, as reported by the Government."})
-        tr = nat[nat["metric"] == "pmuy_refills_total_crore"]
-        if not tr.empty:
-            r = tr.sort_values("period").iloc[-1]
-            kpis.append({"id": "pmuy_refills_total", "label": f"Refills taken by PMUY beneficiaries ({r['period']})", "value": _num(r["value"]),
-                         "unit": "crore refills", "kind": "observed", "as_on": r["as_on"] or None, "period": r["period"],
-                         "source_id": r["source_id"], "note": r.get("quote", "")[:200]})
+    ser = refills(m)["series"]
+    if ser["pmuy_pcc"]:
+        r = ser["pmuy_pcc"][-1]
+        prev = ser["pmuy_pcc"][-2] if len(ser["pmuy_pcc"]) > 1 else None
+        kpis.append({"id": "pmuy_pcc", "label": "Average refills per PMUY connection", "value": r["value"],
+                     "unit": "refills/year", "kind": "observed", "as_on": None, "period": f"FY {r['fiscal_year']}",
+                     "published_on": r.get("published_on"), "source_id": r["source_id"],
+                     "previous": {"value": prev["value"], "period": f"FY {prev['fiscal_year']}"} if prev else None,
+                     "note": "Per-connection consumption: 14.2-kg refill equivalents per PMUY connection per year, reported by the PSU OMCs."})
+    if ser["pmuy_refills_total_crore"]:
+        r = ser["pmuy_refills_total_crore"][-1]
+        kpis.append({"id": "pmuy_refills_total", "label": "Refills taken by PMUY beneficiaries in a year", "value": r["value"],
+                     "unit": "crore refills", "kind": "observed", "as_on": None, "period": f"FY {r['fiscal_year']}",
+                     "published_on": r.get("published_on"), "source_id": r["source_id"], "note": r.get("notes") or None})
     regs = subsidy_regimes(m)
     current = [r for r in regs if r["effective_from"] <= price_date and (not r.get("effective_to") or price_date <= r["effective_to"])]
     if current:
