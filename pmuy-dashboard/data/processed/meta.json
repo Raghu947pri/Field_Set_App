@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10T21:13:39.047092+00:00",
- "run_id": "944b20cf-173d-45ac-83ff-854963146506",
+ "generated_at": "2026-12-10T21:15:38.806363+00:00",
+ "run_id": "bfe5d6a5-048e-437c-a033-0feb6a62a105",
  "pipeline_version": "1.0.0",
  "data_mode": "historical",
  "data_mode_label": "Historical data - official releases ingested by the pipeline; not a live feed",
@@ -12,7 +12,7 @@
  },
  "observations": 2600,
  "checks": {
-  "pass": 78,
+  "pass": 79,
   "warn": 1,
   "fail": 0
  }

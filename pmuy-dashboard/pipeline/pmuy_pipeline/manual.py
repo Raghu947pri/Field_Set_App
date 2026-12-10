@@ -180,12 +180,18 @@ def validate_all(m: dict) -> list[dict]:
     if df is not None and not df.empty:
         bad = []
         for i, r in df.iterrows():
-            txt = _raw_text(paths.get(r["source_id"], ""))
             val = r["amount_rs_crore"].strip()
-            if txt and val and val not in txt:
+            path = paths.get(r["source_id"], "")
+            pg = re.search(r"PDF p\.?\s*(\d+)", r.get("page", "") or "")
+            if pg and path.endswith(".pdf") and shutil.which("pdftotext"):
+                txt = subprocess.run(["pdftotext", "-layout", "-f", pg.group(1), "-l", pg.group(1), path, "-"],
+                                     capture_output=True, check=False).stdout.decode("utf-8", "replace")
+            else:
+                txt = _raw_text(path)
+            if not val or not re.search(rf"(?<![\d.]){re.escape(val)}(?![\d])", txt):
                 bad.append(f"row {i + 2}")
         checks.append({"id": "manual.budget_lines.values", "dataset": "manual/budget_lines.csv",
-                       "description": "Every transcribed budget amount occurs in the archived budget document",
+                       "description": "Every transcribed budget amount occurs on the cited page of the archived budget document",
                        "ok": not bad, "details": f"value not found: {', '.join(bad[:10])}" if bad else f"{len(df)} amounts verified"})
     return checks
 
