@@ -1,8 +1,8 @@
 metric,period,fiscal_year,as_on,value,unit,partial,published_on,source_id,quote,notes
 pmuy_pcc,FY 2019-20,2019-20,,3.01,refills/year,,2020-09-14,pib_1653977,Average refill consumption of PMUY beneficiaries for the year 2019-20 was 3.01 cylinder of 14.2 kg.,
 pmuy_pcc,FY 2019-20,2019-20,,3.01,refills/year,,2022-03-21,pib_1807691,State | 2019-20 | 2020-21 | 2021-22 (Feb-22) | ... All India (Per Capita) | 3.01 | 4.39 | 3.66 |,
-pmuy_pcc,FY 2020-21,2020-21,,4.39,refills/year,,2021-12-06,pib_1778404,The average consumption of PMUY beneficiaries during Financial Year 2019-20 was 3 refill of 14.2 kg and has increased to 4.39 refill during Financial Year 2020-21.,Includes free refills under PMGKY (Apr-Dec 2020).
-pmuy_pcc,FY 2020-21,2020-21,,4.39,refills/year,,2022-03-21,pib_1807691,State | 2019-20 | 2020-21 | 2021-22 (Feb-22) | ... All India (Per Capita) | 3.01 | 4.39 | 3.66 |,Includes free refills under PMGKY (Apr-Dec 2020).
+pmuy_pcc,FY 2020-21,2020-21,,4.39,refills/year,,2021-12-06,pib_1778404,The average consumption of PMUY beneficiaries during Financial Year 2019-20 was 3 refill of 14.2 kg and has increased to 4.39 refill during Financial Year 2020-21.,"Includes free refills under PMGKY (April-June 2020, usable until 30 September 2020)."
+pmuy_pcc,FY 2020-21,2020-21,,4.39,refills/year,,2022-03-21,pib_1807691,State | 2019-20 | 2020-21 | 2021-22 (Feb-22) | ... All India (Per Capita) | 3.01 | 4.39 | 3.66 |,"Includes free refills under PMGKY (April-June 2020, usable until 30 September 2020)."
 pmuy_pcc,FY 2021-22 (Apr 2021-Feb 2022),2021-22,,3.66,refills/year,yes,2022-03-21,pib_1807691,State | 2019-20 | 2020-21 | 2021-22 (Feb-22) | ... All India (Per Capita) | 3.01 | 4.39 | 3.66 |,"Stated in March 2022, before the year ended."
 pmuy_pcc,FY 2021-22,2021-22,,3.66,refills/year,,2022-07-21,pib_1843444,Per capita consumption of PMUY beneficiaries has increased from 3.01 (FY 2019-20) to 3.66 (FY 2021-22).,
 pmuy_pcc,FY 2021-22,2021-22,,3.68,refills/year,,2023-03-24,pib_1910518,Average LPG consumption of PMUY consumers has increased by 20 percent from 3.01 refills in 2019-20 to 3.68 in 2021-22.,

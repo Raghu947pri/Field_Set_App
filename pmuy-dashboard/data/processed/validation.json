@@ -541,9 +541,9 @@
  {
   "id": "manual.budget_lines.values",
   "dataset": "manual/budget_lines.csv",
-  "description": "Every transcribed budget amount occurs on the cited page of the archived budget document",
+  "description": "Every transcribed budget amount occurs on the cited page of the archived budget document (a nil entry: '...' on the line naming the item)",
   "status": "pass",
-  "details": "211 amounts verified"
+  "details": "212 amounts verified"
  },
  {
   "id": "cross.pmuy_effective_price",

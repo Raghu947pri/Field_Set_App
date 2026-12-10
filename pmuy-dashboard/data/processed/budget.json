@@ -1675,320 +1675,331 @@
   "fiscal_year": "2016-17",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 2500.0,
   "document": "Expenditure Budget 2018-19, Notes on Demands for Grants, Demand No. 72, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2018_19_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 7 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 7 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2016-17",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 2000.0,
   "document": "Expenditure Budget 2017-18, Notes on Demands for Grants, Demand No. 72, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2017_18_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 7 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 7 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2016-17",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 2500.0,
   "document": "Expenditure Budget 2017-18, Notes on Demands for Grants, Demand No. 72, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2017_18_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 7 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 7 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2017-18",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 2251.81,
   "document": "Expenditure Budget 2019-20 (full Budget after the Interim Budget), Notes on Demands for Grants, Demand No. 74, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2019_20_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; from the Interim Budget document; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; from the Interim Budget document; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2017-18",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 2500.0,
   "document": "Expenditure Budget 2018-19, Notes on Demands for Grants, Demand No. 72, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2018_19_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 7 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 7 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2017-18",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 2251.81,
   "document": "Expenditure Budget 2018-19, Notes on Demands for Grants, Demand No. 72, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2018_19_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 7 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 7 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2018-19",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 3200.0,
   "document": "Expenditure Budget 2020-21, Notes on Demands for Grants, Demand No. 75, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2020_21_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2018-19",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 3200.0,
   "document": "Expenditure Budget 2019-20 (full Budget after the Interim Budget), Notes on Demands for Grants, Demand No. 74, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2019_20_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; from the Interim Budget document; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; from the Interim Budget document; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2018-19",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 3200.0,
   "document": "Expenditure Budget 2019-20 (full Budget after the Interim Budget), Notes on Demands for Grants, Demand No. 74, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2019_20_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; from the Interim Budget document; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; from the Interim Budget document; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2019-20",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 3724.0,
   "document": "Expenditure Budget 2021-22, Notes on Demands for Grants, Demand No. 75, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2021_22_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2019-20",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 2724.0,
   "document": "Expenditure Budget 2020-21, Notes on Demands for Grants, Demand No. 75, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2020_21_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2019-20",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 3724.0,
   "document": "Expenditure Budget 2020-21, Notes on Demands for Grants, Demand No. 75, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2020_21_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2020-21",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 9235.42,
   "document": "Expenditure Budget 2022-23, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2022_23_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2020-21",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 1118.0,
   "document": "Expenditure Budget 2021-22, Notes on Demands for Grants, Demand No. 75, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2021_22_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2020-21",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 9690.0,
   "document": "Expenditure Budget 2021-22, Notes on Demands for Grants, Demand No. 75, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2021_22_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2021-22",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 1568.44,
   "document": "Expenditure Budget 2023-24, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2023_24_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
+ },
+ {
+  "fiscal_year": "2021-22",
+  "estimate_type": "BE",
+  "series": "PMUY",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
+  "amount_rs_crore": null,
+  "document": "Expenditure Budget 2022-23, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
+  "source_id": "ub_2022_23_sbe",
+  "page": "PDF p.1",
+  "notes": "Budget 2021-22 column printed as '...' (nil); printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2021-22",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 1618.0,
   "document": "Expenditure Budget 2022-23, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2022_23_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2022-23",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 5663.37,
   "document": "Expenditure Budget 2024-25 (full Budget after the Interim Budget), Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2024_25_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 8 under heading 'LPG Subsidy'; from the Interim Budget document; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 8 under heading 'LPG Subsidy'; from the Interim Budget document; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2022-23",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 800.0,
   "document": "Expenditure Budget 2023-24, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2023_24_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2022-23",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 8010.0,
   "document": "Expenditure Budget 2023-24, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2023_24_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 9 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 9 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2023-24",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 8500.0,
   "document": "Expenditure Budget 2025-26, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2025_26_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 10 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 10 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2023-24",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 0.01,
   "document": "Expenditure Budget 2024-25 (full Budget after the Interim Budget), Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2024_25_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 8 under heading 'LPG Subsidy'; from the Interim Budget document; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 8 under heading 'LPG Subsidy'; from the Interim Budget document; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2023-24",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 8500.0,
   "document": "Expenditure Budget 2024-25 (full Budget after the Interim Budget), Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2024_25_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 8 under heading 'LPG Subsidy'; from the Interim Budget document; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 8 under heading 'LPG Subsidy'; from the Interim Budget document; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2024-25",
   "estimate_type": "Actual",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 12700.0,
   "document": "Expenditure Budget 2026-27, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2026_27_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 10 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 10 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2024-25",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 9094.0,
   "document": "Expenditure Budget 2025-26, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2025_26_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 10 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 10 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2024-25",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 12700.0,
   "document": "Expenditure Budget 2025-26, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2025_26_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 10 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 10 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2025-26",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 9100.0,
   "document": "Expenditure Budget 2026-27, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2026_27_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 10 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 10 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2025-26",
   "estimate_type": "RE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 12736.0,
   "document": "Expenditure Budget 2026-27, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2026_27_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 10 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line"
+  "notes": "printed as item 10 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification"
  },
  {
   "fiscal_year": "2026-27",
   "estimate_type": "BE",
   "series": "PMUY",
-  "line_item": "Pradhan Mantri Ujjwala Yojana (scheme line)",
+  "line_item": "LPG Connection to Poor Households (PMUY)",
   "amount_rs_crore": 9200.0,
   "document": "Expenditure Budget 2026-27, Notes on Demands for Grants, Demand No. 76, Ministry of Petroleum and Natural Gas",
   "source_id": "ub_2026_27_sbe",
   "page": "PDF p.1",
-  "notes": "printed as item 10 under heading 'LPG Subsidy'; Pradhan Mantri Ujjwala Yojana (PMUY) budget line; SBE 2026-27 NOTE (PDF p.4, printed p.260): 'Total Net allocation for the Demand in BE 2026-27 is Rs 31,443.22 crore (Rs 30,443.22 crore plus Rs 1,000 crore). Additional Rs 1,000 crore to be met from the"
+  "notes": "printed as item 10 under heading 'LPG Subsidy'; printed name 'LPG Connection to Poor Households', which the Budget notes describe as a scheme to support BPL households to shift to cleaner fuel through new connections; the documents do not use the name Ujjwala, so reading this line as the PMUY allocation is this dataset's identification; SBE 2026-27 NOTE (PDF p.4, printed p.260): 'Total Net allocation for the Demand in BE 2026-27 is Rs 31,443.22 crore (Rs 30,443.22 crore plus Rs 1,000 crore). Additional Rs 1,000 crore to be met from the"
  },
  {
   "fiscal_year": "2016-17",

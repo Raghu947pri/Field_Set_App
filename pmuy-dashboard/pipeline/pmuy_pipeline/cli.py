@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DEFAULT_DATA = Path(__file__).resolve().parents[2] / "data"
-UA = "Mozilla/5.0 (compatible; PMUY-Intelligence-Pipeline/1.0; +https://github.com/Raghu947pri/Field_Set_App)"
+UA = "Mozilla/5.0 (compatible; PMUY-Intelligence-Pipeline/1.0)"
 
 
 def _audit(data: Path, record: dict) -> None:

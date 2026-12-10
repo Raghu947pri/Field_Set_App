@@ -33,12 +33,13 @@ export function Card({
   return (
     <section id={id} className={clsx("card flex min-w-0 flex-col", className)}>
       {(title || actions) && (
-        <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3">
+          {/* 16rem basis: on narrow cards the actions wrap below the title instead of squeezing it. */}
+          <div className="min-w-0 flex-[1_1_16rem]">
             {title && <h2 className="text-sm font-semibold leading-snug">{title}</h2>}
             {subtitle && <p className="mt-0.5 text-xs leading-relaxed text-ink-2">{subtitle}</p>}
           </div>
-          {actions && <div className="flex shrink-0 items-center gap-1.5">{actions}</div>}
+          {actions && <div className="flex shrink-0 flex-wrap items-center gap-1.5">{actions}</div>}
         </div>
       )}
       <div className={clsx("min-w-0 flex-1", bodyClassName ?? "p-4")}>{children}</div>

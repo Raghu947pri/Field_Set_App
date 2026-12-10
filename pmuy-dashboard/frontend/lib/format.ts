@@ -31,13 +31,12 @@ export function fmtCompact(n: number | null | undefined, digits = 2): string {
   return `${sign}${fmtNum(a, a < 100 && a % 1 !== 0 ? 1 : 0)}`;
 }
 
-/** Short axis ticks: 10 Cr, 25 L, 25K. */
+/** Short axis ticks in Indian units: 10 Cr, 25 L, and grouped digits below a lakh (15,000). */
 export function fmtAxis(n: number): string {
   const a = Math.abs(n);
   const s = n < 0 ? "−" : "";
   if (a >= 1e7) return `${s}${trim(a / 1e7)} Cr`;
   if (a >= 1e5) return `${s}${trim(a / 1e5)} L`;
-  if (a >= 1e4) return `${s}${trim(a / 1e3)}K`;
   return `${s}${fmtNum(a, a % 1 === 0 ? 0 : 1)}`;
 }
 

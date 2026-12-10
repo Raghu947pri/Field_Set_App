@@ -188,10 +188,17 @@ def validate_all(m: dict) -> list[dict]:
                                      capture_output=True, check=False).stdout.decode("utf-8", "replace")
             else:
                 txt = _raw_text(path)
-            if not val or not re.search(rf"(?<![\d.]){re.escape(val)}(?![\d])", txt):
+            if val == "...":
+                # A nil entry, printed as "...": the row must quote the item's printed
+                # name, and the printed line carrying that name must show "...".
+                name = re.search(r"printed name '([^']+)'", r.get("notes") or "")
+                if not name or not any(name.group(1) in ln and re.search(r"(?<![\d.])\.\.\.(?![\d.])", ln)
+                                       for ln in txt.splitlines()):
+                    bad.append(f"row {i + 2}")
+            elif not val or not re.search(rf"(?<![\d.]){re.escape(val)}(?![\d])", txt):
                 bad.append(f"row {i + 2}")
         checks.append({"id": "manual.budget_lines.values", "dataset": "manual/budget_lines.csv",
-                       "description": "Every transcribed budget amount occurs on the cited page of the archived budget document",
+                       "description": "Every transcribed budget amount occurs on the cited page of the archived budget document (a nil entry: '...' on the line naming the item)",
                        "ok": not bad, "details": f"value not found: {', '.join(bad[:10])}" if bad else f"{len(df)} amounts verified"})
     return checks
 

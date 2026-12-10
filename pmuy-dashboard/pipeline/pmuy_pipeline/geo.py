@@ -130,7 +130,7 @@ DISTRICT_ALIASES: dict[tuple[str, str], tuple[str, str]] = {
 # Labels deliberately left unmapped because the district structure changed between the
 # data and the boundary vintage (a split/merge cannot be apportioned without new data).
 DISTRICT_BLOCKS: dict[tuple[str, str | None], str] = {
-    ("DL", None): "Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.",
+    ("DL", None): "Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.",
     ("LA", None): "Ladakh's two districts were split into new districts in 2024; the data uses the earlier structure.",
     ("KA", "bengaluru rural"): "No boundary with this name in the 2026 boundary set (renamed/reorganised).",
     ("PY", "mahe"): "No polygon for this enclave in the boundary set.",

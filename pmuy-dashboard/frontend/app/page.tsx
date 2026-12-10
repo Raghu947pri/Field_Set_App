@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getBundle } from "@/lib/data";
 import { sourceIndex } from "@/lib/sources";
-import { kpiMap, regionRows, seriesPoints, nationalValue } from "@/lib/derive";
+import { kpiMap, regionRows, seriesPoints, nationalValue, fyLabel } from "@/lib/derive";
 import { fmtCompact, fmtDate, fmtDateDots, fmtNum, fmtPct, fmtRs, fmtSigned } from "@/lib/format";
 import { PageHeader, Card, Callout, Quote, Sources, KindBadge, EmptyState } from "@/components/ui/primitives";
 import { KpiTile } from "@/components/ui/KpiTile";
@@ -25,8 +25,14 @@ export default async function OverviewPage() {
   const effPrice = k.pmuy_effective_price_delhi;
 
   const pmuySeries = seriesPoints(b.national.series.pmuy_beneficiaries, "stock");
-  const activeSeries = seriesPoints(b.national.series.active_domestic_customers, "stock");
   const nationalKg = nationalValue(b, "kg_per_active_customer_h1");
+  const pccSeries = b.refills.series.pmuy_pcc ?? [];
+  const pccSources = [...new Set(pccSeries.map((r) => r.source_id))];
+  const zeroShare = nationalValue(b, "zero_refill_share_fy25_pct");
+  const regimes = b.prices.subsidy_regimes;
+  const regimeNow = subsidy ? regimes.find((r) => r.effective_from === subsidy.as_on) : undefined;
+  const regimePrev = regimeNow ? regimes[regimes.indexOf(regimeNow) - 1] : undefined;
+  const delhiNow = k.delhi_price_14kg;
 
   return (
     <div className="flex flex-col gap-6">
@@ -178,22 +184,61 @@ export default async function OverviewPage() {
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
           {pcc ? (
-            <KpiTile label={pcc.label} value={fmtNum(pcc.value, 2)} unit="refills / year" kind="observed" period={pcc.period ?? fmtDate(pcc.as_on)} source={src[pcc.source_id]} note={pcc.note} />
+            <KpiTile
+              label="Refills per PMUY connection in a year"
+              value={fmtNum(pcc.value, 2)}
+              unit="14.2-kg refills"
+              kind="observed"
+              period={`${pcc.period} · stated ${fmtDate(pcc.published_on)}`}
+              source={src[pcc.source_id]}
+              delta={pcc.previous ? { text: fmtSigned(pcc.value - pcc.previous.value, 2), context: `vs ${pcc.previous.period} (${fmtNum(pcc.previous.value, 2)})` } : null}
+              note={<>{pcc.note} An average over all PMUY connections, including those that took no refill{zeroShare !== null ? ` (${fmtPct(zeroShare)} in FY 2024-25)` : ""}.</>}
+            />
           ) : (
             <MissingTile label="Average refills per PMUY beneficiary" why="Refill frequency (per-capita consumption) is published only in Parliament answers and press releases; none has been ingested and verified yet." />
           )}
           {refills ? (
-            <KpiTile label={refills.label} value={fmtNum(refills.value, 2)} unit="crore refills" kind="observed" period={refills.period ?? fmtDate(refills.as_on)} source={src[refills.source_id]} note={refills.note} />
+            <KpiTile
+              label="Refills taken by PMUY households in a year"
+              value={fmtNum(refills.value, 2)}
+              unit="crore refills"
+              kind="observed"
+              period={`${refills.period} · latest full-year total published`}
+              source={src[refills.source_id]}
+              note={<>{refills.note ? `${refills.note} ` : ""}No later full-year total has been published; refills per connection (left) is the series the Government reports each year.</>}
+            />
           ) : (
             <MissingTile label="Total refills by PMUY beneficiaries" why="No verified official total of PMUY refills is loaded." />
           )}
           {subsidy ? (
-            <KpiTile label={subsidy.label} value={fmtRs(subsidy.value)} unit="per cylinder" kind="observed" period={`From ${fmtDate(subsidy.as_on)}`} source={src[subsidy.source_id]} note={subsidy.note} />
+            <KpiTile
+              label="Targeted subsidy per refill for PMUY households"
+              value={fmtRs(subsidy.value)}
+              unit="per 14.2-kg cylinder"
+              kind="observed"
+              period={`From ${fmtDate(subsidy.as_on)} · up to ${regimeNow?.refill_cap_per_year ?? "?"} refills a year`}
+              source={src[subsidy.source_id]}
+              delta={
+                regimeNow && regimePrev && regimePrev.refill_cap_per_year !== regimeNow.refill_cap_per_year
+                  ? { text: `Cap ${regimePrev.refill_cap_per_year} → ${regimeNow.refill_cap_per_year} refills`, context: `a year, from ${fmtDate(regimeNow.effective_from)}` }
+                  : null
+              }
+              note={<>Credited to the beneficiary&rsquo;s bank account after a refill at market price; pro-rated for 5-kg cylinders. {regimeNow?.notes}</>}
+            />
           ) : (
             <MissingTile label="Targeted subsidy per refill" why="The subsidy regime table is empty until a Cabinet decision or press release is transcribed and verified." />
           )}
           {effPrice ? (
-            <KpiTile label={effPrice.label} value={fmtRs(effPrice.value)} kind="calculated" period={`As on ${fmtDate(effPrice.as_on)}`} formula={effPrice.formula} source={src[effPrice.source_id]} note={effPrice.note} />
+            <KpiTile
+              label="Net price of a refill for a PMUY household, Delhi"
+              value={fmtRs(effPrice.value)}
+              unit="per 14.2-kg cylinder"
+              kind="calculated"
+              period={`Prices effective ${fmtDate(effPrice.as_on)}`}
+              formula={`${effPrice.formula}: ${fmtRs(delhiNow?.value)} − ${fmtRs(subsidy?.value)} = ${fmtRs(effPrice.value)}`}
+              source={src[effPrice.source_id]}
+              note={<>{effPrice.note} Matches the prices the Government states for PMUY households on the same dates (validation check <span className="mono">cross.pmuy_effective_price</span>).</>}
+            />
           ) : (
             <MissingTile label="Effective price for a PMUY household" why="Needs a documented subsidy amount in force on the price date; not computed without one." />
           )}
@@ -213,14 +258,23 @@ export default async function OverviewPage() {
           provenance={["Source: PPAC, LPG Profile H1 FY 2026-27, Table 1 (LPG marketing at a glance)", "Unit: lakh connections, as on 1 April; last point as on 01.10.2026"]}
         />
         <SeriesChart
-          title="Active domestic LPG customers, all schemes, as on 1 April (lakh)"
-          subtitle="Every PSU OMC domestic customer, PMUY or not. The mid-2026 dip is in the official table."
-          badges={<><KindBadge kind="observed" /><Sources ids={["ppac_lpg_profile_h1_fy27"]} index={src} /></>}
-          filename="active-domestic-customers-national"
-          ariaLabel="Active domestic LPG customers in lakh, 2015 to 2026"
-          unitLabel="lakh"
-          series={[{ id: "active", name: "Active domestic customers", slot: 0, points: activeSeries.map((p) => ({ x: p.x, y: p.y, label: p.label, flag: p.flag })) }]}
-          provenance={["Source: PPAC, LPG Profile H1 FY 2026-27, Table 1", "Unit: lakh customers, as on 1 April; last point as on 01.10.2026"]}
+          title="Refills per PMUY connection per year (14.2-kg equivalents), FY 2019-20 to FY 2025-26"
+          subtitle="All-India per-connection consumption as stated by the Government. Usage, not ownership: the line can rise while the number of connections stays flat."
+          badges={<><KindBadge kind="observed" /><Sources ids={pccSources.slice(-2)} index={src} /></>}
+          filename="pmuy-refills-per-connection-national"
+          ariaLabel={pccSeries.length ? `Refills per PMUY connection per year: ${fmtNum(pccSeries[0].value, 2)} in ${fyLabel(pccSeries[0].fiscal_year ?? "")}, ${fmtNum(pccSeries[pccSeries.length - 1].value, 2)} in ${fyLabel(pccSeries[pccSeries.length - 1].fiscal_year ?? "")}` : "Refills per PMUY connection"}
+          unitLabel="refills / year"
+          decimals={2}
+          xMode="category"
+          showSymbols
+          series={[{
+            id: "pcc",
+            name: "Refills per PMUY connection",
+            slot: 0,
+            points: pccSeries.map((r) => ({ x: fyLabel(r.fiscal_year ?? ""), y: r.value, label: fyLabel(r.fiscal_year ?? ""), flag: r.notes ?? null })),
+          }]}
+          footer={<>One value per year: the latest full-year figure published. Earlier part-year and pro-rated statements are kept as revisions on <Link className="link" href="/affordability#usage">Affordability &amp; usage</Link>.</>}
+          provenance={["Source: PIB releases, MoPNG and Lok Sabha answers (one source per year, listed in the table)", "Unit: 14.2-kg refill equivalents per PMUY connection per fiscal year"]}
         />
       </div>
 
@@ -252,10 +306,10 @@ export default async function OverviewPage() {
           />
           <Concept
             n="4"
-            term="Refill frequency & subsidy"
-            value={pcc ? `${fmtNum(pcc.value, 2)} refills / year (${pcc.period})` : "Not yet verified"}
-            what="Refills per PMUY beneficiary per year and the targeted subsidy paid on them."
-            not="Eligibility: a household eligible for subsidy may not refill or claim it."
+            term="Refill frequency"
+            value={pcc ? `${fmtNum(pcc.value, 2)} refills per connection, ${pcc.period}` : "Not yet verified"}
+            what={`Average 14.2-kg refills a year per PMUY connection; ${zeroShare !== null ? `${fmtPct(zeroShare)} of connections took none in FY 2024-25` : "some take none"}.`}
+            not="Subsidy paid: the subsidy reaches the bank account only after a refill is bought at market price, and refills beyond the annual cap earn none."
           />
         </dl>
         <p className="mt-4 text-xs text-ink-2">

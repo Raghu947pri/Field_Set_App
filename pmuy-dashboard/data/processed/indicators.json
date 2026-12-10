@@ -298,7 +298,7 @@
  },
  {
   "id": "pmuy_change_q1_h1",
-  "label": "Change in PMUY connections, 01.07.2026 -> 01.10.2026",
+  "label": "Change in PMUY connections, 01.07.2026 → 01.10.2026",
   "unit": "connections",
   "kind": "calculated",
   "level": "state",
@@ -376,7 +376,7 @@
  },
  {
   "id": "pmuy_pcc_change_fy25_fy26",
-  "label": "Change in PMUY refills per connection, FY 2024-25 -> FY 2025-26",
+  "label": "Change in PMUY refills per connection, FY 2024-25 → FY 2025-26",
   "unit": "refills/year",
   "kind": "calculated",
   "level": "state",
@@ -440,7 +440,7 @@
  },
  {
   "id": "pmuy_growth_fy25_pct",
-  "label": "Growth in PMUY connections, 01.04.2024 -> 01.04.2025",
+  "label": "Growth in PMUY connections, 01.04.2024 → 01.04.2025",
   "unit": "%",
   "kind": "calculated",
   "level": "state",
@@ -456,7 +456,7 @@
  },
  {
   "id": "pmuy_cagr_2021_2025_pct",
-  "label": "Annual growth in PMUY connections, 01.04.2021 -> 01.04.2025 (CAGR)",
+  "label": "Annual growth in PMUY connections, 01.04.2021 → 01.04.2025 (CAGR)",
   "unit": "%",
   "kind": "calculated",
   "level": "state",

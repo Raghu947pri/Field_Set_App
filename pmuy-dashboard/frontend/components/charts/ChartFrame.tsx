@@ -48,7 +48,8 @@ export function ChartFrame<T>({
   return (
     <section aria-labelledby={headingId} className={clsx("card flex min-w-0 flex-col", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3">
-        <div className="min-w-0 flex-1">
+        {/* 16rem basis: below that the toolbar wraps under the title instead of squeezing it. */}
+        <div className="min-w-0 flex-[1_1_16rem]">
           <h2 id={headingId} className="text-sm font-semibold leading-snug">{title}</h2>
           {subtitle && <p className="mt-0.5 text-xs leading-relaxed text-ink-2">{subtitle}</p>}
           {badges && <div className="mt-1.5 flex flex-wrap items-center gap-1.5">{badges}</div>}

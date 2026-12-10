@@ -23,6 +23,8 @@ export interface SeriesIn {
   name: string;
   slot: number; // categorical slot (fixed per entity)
   points: SeriesPointIn[];
+  /** A benchmark (e.g. All-India): drawn as a neutral dashed line, not a categorical hue. */
+  reference?: boolean;
 }
 
 export interface EventMark {
@@ -85,6 +87,7 @@ export function SeriesChart({
 
   const option = useMemo<EChartsCoreOption>(() => {
     const multi = series.length > 1;
+    const colorOf = (s: SeriesIn) => (s.reference ? p.ink2 : p.categorical[s.slot]);
     const byX = new Map(rows.map((r) => [r.x, r]));
     return {
       animationDuration: 300,
@@ -101,7 +104,7 @@ export function SeriesChart({
           const head = tipTitle(row?.label ?? (xMode === "time" ? fmtDate(x) : x), p, encodeHTML);
           const lines = series.map((s) => {
             const v = row?.values[s.id];
-            return tipRow(p.categorical[s.slot], fmt(v ?? null), s.name, p, encodeHTML);
+            return tipRow(colorOf(s), fmt(v ?? null), s.name, p, encodeHTML);
           });
           const flags = row?.flags.length ? `<div style="margin-top:4px;font-size:11px;color:${p.ink2}">${row.flags.map(encodeHTML).join("<br/>")}</div>` : "";
           return head + lines.join("") + flags;
@@ -120,8 +123,9 @@ export function SeriesChart({
         symbol: "circle",
         symbolSize: 7,
         connectNulls: false,
-        lineStyle: { width: 2, cap: "round", join: "round", color: p.categorical[s.slot] },
-        itemStyle: { color: p.categorical[s.slot], borderColor: p.surface, borderWidth: 2 },
+        lineStyle: { width: s.reference ? 1.5 : 2, type: s.reference ? [5, 4] : "solid", cap: "round", join: "round", color: colorOf(s) },
+        itemStyle: { color: colorOf(s), borderColor: p.surface, borderWidth: 2 },
+        z: s.reference ? 1 : 2,
         emphasis: { focus: "none", scale: 1.4 },
         data:
           xMode === "time"

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10T21:15:38.806363+00:00",
- "run_id": "bfe5d6a5-048e-437c-a033-0feb6a62a105",
+ "generated_at": "2026-12-10T21:50:02.657764+00:00",
+ "run_id": "9758fb0f-b09c-4935-9e48-239e43aaefd9",
  "pipeline_version": "1.0.0",
  "data_mode": "historical",
  "data_mode_label": "Historical data - official releases ingested by the pipeline; not a live feed",

@@ -165,17 +165,17 @@ CT,SURGUJA,CT-surguja,exact,1.0,
 DH,DADRA-N-HAVELI,DH-dadra-and-nagar-haveli,alias,1.0,spelling
 DH,DAMAN,DH-daman,exact,1.0,
 DH,DIU,DH-diu,exact,1.0,
-DL,CENTRAL Delhi,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,EAST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,NEW DELHI,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,NORTH DELHI,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,NORTH EAST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,NORTH WEST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,SHAHDARA,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,SOUTH DELHI,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,South East Delhi,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,SOUTH WEST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
-DL,WEST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 -> 13); the data uses the earlier structure.
+DL,CENTRAL Delhi,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,EAST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,NEW DELHI,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,NORTH DELHI,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,NORTH EAST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,NORTH WEST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,SHAHDARA,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,SOUTH DELHI,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,South East Delhi,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,SOUTH WEST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
+DL,WEST DELHI,,blocked,,Delhi's revenue districts were reorganised (11 → 13); the data uses the earlier structure.
 GA,NORTH GOA,GA-north-goa,exact,1.0,
 GA,SOUTH GOA,GA-south-goa,exact,1.0,
 GJ,AHMADABAD,GJ-ahmedabad,fuzzy,0.889,

@@ -41,6 +41,14 @@ const SHORT: Record<string, string> = {
   pmuy_change_q1_h1: "PMUY change Jul→Oct 2026",
   pmuy_share_of_poor_household_schemes_pct: "PMUY share of welfare connections",
   hose_replacement_rate_pct: "Hose replacement rate",
+  pmuy_pcc_fy26: "Refills per connection FY26",
+  pmuy_pcc_fy25: "Refills per connection FY25",
+  pmuy_pcc_change_fy25_fy26: "Change in refills FY25→FY26",
+  zero_refill_fy25: "No-refill consumers FY25",
+  zero_refill_share_fy25_pct: "No-refill share FY25",
+  pmuy_connections_2025_04: "PMUY connections 1 Apr 2025",
+  pmuy_growth_fy25_pct: "PMUY growth FY25",
+  pmuy_cagr_2021_2025_pct: "PMUY CAGR 2021–25",
 };
 
 const PERIOD: Record<string, string> = {
@@ -67,17 +75,29 @@ const PERIOD: Record<string, string> = {
   pmuy_change_q1_h1: "01.07.2026 → 01.10.2026",
   pmuy_share_of_poor_household_schemes_pct: "cumulative, as on 01.10.2026",
   hose_replacement_rate_pct: "FY 2024-25 campaign",
+  pmuy_pcc_fy26: "FY 2025-26",
+  pmuy_pcc_fy25: "FY 2024-25",
+  pmuy_pcc_change_fy25_fy26: "FY 2024-25 → FY 2025-26",
+  zero_refill_fy25: "FY 2024-25",
+  zero_refill_share_fy25_pct: "FY 2024-25",
+  pmuy_connections_2025_04: "as on 01.04.2025",
+  pmuy_growth_fy25_pct: "01.04.2024 → 01.04.2025",
+  pmuy_cagr_2021_2025_pct: "01.04.2021 → 01.04.2025",
 };
 
 const EXTENSIVE = new Set([
   "pmuy_connections", "active_domestic_customers", "distributors_total", "distributors_sheheri",
   "distributors_rurban", "distributors_gramin", "distributors_durgam", "domestic_sales_tmt_h1",
   "waiting_list", "state_scheme_connections", "csr_connections", "bsc_done", "hoses_replaced",
-  "pmuy_change_q1_h1",
+  "pmuy_change_q1_h1", "zero_refill_fy25", "pmuy_connections_2025_04",
 ]);
 
 /** Metrics offered in selectors, in display order. */
 export const MAP_METRICS = [
+  "pmuy_pcc_fy26",
+  "pmuy_pcc_change_fy25_fy26",
+  "zero_refill_share_fy25_pct",
+  "pmuy_cagr_2021_2025_pct",
   "pmuy_share_of_active_pct",
   "pmuy_connections",
   "pmuy_national_share_pct",
@@ -101,6 +121,8 @@ export const MAP_METRICS = [
  * is left out because it is kg per customer divided by 14.2.
  */
 export const COMPOSITE_CANDIDATES = [
+  "pmuy_pcc_fy26",
+  "zero_refill_share_fy25_pct",
   "kg_per_active_customer_h1",
   "customers_per_distributor",
   "rural_distributor_share_pct",

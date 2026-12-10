@@ -90,6 +90,11 @@
   body {
     min-height: 100dvh;
   }
+  /* A select sizes itself to its longest option (e.g. "Dadra and Nagar Haveli
+     and Daman and Diu"); never let that widen the page on a phone. */
+  select {
+    max-width: 100%;
+  }
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -170,6 +175,9 @@
 
   /* Sortable data tables (see components/ui/DataTable.tsx) */
   .table-wrap {
+    /* relative: absolutely positioned descendants (sr-only text in far-right
+       cells) must be clipped by this scroller, not widen the page. */
+    position: relative;
     overflow: auto;
     max-inline-size: 100%;
     container-type: inline-size;

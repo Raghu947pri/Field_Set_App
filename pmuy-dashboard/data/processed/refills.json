@@ -37,7 +37,7 @@
    "published_on": "2021-12-06",
    "source_id": "pib_1778404",
    "quote": "The average consumption of PMUY beneficiaries during Financial Year 2019-20 was 3 refill of 14.2 kg and has increased to 4.39 refill during Financial Year 2020-21.",
-   "notes": "Includes free refills under PMGKY (Apr-Dec 2020)."
+   "notes": "Includes free refills under PMGKY (April-June 2020, usable until 30 September 2020)."
   },
   {
    "metric": "pmuy_pcc",
@@ -50,7 +50,7 @@
    "published_on": "2022-03-21",
    "source_id": "pib_1807691",
    "quote": "State | 2019-20 | 2020-21 | 2021-22 (Feb-22) | ... All India (Per Capita) | 3.01 | 4.39 | 3.66 |",
-   "notes": "Includes free refills under PMGKY (Apr-Dec 2020)."
+   "notes": "Includes free refills under PMGKY (April-June 2020, usable until 30 September 2020)."
   },
   {
    "metric": "pmuy_pcc",
@@ -1184,7 +1184,7 @@
     "published_on": "2022-03-21",
     "source_id": "pib_1807691",
     "quote": "State | 2019-20 | 2020-21 | 2021-22 (Feb-22) | ... All India (Per Capita) | 3.01 | 4.39 | 3.66 |",
-    "notes": "Includes free refills under PMGKY (Apr-Dec 2020)."
+    "notes": "Includes free refills under PMGKY (April-June 2020, usable until 30 September 2020)."
    },
    {
     "metric": "pmuy_pcc",

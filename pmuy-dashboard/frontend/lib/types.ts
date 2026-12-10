@@ -27,6 +27,8 @@ export interface Kpi {
   source_id: string;
   formula?: string | null;
   note?: string | null;
+  published_on?: string | null;
+  previous?: { value: number; period: string } | null;
 }
 
 export interface SeriesPoint {
@@ -134,6 +136,7 @@ export interface SubsidyRegime {
   applies_to: string | null;
   source_id: string;
   quote: string | null;
+  notes?: string | null;
 }
 
 export interface EffectivePrice {
@@ -154,9 +157,12 @@ export interface PricesDoc {
   pmuy_effective_delhi: EffectivePrice[];
 }
 
+export type EventCategory = "launch" | "milestone" | "target" | "subsidy" | "price" | "relief" | "crisis" | "policy";
+
 export interface TimelineEvent {
   date: string;
   event_type: string;
+  category: EventCategory;
   title: string;
   description: string | null;
   value: number | null;
@@ -167,7 +173,8 @@ export interface TimelineEvent {
 
 export interface BudgetLine {
   fiscal_year: string;
-  estimate_type: string;
+  estimate_type: "BE" | "RE" | "Actual";
+  series: string;
   line_item: string;
   amount_rs_crore: number | null;
   document: string | null;
@@ -188,10 +195,15 @@ export interface RefillRow {
   state_label?: string;
   state_code?: string;
   table_ref?: string | null;
+  partial?: string | null;
+  published_on?: string | null;
+  notes?: string | null;
 }
 
 export interface RefillsDoc {
   national: RefillRow[];
+  /** One full-year value per fiscal year (latest publication wins). */
+  series: Record<string, RefillRow[]>;
   state: RefillRow[];
   metrics: Record<string, { label: string; unit: string; direction: Direction }>;
 }

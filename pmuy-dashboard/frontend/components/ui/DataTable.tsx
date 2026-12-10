@@ -22,6 +22,10 @@ export interface Column<T> {
   title?: string;
   className?: string;
   csv?: boolean;
+  /** Exported to CSV but not shown (e.g. long quotes shown elsewhere in the row). */
+  hidden?: boolean;
+  /** Fuller column name for the CSV, where the on-screen header is abbreviated. */
+  csvHeader?: string;
 }
 
 export interface DataTableProps<T> {
@@ -77,8 +81,10 @@ export function DataTable<T>({
     setStatus(`Sorted by ${col.header}, ${dir}, ${rows.length} rows`);
   }
 
+  const shown = columns.filter((c) => !c.hidden);
+
   function exportCsv() {
-    const cols = columns.filter((c) => c.csv !== false).map((c) => ({ key: c.key, header: c.header, value: c.value }));
+    const cols = columns.filter((c) => c.csv !== false).map((c) => ({ key: c.key, header: c.csvHeader ?? c.header, value: c.value }));
     downloadText(`${csvName ?? "pmuy-table"}.csv`, toCsv(sorted, cols, csvProvenance));
   }
 
@@ -111,7 +117,7 @@ export function DataTable<T>({
           </caption>
           <thead>
             <tr>
-              {columns.map((c) => {
+              {shown.map((c) => {
                 const sortable = c.sortable !== false;
                 const ariaSort = sort?.key === c.key ? sort.dir : undefined;
                 return (
@@ -137,7 +143,7 @@ export function DataTable<T>({
                 onClick={onRowClick ? () => onRowClick(r) : undefined}
                 className={clsx(onRowClick && "cursor-pointer", highlight?.(r) && "[&>*]:!bg-accent-soft")}
               >
-                {columns.map((c) => {
+                {shown.map((c) => {
                   const content = c.render ? c.render(r) : (c.value(r) ?? "—");
                   return c.rowHeader ? (
                     <th key={c.key} scope="row" className={c.className}>

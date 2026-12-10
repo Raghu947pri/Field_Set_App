@@ -73,7 +73,7 @@
   },
   {
    "id": "pmuy_yoy_growth_pct",
-   "label": "PMUY base growth, 1 Apr 2025 -> 1 Apr 2026",
+   "label": "PMUY base growth, 1 Apr 2025 → 1 Apr 2026",
    "value": 2.3615950445218603,
    "unit": "%",
    "kind": "calculated",

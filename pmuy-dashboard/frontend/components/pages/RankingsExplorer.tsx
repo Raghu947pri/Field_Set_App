@@ -295,7 +295,7 @@ function FocusMetric({
   national: Record<string, number | null>;
   sources: Record<string, SourceRef>;
 }) {
-  const [focusId, setFocusId] = useState(metrics.some((m) => m.id === "kg_per_active_customer_h1") ? "kg_per_active_customer_h1" : metrics[0]?.id);
+  const [focusId, setFocusId] = useState(metrics.some((m) => m.id === "pmuy_pcc_fy26") ? "pmuy_pcc_fy26" : metrics[0]?.id);
   const m = metrics.find((x) => x.id === focusId) ?? metrics[0];
   if (!m) return null;
   const nat = national[m.id];
@@ -502,9 +502,9 @@ function CompositeBuilder({
           Build your own composite index <KindBadge kind="composite" />
         </h2>
         <p className="max-w-3xl text-xs leading-relaxed text-ink-2">
-          Combine access and usage indicators with weights you choose. The score is relative: 100 means best among States/UTs on every
-          selected indicator, not &ldquo;fully covered&rdquo;. It is a description under your weights, not an official ranking, and it
-          cannot include PMUY refills because PPAC does not publish them by State.
+          Combine usage and access indicators with weights you choose. The score is relative: 100 means best among States/UTs on every
+          selected indicator, not &ldquo;fully covered&rdquo;. It is a description under your weights, not an official ranking. The
+          indicators come from different periods (FY 2024-25, FY 2025-26 and 2026), shown next to each weight.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-5">
@@ -624,6 +624,18 @@ Score = Σ w_i · n_i / Σ w_i × 100`}
 
 const FLAGS: { id: string; order: "high" | "low"; title: string; reading: string }[] = [
   {
+    id: "pmuy_pcc_change_fy25_fy26",
+    order: "low",
+    title: "Refills per PMUY connection fell, FY 2024-25 → FY 2025-26",
+    reading: "A fall can follow price rises, the cap on subsidised refills falling from 12 to 9, or a switch back to other fuels; the data cannot separate them.",
+  },
+  {
+    id: "zero_refill_share_fy25_pct",
+    order: "high",
+    title: "Highest share of PMUY connections with no refill, FY 2024-25",
+    reading: "Connections that took no cylinder all year. Affordability, distance to a distributor and recording practices are possible reasons; none is shown by this data.",
+  },
+  {
     id: "waiting_list_per_lakh_customers",
     order: "high",
     title: "Largest waiting lists relative to the customer base",
@@ -654,14 +666,14 @@ function Flags({ visible, byId, ranks, filterText }: { visible: StateRow[]; byId
     <section id="flags" aria-labelledby="flags-heading" className="flex flex-col gap-3">
       <div>
         <h2 id="flags-heading" className="flex flex-wrap items-center gap-2 text-base font-semibold">
-          Where to look: possible coverage gaps <KindBadge kind="calculated" />
+          Where to look: falling refills and possible coverage gaps <KindBadge kind="calculated" />
         </h2>
         <p className="max-w-3xl text-xs leading-relaxed text-ink-2">
           Each list sorts one calculated indicator{filterText ? ` within the current filter (${filterText})` : ""}. The lists flag places
           for closer reading; the line under each title is an interpretation of what the indicator can mean, not a finding about causes.
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {FLAGS.map((f) => {
           const m = byId.get(f.id);
           if (!m) return null;

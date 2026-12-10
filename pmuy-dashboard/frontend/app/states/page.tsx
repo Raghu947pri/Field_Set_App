@@ -9,6 +9,9 @@ import { RankingsExplorer, type StateRow } from "@/components/pages/RankingsExpl
 export const metadata: Metadata = { title: "State performance" };
 
 const TABLE_METRICS = [
+  "pmuy_pcc_fy26",
+  "pmuy_pcc_change_fy25_fy26",
+  "zero_refill_share_fy25_pct",
   "pmuy_connections",
   "pmuy_national_share_pct",
   "pmuy_share_of_active_pct",
@@ -18,6 +21,7 @@ const TABLE_METRICS = [
   "waiting_list_per_lakh_customers",
   "hose_replacement_rate_pct",
   "pmuy_change_q1_h1",
+  "pmuy_cagr_2021_2025_pct",
 ];
 
 export default async function StatesPage() {
@@ -44,9 +48,9 @@ export default async function StatesPage() {
         lede="Every column is either a published figure or a ratio of published figures. Ranks use competition ranking (ties share a rank). A metric only gets a 'better' direction when one is defensible; the others are ordered high to low and called positions."
       />
       <Callout title="Read rankings as descriptions, not verdicts">
-        State totals reflect population and need, and every ratio here uses all domestic customers because PPAC does not publish
-        active PMUY customers or PMUY refills by State. Refill-based rankings appear automatically once verified State-wise refill
-        data is ingested.
+        State totals reflect population and need. PMUY-specific usage (refills per connection and the share of connections that took no
+        refill) comes from Lok Sabha answers for FY 2024-25 and FY 2025-26; the consumption and distributor ratios use all domestic
+        customers because PPAC does not split them by scheme. Values from different dates sit side by side, each with its own period.
       </Callout>
       <RankingsExplorer rows={rows} metrics={metrics} compositeMetrics={composite} national={national} sources={sourceIndex(b.sources)} />
     </div>

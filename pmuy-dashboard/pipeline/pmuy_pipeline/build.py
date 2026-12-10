@@ -339,7 +339,7 @@ class Builder:
             {"id": "distributors_total", "label": "LPG distributors (PSU OMCs)", "value": dist_total, "unit": "distributorships",
              "kind": "observed", "as_on": self.h1_as_on, "source_id": H1,
              "note": f"Gramin {tot('distributors_gramin'):,.0f} | Durgam {tot('distributors_durgam'):,.0f} | Rurban {tot('distributors_rurban'):,.0f} | Sheheri {tot('distributors_sheheri'):,.0f}"},
-            {"id": "pmuy_yoy_growth_pct", "label": "PMUY base growth, 1 Apr 2025 -> 1 Apr 2026", "value": yoy, "unit": "%",
+            {"id": "pmuy_yoy_growth_pct", "label": "PMUY base growth, 1 Apr 2025 → 1 Apr 2026", "value": yoy, "unit": "%",
              "kind": "calculated", "as_on": "2026-04-01", "source_id": H1,
              "formula": "(PMUY lakh on 1.4.2026 - PMUY lakh on 1.4.2025) / PMUY lakh on 1.4.2025 x 100 (Table 1)",
              "note": "Reflects the Sept 2025 extension of 25 lakh connections."},

@@ -95,6 +95,21 @@ export function nationalValue(b: Bundle, metricId: string): number | null {
       const c = withList.reduce((a, x) => a + (x.metrics.active_domestic_customers ?? 0), 0);
       return (w / c) * 1e5;
     }
+    case "pmuy_pcc_fy26":
+      return officialPcc(b, "2025-26");
+    case "pmuy_pcc_fy25":
+      return officialPcc(b, "2024-25");
+    case "pmuy_pcc_change_fy25_fy26": {
+      const a = officialPcc(b, "2025-26");
+      const z = officialPcc(b, "2024-25");
+      return a !== null && z !== null ? a - z : null;
+    }
+    case "zero_refill_share_fy25_pct":
+      return (sum("zero_refill_fy25") / sum("pmuy_connections_2025_04")) * 100;
+    case "pmuy_growth_fy25_pct":
+      return (sum("pmuy_connections_2025_04") / sum("pmuy_connections_2024_04") - 1) * 100;
+    case "pmuy_cagr_2021_2025_pct":
+      return ((sum("pmuy_connections_2025_04") / sum("pmuy_connections_2021_04")) ** 0.25 - 1) * 100;
     case "pmuy_share_of_poor_household_schemes_pct": {
       const p = sum("pmuy_connections");
       return (p / (p + sum("state_scheme_connections") + sum("csr_connections"))) * 100;
@@ -102,4 +117,31 @@ export function nationalValue(b: Bundle, metricId: string): number | null {
     default:
       return null;
   }
+}
+
+/**
+ * All-India refills per PMUY connection as published by the Government for a
+ * fiscal year (not re-derived from State figures: the connection-weighted mean
+ * of State values differs slightly, see Methodology).
+ */
+export function officialPcc(b: Bundle, fiscalYear: string): number | null {
+  return b.refills.series.pmuy_pcc?.find((r) => r.fiscal_year === fiscalYear)?.value ?? null;
+}
+
+/** Fiscal-year series of a State refill metric, oldest first. */
+export function stateRefillSeries(s: StateRecord, metric: string): { fy: string; value: number | null }[] {
+  const m = s.refills[metric] ?? {};
+  return Object.keys(m)
+    .sort()
+    .map((fy) => ({ fy, value: m[fy] }));
+}
+
+/** "2025-26" -> "FY 2025-26"; ISO dates pass through fmtDate elsewhere. */
+export function fyLabel(fy: string): string {
+  return /^\d{4}-\d{2}$/.test(fy) ? `FY ${fy}` : fy;
+}
+
+/** Last day of a fiscal year "2025-26" -> "2026-03-31", used to place FY values on a time axis. */
+export function fyEnd(fy: string): string {
+  return `${Number(fy.slice(0, 4)) + 1}-03-31`;
 }
