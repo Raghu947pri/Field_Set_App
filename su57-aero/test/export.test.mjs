@@ -71,9 +71,11 @@ test('meshing templates: Gmsh groups and a runnable OpenFOAM case', () => {
   assert.ok(geo.includes('aircraft() = Surface{:};'), 'aircraft surfaces captured before the box');
   assert.ok(geo.includes('Physical Surface("aircraft") = {aircraft()};'));
   assert.ok(geo.includes('Field[1].SurfacesList = {aircraft()};'));
+  assert.ok(/Mesh\.Algorithm3D = 1;/.test(geo) && /Mesh\.OptimizeNetgen = 1;/.test(geo), 'Delaunay with Netgen optimisation');
   const regions = ['aircraft_wall', 'intake_face_R', 'intake_face_L', 'nozzle_exit_R', 'nozzle_exit_L'];
   const foam = openFoamCase({ stl: 'a_patches.stl', regions, alpha: 4, beta: 0 });
-  for (const f of ['system/controlDict', 'system/fvSchemes', 'system/fvSolution', 'system/blockMeshDict', 'system/snappyHexMeshDict', 'system/surfaceFeatureExtractDict']) assert.ok(foam[f], f);
+  for (const f of ['system/controlDict', 'system/fvSchemes', 'system/fvSolution', 'system/blockMeshDict', 'system/snappyHexMeshDict', 'system/surfaceFeatureExtractDict', 'system/decomposeParDict']) assert.ok(foam[f], f);
+  assert.ok(/numberOfSubdomains\s+4;/.test(foam['system/decomposeParDict']) && /method\s+hierarchical;/.test(foam['system/decomposeParDict']), 'decomposition needs no extra library');
   const snappy = foam['system/snappyHexMeshDict'];
   assert.ok(/errorReduction\s+0\.75;/.test(snappy) && /nSmoothScale\s+4;/.test(snappy), 'quality controls complete');
   for (const r of regions) assert.ok(snappy.includes(`${r} { level`), r);

@@ -80,6 +80,16 @@ About 0.5 % of triangles (310 at standard resolution) keep a minimum angle under
 along the intersection curves. The triangulation defines geometry; re-mesh it in your
 pre-processor. [docs/CFD_PREP.md](docs/CFD_PREP.md) covers the workflow.
 
+Both meshing templates have been run on the Coarse package:
+
+- **Gmsh 4.15.2** produced 1.06 million tetrahedra with none inverted. The 95 near-flat ones
+  that remain all touch surface slivers.
+- **OpenFOAM v1912:** blockMesh, surfaceFeatureExtract and snappyHexMesh ran to completion,
+  in serial and on 4 cores. With the template as shipped (3.15 million cells, 5 layers),
+  snappyHexMesh reports 2 illegal faces and checkMesh flags 2 highly skewed faces.
+
+[docs/CFD_PREP.md](docs/CFD_PREP.md) gives the full numbers.
+
 ## Limitations
 
 The main ones are below; the full list, with the methods, is in [docs/METHODS.md](docs/METHODS.md).

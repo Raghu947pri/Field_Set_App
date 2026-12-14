@@ -314,6 +314,19 @@ snGradSchemes { default corrected; }
 // meshing placeholders: replace with your solver's settings
 solvers {}
 `;
+  files['system/decomposeParDict'] = `${hdr('dictionary', 'decomposeParDict')}
+// parallel meshing: decomposePar, then mpirun -np 4 snappyHexMesh -parallel -overwrite,
+// then reconstructParMesh -constant. hierarchical needs no extra library; use scotch
+// where your build has it (better balance).
+numberOfSubdomains 4;
+method          hierarchical;
+hierarchicalCoeffs
+{
+    n           (2 2 1);
+    delta       0.001;
+    order       xyz;
+}
+`;
   files['system/surfaceFeatureExtractDict'] = `${hdr('dictionary', 'surfaceFeatureExtractDict')}
 ${stl}
 {
@@ -423,7 +436,8 @@ rhoInf          ${fs ? fs.rho.toPrecision(6) : 1.225};
 ==========================================
 Contents: constant/triSurface/${stl} (named regions: ${regions.join(', ')}),
 system/blockMeshDict, surfaceFeatureExtractDict, snappyHexMeshDict, forceCoeffs,
-meshing-only controlDict, fvSchemes and fvSolution, and 0/include/freestream
+decomposeParDict (4 subdomains), meshing-only controlDict, fvSchemes and
+fvSolution, and 0/include/freestream
 (from the selected flight condition).
 
 Background box: x -40..80 m, y -40..40 m, z -30..30 m (about 2 lengths ahead,

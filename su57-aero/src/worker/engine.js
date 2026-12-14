@@ -344,8 +344,9 @@ a few sliver triangles remain along intersection curves from the boolean union.
 
 Templates tested on the coarse package. Gmsh 4.15.2 meshed the .geo with no inverted
 tetrahedra (about 1.06 million, Netgen-optimised; 95 stay near-flat where they touch
-slivers). OpenFOAM v1912 ran blockMesh, surfaceFeatureExtract and snappyHexMesh without
-errors; checkMesh flags a few highly skewed faces. Check sizes and quality for your case.
+slivers). OpenFOAM v1912 ran blockMesh, surfaceFeatureExtract and snappyHexMesh to
+completion, in serial and on 4 cores; with the case as shipped (3.15 million cells)
+checkMesh flags 2 highly skewed faces. Check sizes and quality for your own case.
 
 Provenance: ${meta.provenance}
 Do not present results computed on this geometry as Su-57 performance data.

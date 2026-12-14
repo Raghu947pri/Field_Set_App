@@ -26,7 +26,7 @@ plane, so sideslip and asymmetric deflections work.
 | `su57_clean.obj` | OBJ with one group per patch |
 | `su57_clean.ply`, `.vtk` | Surface for ParaView. The component export adds the model's surface estimates as point data: Cp, V/V∞, BL thickness, separation risk. |
 | `su57_clean.geo` | Gmsh external-flow template |
-| `openfoam/` | snappyHexMesh case at the selected flight condition |
+| `openfoam/` | snappyHexMesh case at the selected flight condition, with a 4-way `decomposeParDict` |
 | `mesh_report.json`, `README.txt` | Mesh check, provenance, units and axes |
 
 ### Boundary patches
@@ -63,6 +63,15 @@ snappyHexMesh -overwrite
 checkMesh
 ```
 
+To mesh on 4 cores, use the shipped `decomposeParDict` (hierarchical; switch to scotch if
+your build has it):
+
+```bash
+decomposePar
+mpirun -np 4 snappyHexMesh -parallel -overwrite
+reconstructParMesh -constant
+```
+
 The `controlDict`, `fvSchemes` and `fvSolution` files are meshing placeholders. Replace them with
 your solver's own (for example from the `rhoSimpleFoam` or `rhoCentralFoam` tutorials), and add
 `#include "forceCoeffs"` to the `functions` block. `0/include/freestream` holds U∞, p∞, T∞ and
@@ -74,21 +83,33 @@ The template's sizes are a starting point:
   2 lengths ahead, 3 behind, 2 to the sides and 1.5 above and below. Enlarge it to 10–20 lengths
   for production runs.
 - **Surface refinement.** Levels 5–6 (6.3 cm and 3.1 cm cells), plus level 3 in a wake box.
-- **Boundary layer.** 5 prism layers, too few for wall-resolved RANS. Size the layers from the
-  table below.
+- **Boundary layer.** 5 layers, with a 4.6 mm first layer and 33 mm in total. At the conditions
+  in the table below, that first layer is y+ ≈ 800–1,500. That is too coarse even for most
+  wall functions, and far too coarse for wall-resolved RANS. Size the layers from the table.
 
 **Tested.** OpenFOAM v1912 (Ubuntu `openfoam` package), Coarse package, faired intakes.
 
 - **blockMesh:** 72,000 background cells.
 - **surfaceFeatureExtract:** 0 open edges, 0 multiply connected edges, 152 patch-boundary
   edges.
-- **snappyHexMesh, levels reduced to 3–4, layers off:** finished without errors in 27 s, with
-  207,899 cells.
-  - checkMesh finds every patch.
-  - Maximum non-orthogonality is 64.7° and maximum aspect ratio 9.1.
-  - 4 faces have skewness above 4 (maximum 4.46), so checkMesh reports one failed check.
-- **snappyHexMesh, template as shipped (levels 5–6, 5 layers):** refinement gives 1,801,609
-  cells in 166 s, and snapping takes 294 s. Layer addition was still running when this was written.
+- **Parallel route, surface levels reduced to 3–4, layers off:**
+  - decomposePar splits the background mesh into 4 × 18,000 cells.
+  - `mpirun -np 4 snappyHexMesh -parallel -overwrite` finished without errors in 128 s.
+  - `reconstructParMesh -constant` rejoins the mesh: 727,655 cells.
+  - checkMesh: maximum non-orthogonality 65.0° and maximum aspect ratio 8.6. 6 faces have
+    skewness above 4 (maximum 6.02), so checkMesh reports one failed check.
+- **snappyHexMesh, template as shipped (levels 5–6, 5 layers):** finished in 25 minutes on one
+  core: 166 s refining to 1,801,609 cells, 294 s snapping and 1,028 s adding layers. It reports
+  2 illegal faces.
+  - The final mesh has 3,149,611 cells: 2.80 million hexahedra, 309,153 polyhedra and 40,458
+    prisms.
+  - Layers cover the wall at an average of 4.5 of the 5, reaching 91 % of the target thickness.
+  - checkMesh finds every patch and a closed boundary.
+  - Maximum non-orthogonality is 64.9° (average 8.3°) and maximum aspect ratio 42.7.
+  - 2 faces have skewness above 4 (maximum 6.04), so checkMesh again reports one failed check.
+
+Before solving, write the flagged faces with `checkMesh -writeSets vtk` and inspect them in
+ParaView.
 
 ## 4. Gmsh
 
