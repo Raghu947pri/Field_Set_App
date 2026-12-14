@@ -1,0 +1,4 @@
+node_modules/
+out/
+*.log
+tools/preview.bundle.js

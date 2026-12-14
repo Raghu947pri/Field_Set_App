@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Su-57 aero lab</title>
+<meta name="claude:search" content="Interactive 3D engineering model of the Sukhoi Su-57 external shape built from public dimensions, with low-order aerodynamic estimates. You set angle of attack, Mach, altitude and control-surface deflections and inspect surface pressure, streamlines, vortices, shock cones, forces and stability derivatives. It looks like a technical drawing sheet beside a CFD-style viewport, and exports CFD-ready STL, STEP and OpenFOAM geometry.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#ececea,#232322);
+--ink:light-dark(#111111,#f1f1ee);--muted:light-dark(#56564f,#a7a7a0);--line:light-dark(#c6c6c0,#3d3d3a);
+--accent:#ffe600;--vp:light-dark(#e4e4e0,#121312);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);
+--grid:light-dark(#e7e7e7,#303030);--base:light-dark(#c2c2c2,#474747);--warn:#dc3c3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:18px;font-weight:600;margin:0;line-height:1.1;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:13px;flex:1 1 280px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;line-height:1;padding:5px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.pill.pub{background:var(--plane2)}.pill.est{border-style:dashed}.pill.ill{background:transparent;color:var(--muted)}
+.pill.cfd{border-color:var(--warn);color:var(--warn)}
+.vp{position:relative;background:var(--vp);overflow:hidden;min-height:300px}
+.vp canvas{display:block;touch-action:none}
+.hud{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:calc(100% - 336px)}
+.hud .chip{white-space:normal}
+.hud .row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.chip b{font-weight:600}
+.chip.regime{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.note{font-size:12px;color:var(--muted)}
+.tools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.seg{display:inline-flex;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:6px;padding:6px 9px;font-size:13px;cursor:pointer;min-height:32px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:min(300px,calc(100% - 24px));font-size:12px}
+.legend .bar{height:10px;border-radius:3px;margin:5px 0 3px}
+.legend .ticks{display:flex;justify-content:space-between;color:var(--muted)}
+.legend .t{font-weight:600;font-size:12px}
+.probe{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.labels .tag{font-size:11px;line-height:1.2;padding:2px 5px;border-radius:4px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink);border:1px solid var(--line);white-space:nowrap;transform:translateY(-2px)}
+.labels .tag.small{font-size:10px;border:0;background:transparent;color:var(--muted)}
+.labels .tag.axis{font-weight:600}
+.labels .tag.warn{border-color:var(--warn);color:var(--warn)}
+.labels .tag.dim{font-weight:600}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+nav.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.tabs button{flex:1 0 auto;border:0;background:none;padding:12px 5px 10px;font-size:13.5px;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted);min-height:44px}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.panes{overflow-y:auto;flex:1;min-height:0}
+section.pane{padding:12px 16px 28px;display:none}
+section.pane.on{display:block}
+h2{font-size:15px;font-weight:600;margin:18px 0 8px;letter-spacing:-.005em}
+h2:first-child{margin-top:4px}
+h3{font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--muted)}
+.ctl{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.4em;align-items:center;gap:8px;min-height:40px}
+.ctl label{font-size:14px}
+.ctl label small{display:block;color:var(--muted);font-size:11px;line-height:1.1}
+.ctl input[type=number]{width:100%;font-size:15px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:right}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:0}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.check{display:flex;align-items:center;gap:8px;min-height:38px;font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+.check .b{margin-left:auto}
+select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px;max-width:100%}
+button.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:7px;padding:9px 14px;font-size:14px;cursor:pointer;min-height:40px}
+button.ghost{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}
+button.small{min-height:30px;padding:4px 9px;font-size:12px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.badge{font-size:11px;padding:2px 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.model{border-style:dashed}.badge.ill{border-style:dotted}.badge.geo{background:var(--plane2)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.kv div{background:var(--bg);padding:7px 9px}
+.kv span{display:block;font-size:11px;color:var(--muted)}
+.kv b{font-size:17px;font-weight:600}
+.kv.big b{font-size:22px}
+.note{font-size:12px;color:var(--muted);margin:6px 0}
+.warnbox{border:1px solid var(--warn);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:12px}
+.scroll{overflow-x:auto}
+.chart{margin:10px 0 18px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chart-title{font-weight:600;font-size:14px}
+.chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0}
+.chart-legend i,.tip i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.chart-body{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .base{stroke:var(--base);stroke-width:1}
+.chart .ref{stroke:var(--muted);stroke-dasharray:3 3;stroke-width:1}
+.chart .ax{fill:var(--muted);font-size:11px}
+.chart .axt{fill:var(--muted);font-size:12px}
+.chart .lbl{fill:var(--ink);font-size:11px;font-weight:500}
+.chart .mark{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.chart .cross{stroke:var(--muted);stroke-width:1}
+.chart .dot{stroke:var(--bg);stroke-width:2}
+.chart-note{font-size:12px;color:var(--muted);margin:2px 0 0}
+.tip{position:absolute;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap;z-index:2}
+.tip b{font-weight:600}
+.complist{display:flex;flex-direction:column;gap:0}
+.complist .check{min-height:34px}
+.complist button{margin-left:auto}
+.out{font-size:13px;white-space:pre-wrap;background:var(--plane2);border-radius:6px;padding:8px;max-height:220px;overflow:auto}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+ul.src{padding-left:18px;font-size:13px}
+ul.src li{margin:4px 0}
+a{color:var(--s1)}
+.legend-prov{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start;font-size:13px}
+[hidden]{display:none!important}
+.hud,.tools,.legend,.probe{z-index:2}
+.nogl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 15%;color:var(--muted);font-size:15px;line-height:1.5}
+.chip.note{white-space:normal;max-width:min(560px,100%)}
+.chip.busy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend .entry+.entry{margin-top:9px;padding-top:7px;border-top:1px solid var(--line)}
+.ctl.two{grid-template-columns:7.2em minmax(0,1fr)}
+.datarow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.datarow b{font-weight:600;font-size:14px}
+.notes p,.notes li{font-size:14px;max-width:68ch}
+.notes h2{margin-top:22px}
+.notes dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;font-size:14px;margin:8px 0}
+.notes dt{margin:0}.notes dd{margin:0}
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 56vh auto;height:auto}
+ aside{border-left:0;border-top:1px solid var(--line)}
+ .panes{overflow:visible}
+ nav.tabs{position:sticky;top:0;background:var(--bg);z-index:4}
+ header p{display:none}
+}
+@media (max-width:620px){
+ .app{grid-template-rows:auto 62vh auto}
+ .vp{min-height:360px}
+ header{padding:8px 12px;gap:8px}
+ .pills .pill:not(.cfd){display:none}
+ #hudNote{display:none}
+ .hud{left:8px;top:8px;max-width:calc(100% - 16px)}
+ .chip{font-size:12px;padding:3px 7px}
+ .tools{top:auto;bottom:8px;left:8px;right:8px;flex-direction:row;justify-content:flex-end}
+ #projSeg{display:none}
+ .legend{left:8px;bottom:58px;width:min(230px,calc(100% - 16px));padding:6px 8px}
+ .legend .entry:nth-child(n+2){display:none}
+ .legend .bar{height:7px;margin:4px 0 2px}
+}
+@media (max-width:480px){
+ .ctl{grid-template-columns:6.2em minmax(0,1fr) 4.8em}
+ .kv b{font-size:15px}
+ .tools .seg button{padding:5px 7px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Su-57 aero lab</h1>
+  <p>Engineering configuration model from public dimensions, with low-order aerodynamic estimates. Not manufacturer data, not validated CFD.</p>
+  <div class="pills" aria-label="Result provenance">
+    <span class="pill pub" title="Published overall dimensions">Public data</span>
+    <span class="pill est" title="Shape reconstructed from public imagery">Reconstruction</span>
+    <span class="pill est" title="Vortex lattice, source panels, empirical corrections">Model estimate</span>
+    <span class="pill ill" title="Visual aid only">Illustrative</span>
+    <span class="pill cfd" id="cfdPill" title="No validated CFD is included; you can import your own">Validated CFD: none</span>
+  </div>
+</header>
+<main class="vp" id="vp">
+  <div class="hud" id="hud"><div class="row"><span class="chip regime" id="hudRegime">Loading model…</span><span class="chip" id="hudCoef"></span></div><div class="row"><span class="chip note" id="hudNote">Coefficients are model estimates; flow pictures are illustrative. Not validated CFD.</span><span class="chip busy" id="busy" role="status" hidden></span></div></div>
+  <div class="tools">
+    <div class="seg" id="viewSeg" role="group" aria-label="View"></div>
+    <div class="seg" id="projSeg" role="group" aria-label="Projection"></div>
+  </div>
+  <div class="legend" id="legend" hidden></div>
+  <div class="probe" id="probe" hidden></div>
+</main>
+<aside>
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Panels">
+    <button type="button" role="tab" data-tab="flight" aria-selected="true">Flight</button>
+    <button type="button" role="tab" data-tab="controls" aria-selected="false">Controls</button>
+    <button type="button" role="tab" data-tab="layers" aria-selected="false">Layers</button>
+    <button type="button" role="tab" data-tab="inspect" aria-selected="false">Inspect</button>
+    <button type="button" role="tab" data-tab="data" aria-selected="false">Data</button>
+    <button type="button" role="tab" data-tab="export" aria-selected="false">Export</button>
+    <button type="button" role="tab" data-tab="notes" aria-selected="false">Notes</button>
+  </nav>
+  <div class="panes" id="panes">
+    <section class="pane on" id="pane-flight"></section>
+    <section class="pane" id="pane-controls"></section>
+    <section class="pane" id="pane-layers"></section>
+    <section class="pane" id="pane-inspect"></section>
+    <section class="pane" id="pane-data"></section>
+    <section class="pane" id="pane-export"></section>
+    <section class="pane notes" id="pane-notes">
+      <h2>What this model is</h2>
+      <p>An engineering configuration model of the Sukhoi Su-57 external shape, rebuilt from published overall dimensions and public imagery, with low-order aerodynamic estimates computed in your browser. Use it to study the configuration, compare trends and prepare geometry for your own CFD. None of its numbers are Su-57 performance data, and none come from validated CFD.</p>
+      <h2>How results are labelled</h2>
+      <dl>
+        <dt><span class="pill pub">Public data</span></dt><dd>Published overall figures: length 20.1 m, wingspan 14.1 m, height 4.6 m and wing area 78.8 m² (rounded values from the sources below).</dd>
+        <dt><span class="pill est">Reconstruction</span></dt><dd>Everything else about the shape: cross-sections, LERX and LEVCON, sweep and fin cant angles, intakes and nozzles, hinge lines and travel limits. They are fitted to photographs and drawings and can differ from the aircraft by centimetres to decimetres. The fin cant (26°) and the control travel limits are assumptions.</dd>
+        <dt><span class="pill est">Model estimate</span></dt><dd>Coefficients, derivatives, drag build-up and surface distributions from the methods below. Expect roughly ±10–20% in the attached-flow range and larger errors at high α and near Mach 1.</dd>
+        <dt><span class="pill ill">Illustrative</span></dt><dd>Streamlines, slices, vortex tubes, shock cones and the boundary-layer shell. They picture the model’s estimates; they are not resolved flow solutions.</dd>
+        <dt><span class="pill cfd">Validated CFD: none</span></dt><dd>No validated CFD is included. In Export you can load your own surface Cp to compare; the page labels it as your data and does not check it.</dd>
+      </dl>
+      <h2>Methods</h2>
+      <ul>
+        <li><b>Geometry.</b> Parametric lofts of thin modified NACA four-digit sections (5.5% thick at the wing root to 3.5% at the tip) for the wing, LERX, tail and control surfaces; fuselage stations from blended upper and lower curves; superelliptic nacelle and boom sections. Each component is a closed, consistently oriented triangle shell. The single CFD shell is a boolean union made with the Manifold kernel.</li>
+        <li><b>Lift and moments.</b> Vortex-lattice method (702 panels) on the mean surfaces of the wing, LERX, LEVCON, flaps, stabilators and canted fins, with Prandtl–Glauert compressibility up to M 0.85 and Lan’s leading-edge suction.</li>
+        <li><b>Vortex lift.</b> Polhamus leading-edge suction analogy for the LERX and the outer wing, with an empirical vortex-breakdown progression with α and a blend toward flat-plate normal force after stall.</li>
+        <li><b>Bodies.</b> Source-panel method (3,042 panels) on the fuselage, canopy, nacelles, nozzles and booms, with intake mass flow and jet terms and the Munk moment.</li>
+        <li><b>Drag.</b> Component build-up: flat-plate skin friction at the flight Reynolds number with a roughness cut-off, form and interference factors, leakage, nozzle base drag, Korn drag-divergence with Lock’s rise, wave drag from the area-ruling analysis, and lift-dependent drag from the lattice.</li>
+        <li><b>Transonic and supersonic.</b> Lift slope and aerodynamic centre faired between subsonic lattice and supersonic linear theory; equivalent-body perturbation field; surface pressures by local inclination (tangent wedge or cone, Prandtl–Meyer expansion); shock angles from conical-flow theory.</li>
+        <li><b>Boundary layer.</b> Laminar or turbulent flat-plate thickness from the local run length. The separation-risk index combines the model’s separation and breakdown parameters with forebody cross-flow.</li>
+        <li><b>Atmosphere.</b> US Standard Atmosphere 1976 with a temperature offset and Sutherland viscosity.</li>
+      </ul>
+      <h2>Limitations</h2>
+      <ul>
+        <li>No viscous–inviscid coupling, shock–boundary-layer interaction, buffet or unsteady flow.</li>
+        <li>Vortex breakdown and post-stall behaviour are empirical. Above about 30° α, read the results as trends.</li>
+        <li>Between M 0.85 and 1.2 the results are faired between two theories.</li>
+        <li>Intake ramps, bleed and bypass, nozzle vectoring and the flight-control laws are not public and not modelled. The intake is a mass-flow sink.</li>
+        <li>Mass, inertia and centre of gravity are not public. Stability depends on the moment reference you choose.</li>
+        <li>Reynolds-number effects on vortex breakdown and separation are not modelled.</li>
+      </ul>
+      <h2>Preparing the geometry for CFD</h2>
+      <p>Export the clean outer mould line: one watertight shell with no handles, in metres, with intakes faired at the lip or open to the engine face. Re-mesh it in your pre-processor. The package includes an OpenFOAM snappyHexMesh case whose background box reaches 1.5 to 3 aircraft lengths from the model (enlarge it to 10–20 lengths for production runs), a Gmsh far-field template, patch-separated STL for boundary conditions, and the mesh-quality report. A clean-up pass collapses edges shorter than 3 mm and flips needle triangles on flat pairs. About 0.5% of the triangles, along intersection curves, remain slivers. snappyHexMesh snaps its cells to the surface instead of using the triangles. A mesher that keeps the triangulation, as the Gmsh template does, puts poor cells next to the slivers, so optimise the volume mesh or re-mesh the surface.</p>
+      <h2>Sources</h2>
+      <ul class="src">
+        <li>Overall dimensions and wing area: <a href="https://en.wikipedia.org/wiki/Sukhoi_Su-57">Sukhoi Su-57, Wikipedia</a>; <a href="https://migflug.com/afterburner/aircraft/su-57-felon/">Su-57 Felon, MiGFlug</a>; <a href="https://aerocorner.com/aircraft/sukhoi-su-57-felon/">Sukhoi Su-57 Felon, AeroCorner</a>.</li>
+        <li>Configuration analysis: <a href="https://engrxiv.org/preprint/download/7660/12478/10772">engrXiv preprint 7660</a>.</li>
+        <li>Polhamus, E. C., A concept of the vortex lift of sharp-edge delta wings based on a leading-edge-suction analogy, NASA TN D-3767, 1966.</li>
+        <li>Lan, C. E., A quasi-vortex-lattice method in thin wing theory, Journal of Aircraft 11(9), 1974.</li>
+        <li>Hess, J. L. and Smith, A. M. O., Calculation of potential flow about arbitrary bodies, Progress in Aerospace Sciences 8, 1967.</li>
+        <li>Katz, J. and Plotkin, A., Low-Speed Aerodynamics, 2nd edition, Cambridge University Press, 2001.</li>
+        <li>Harris, R. V., An analysis and correlation of aircraft wave drag, NASA TM X-947, 1964.</li>
+        <li>Raymer, D. P., Aircraft Design: A Conceptual Approach, AIAA (drag build-up, form factors).</li>
+        <li>U.S. Standard Atmosphere, 1976 (NOAA, NASA, USAF).</li>
+      </ul>
+      <p class="note">Computation runs in a background thread of this page. Nothing is sent anywhere.</p>
+    </section>
+  </div>
+</aside>
+</div>
+<!--APP-->
+</body>
+</html>

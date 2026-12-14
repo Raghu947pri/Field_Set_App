@@ -1,0 +1,23 @@
+{
+  "name": "su57-aero-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive engineering-grade aerodynamic configuration model of the Su-57 external shape (public-domain-estimate geometry, low-order aero methods, CFD-ready surface export).",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "export": "node cli/export-mesh.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node tools/smoke.cjs",
+    "build:preview": "esbuild src/app/preview.js --bundle --format=esm --outfile=tools/preview.bundle.js"
+  },
+  "dependencies": {
+    "manifold-3d": "3.5.5",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
