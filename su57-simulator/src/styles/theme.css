@@ -1,0 +1,28 @@
+/* Shared design tokens for the workstation UI (all modules use these). */
+:root {
+  color-scheme: dark;
+  --bg-0: #0a0d11;          /* app background */
+  --bg-1: #10151b;          /* panels */
+  --panel: #131a21;
+  --panel-2: #18212a;       /* raised / hover */
+  --line: #24303b;          /* hairlines */
+  --line-2: #33424f;
+  --text: #e3e9ef;
+  --muted: #8d9aa7;
+  --faint: #5d6a76;
+  --accent: #46c2e8;        /* primary data / selection (cyan) */
+  --accent-2: #7d8cf0;      /* secondary series (periwinkle) */
+  --ok: #4fbf7a;            /* normal / within limits */
+  --caution: #e8b33f;       /* aviation caution (amber) */
+  --warning: #ec5b4f;       /* aviation warning (red) */
+  --hud: #6fe39a;           /* HUD symbology green */
+  --series-1: #46c2e8;
+  --series-2: #e8b33f;
+  --series-3: #b48cf2;
+  --series-4: #4fbf7a;
+  --series-5: #ec5b4f;
+  --series-6: #f08bb8;
+  --font-ui: "IBM Plex Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --radius: 6px;
+}

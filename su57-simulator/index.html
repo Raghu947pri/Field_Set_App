@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Su-57 flight dynamics simulator</title>
+    <meta
+      name="claude:search"
+      content="Interactive 3-D aerospace flight simulator and engineering workstation for a Sukhoi Su-57-type fighter: six-degree-of-freedom flight dynamics, aerodynamic and engine models, ISA atmosphere with wind and turbulence, cockpit instruments, airflow and pressure visualisation, repeatable flight-test scenarios, telemetry plots and CSV export. Dark technical dashboard with a 3-D viewport, glass-cockpit instruments and engineering charts. Similar to a flight-test analysis station or research flight simulator."
+    />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="boot" class="boot">
+      <div class="boot__title">Su-57 flight dynamics simulator</div>
+      <div class="boot__msg" id="boot-msg">Loading the simulation modules…</div>
+    </div>
+    <div id="app" class="app" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand__name">SU-57</span>
+          <span class="brand__sub">Flight dynamics research simulator</span>
+        </div>
+        <nav class="ws-tabs" role="tablist" aria-label="Workspaces">
+          <button type="button" role="tab" id="tab-flight" aria-selected="true" data-ws="flight">Flight</button>
+          <button type="button" role="tab" id="tab-aero" aria-selected="false" data-ws="aero">Aero analysis</button>
+          <button type="button" role="tab" id="tab-data" aria-selected="false" data-ws="data">Data analysis</button>
+          <button type="button" role="tab" id="tab-validation" aria-selected="false" data-ws="validation">Validation</button>
+          <button type="button" role="tab" id="tab-docs" aria-selected="false" data-ws="docs">Model docs</button>
+        </nav>
+        <div class="simstatus">
+          <button type="button" class="btn btn--primary" id="btn-run" title="Start / pause (P)">Start</button>
+          <button type="button" class="btn" id="btn-reset" title="Reset scenario (`)">Reset</button>
+          <button type="button" class="btn" id="btn-rec" title="Start / stop recording (L)"><span class="recdot"></span>Record</button>
+          <span class="status-readout" id="st-time">t 00:00:00.0</span>
+          <span class="status-readout" id="st-mode">CAS</span>
+          <button type="button" class="btn" id="btn-controls" title="Control configuration">Controls</button>
+        </div>
+      </header>
+
+      <main class="workspaces">
+        <section class="ws ws--flight" id="ws-flight" role="tabpanel" aria-labelledby="tab-flight">
+          <aside class="sidebar" id="sidebar" aria-label="Simulation set-up"></aside>
+          <div class="viewport" id="viewport">
+            <canvas id="gl" class="gl" aria-label="3-D view of the aircraft"></canvas>
+            <canvas id="hud" class="hud-canvas"></canvas>
+            <div class="vp-top">
+              <div class="seg" id="cam-seg" role="group" aria-label="Camera"></div>
+              <div class="seg" id="viz-seg" role="group" aria-label="View mode"></div>
+            </div>
+            <div class="vp-tools">
+              <div class="seg" id="render-seg" role="group" aria-label="Rendering"></div>
+            </div>
+            <div class="vp-legend" id="viz-legend" hidden></div>
+            <div class="vp-phase" id="vp-phase" hidden></div>
+            <div class="vp-banner" id="vp-banner" hidden></div>
+            <div class="vp-inspector" id="inspector" hidden></div>
+            <div class="vp-section" id="section-chart" hidden></div>
+            <div class="vp-hint" id="vp-hint"></div>
+          </div>
+          <aside class="telemetry" id="telemetry" aria-label="Live telemetry"></aside>
+          <footer class="instrument-strip" id="instruments" aria-label="Flight instruments"></footer>
+        </section>
+        <section class="ws ws--aero" id="ws-aero" role="tabpanel" aria-labelledby="tab-aero" hidden></section>
+        <section class="ws ws--data" id="ws-data" role="tabpanel" aria-labelledby="tab-data" hidden></section>
+        <section class="ws ws--validation" id="ws-validation" role="tabpanel" aria-labelledby="tab-validation" hidden></section>
+        <section class="ws ws--docs" id="ws-docs" role="tabpanel" aria-labelledby="tab-docs" hidden></section>
+      </main>
+    </div>
+    <dialog id="controls-dialog" class="dialog" aria-labelledby="controls-title"></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
