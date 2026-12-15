@@ -66,6 +66,7 @@ class KPITracker:
             self.t_window_start = now
             self.starts = Window()
             self.fab_outs = Window()
+            self.fab_outs_3d = Window(3 * DAY)
             self.moves = Window()
             self.units_shipped = Window()
             self.wafers_shipped = Window()
@@ -92,6 +93,7 @@ class KPITracker:
 
     def on_fab_out(self, now: float, lot: Any, ct_days: float, x_factor: float) -> None:
         self.fab_outs.add(now, lot.wafers)
+        self.fab_outs_3d.add(now, lot.wafers)
         self.cum["wafers_fab_out"] += lot.wafers
         if not lot.initial:
             self.cycle_times.append((now, ct_days, x_factor))
@@ -183,7 +185,8 @@ class KPITracker:
         ct_days = sum(cts) / len(cts) if cts else None
         xf = sum(xfs) / len(xfs) if xfs else None
         masks = len(m.route.mask_layers)
-        th_lots_day = fab_outs_rate / m.wafers_per_lot
+        # Little's law uses a 3-day throughput window to damp batch-driven daily fluctuations
+        th_lots_day = self.fab_outs_3d.value(now) / min(3.0, elapsed_days) / m.wafers_per_lot
         gross = sum(g for g, _, _ in self.probe_results)
         good = sum(gd for _, gd, _ in self.probe_results)
         d0s = [d for _, _, d in self.probe_results]

@@ -57,9 +57,7 @@ def test_every_real_parameter_cites_a_reference(master):
     real = [(path, p) for path, p in reg if p.provenance == Provenance.REAL]
     assert real
     for path, p in real:
-        if p.source is None:
-            # REAL values without an explicit source must sit inside an object that cites one
-            continue
+        assert p.source is not None, f"{path} is REAL but cites no reference"
         assert p.source in known, f"{path} cites unknown reference {p.source}"
 
 

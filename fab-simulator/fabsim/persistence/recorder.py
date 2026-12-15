@@ -9,6 +9,7 @@ dropped and counted). Requires ``psycopg`` (``pip install psycopg[binary]``).
 from __future__ import annotations
 
 import logging
+import os
 import queue
 import threading
 from datetime import timedelta
@@ -17,7 +18,7 @@ from typing import Any
 
 log = logging.getLogger("fabsim.recorder")
 
-SCHEMA_SQL = Path(__file__).resolve().parents[2] / "db" / "schema.sql"
+SCHEMA_SQL = Path(os.environ.get("FABSIM_SCHEMA_SQL", Path(__file__).resolve().parents[2] / "db" / "schema.sql"))
 
 INSERTS = {
     "kpi": ("INSERT INTO fab.kpi_sample (run_id, sim_time, sim_ts, wip_lots, fab_outs_per_day, moves_per_day, cycle_time_days,"

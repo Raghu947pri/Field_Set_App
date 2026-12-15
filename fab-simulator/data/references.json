@@ -193,6 +193,14 @@
       "used_for": "Implant charge counting, Arrhenius terms, cooling-tower evaporation, air-side heat balance.",
       "urls": [],
       "checked": false
+    },
+    {
+      "id": "EXCIMER_LASERS",
+      "citation": "Excimer laser emission wavelengths used in optical lithography: KrF 248 nm, ArF 193 nm (standard laser physics; e.g. ASML lithography principles pages and lithography textbooks).",
+      "used_for": "KrF scanner wavelength 248 nm.",
+      "urls": ["https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors"],
+      "checked": false,
+      "note": "Well-established physical value; the linked page was not verified to state 248 nm explicitly."
     }
   ]
 }

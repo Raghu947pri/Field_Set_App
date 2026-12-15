@@ -422,7 +422,7 @@
         "scanner_wph": [220, "wafers/h", "E"],
         "lot_overhead_s": [180, "s", "E"],
         "pipeline_latency_s": [600, "s", "E"],
-        "wavelength_nm": [248, "nm", "R"],
+        "wavelength_nm": [248, "nm", "R", "EXCIMER_LASERS"],
         "na": [0.8, "-", "E"],
         "k1": [0.55, "-", "E"],
         "k2": [0.5, "-", "E"],

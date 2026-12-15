@@ -24,6 +24,7 @@ interface ToolRef {
   type: EquipmentType;
   body: number;
   light: number;
+  scanner: number; // instance index in the scanner-module mesh (litho cells), -1 otherwise
   ports: THREE.Vector3[];
 }
 
@@ -40,6 +41,7 @@ export class FabView {
   readonly toolIds: string[] = [];
   private bodyMesh!: THREE.InstancedMesh;
   private lightMesh!: THREE.InstancedMesh;
+  private scannerMesh: THREE.InstancedMesh | null = null;
   private foupMesh!: THREE.InstancedMesh;
   private zoneFloors = new Map<string, THREE.Mesh>();
   private zoneLabels: CSS2DObject[] = [];
@@ -134,6 +136,7 @@ export class FabView {
         ports.push(toWorld(p.x + dir * (p.sx / 2 + 0.25), py, p.z + 1.12));
       }
       // shape-specific accents
+      let scanner = -1;
       if (et.shape === 'cluster') {
         const nCh = Math.max(2, et.chambers || 4);
         for (let c = 0; c < nCh; c++) {
@@ -142,26 +145,30 @@ export class FabView {
           add(2, p.x - dir * (Math.cos(a) * r * 0.6), p.y + Math.sin(a) * r * 1.2, p.z + p.h + 0.8, 1, 1, 1);
         }
       } else if (et.shape === 'litho') {
+        scanner = partsSpec[3].mats.length;
         add(3, p.x - dir * p.sx * 0.1, p.y - p.sy * 0.18, p.z + p.h / 2, p.sx * 0.78, p.sy * 0.58, p.h);
       } else if (et.shape === 'cmp') {
         for (let c = 0; c < 3; c++) add(4, p.x - dir * 0.8, p.y + (c - 1) * Math.min(2.6, p.sy / 3.2), p.z + p.h + 0.13, 1, 1, 1);
       } else if (et.shape === 'implanter') {
         add(5, p.x - dir * p.sx * 0.12, p.y, p.z + p.h + 0.45, 1, p.sy * 0.7, 1, horizontalY);
       }
-      const ref: ToolRef = { placement: p, type: et, body: i, light: i, ports };
+      const ref: ToolRef = { placement: p, type: et, body: i, light: i, scanner, ports };
       this.tools.set(p.id, ref);
       this.toolIds.push(p.id);
     });
     this.bodyMesh.instanceMatrix.needsUpdate = true;
     this.lightMesh.instanceMatrix.needsUpdate = true;
     this.group.add(this.bodyMesh, this.lightMesh);
-    for (const part of partsSpec) {
-      if (!part.mats.length) continue;
-      const mesh = new THREE.InstancedMesh(part.geo, new THREE.MeshStandardMaterial({ color: part.color, roughness: 0.5, metalness: 0.2 }), part.mats.length);
+    partsSpec.forEach((part, idx) => {
+      if (!part.mats.length) return;
+      // the scanner module uses white base colour + per-instance colour so it can show E10 state
+      const color = idx === 3 ? '#ffffff' : part.color;
+      const mesh = new THREE.InstancedMesh(part.geo, new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.2 }), part.mats.length);
       part.mats.forEach((m, i) => mesh.setMatrixAt(i, m));
       mesh.castShadow = true;
+      if (idx === 3) this.scannerMesh = mesh;
       this.group.add(mesh);
-    }
+    });
     this.foupMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 0.34, 0.38), new THREE.MeshStandardMaterial({ color: '#ff7043', roughness: 0.4 }), this.maxFoups);
     this.foupMesh.count = 0;
     this.group.add(this.foupMesh);
@@ -212,14 +219,20 @@ export class FabView {
   /** Colour tool bodies and status lights for the current visualisation mode. */
   applyToolColors(states: Map<string, E10State>): void {
     const c = new THREE.Color();
+    const scannerDefault = new THREE.Color(this.vizMode === 'technical' ? '#b8c2cc' : '#eceff1');
     for (const [id, ref] of this.tools) {
       const st = states.get(id) ?? 'SBY';
       if (this.vizMode === 'engineering') c.set(E10_COLORS[st]);
       else if (this.vizMode === 'technical') c.set('#b8c2cc');
       else c.set(CATEGORY_TOOL_COLORS[ref.type.category] ?? '#dddddd');
       this.bodyMesh.setColorAt(ref.body, c);
+      if (this.scannerMesh && ref.scanner >= 0) {
+        const sc = this.vizMode === 'engineering' ? c : scannerDefault;
+        this.scannerMesh.setColorAt(ref.scanner, sc);
+      }
       this.lightMesh.setColorAt(ref.light, c.set(E10_COLORS[st]));
     }
+    if (this.scannerMesh?.instanceColor) this.scannerMesh.instanceColor.needsUpdate = true;
     if (this.bodyMesh.instanceColor) this.bodyMesh.instanceColor.needsUpdate = true;
     if (this.lightMesh.instanceColor) this.lightMesh.instanceColor.needsUpdate = true;
   }
