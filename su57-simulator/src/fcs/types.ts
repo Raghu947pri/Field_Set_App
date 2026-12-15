@@ -80,6 +80,10 @@ export interface FcsSensors {
   phi: number;
   psi: number;
   gamma: number;
+  /** Unit gravity vector in body axes: (−sinθ, cosθ·sinφ, cosθ·cosφ) — singularity-free attitude info. */
+  gravX: number;
+  gravY: number;
+  gravZ: number;
   alt: number;
   verticalSpeed: number;
   weightOnWheels: boolean;

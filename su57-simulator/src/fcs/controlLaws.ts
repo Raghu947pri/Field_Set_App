@@ -272,11 +272,16 @@ export class FlightControlSystem {
     const g = c.gains;
     const dt = s.dt;
     const { p, q, r } = s;
-    const phiC = clamp(s.phi, -80 * D2R, 80 * D2R);
-    const cth = Math.cos(s.theta);
+    // Turn compensation uses the body-axis gravity components (cosθ·sinφ, cosθ·cosφ) instead of
+    // Euler angles, so it stays well behaved through vertical and inverted attitudes.
+    // Level-turn pitch rate (g/V)·cosθ·sinφ·tanφ = (g/V)·gy²/gz, bounded at ≈75° bank (n ≤ 3.9).
+    const gy = s.gravY;
+    const gz = Math.max(s.gravZ, 0.26);
 
     // ── Pitch command.
-    const qBank = (G0 / V) * Math.tan(phiC) * Math.sin(phiC) * cth;
+    // Faded out smoothly towards inverted flight (no automatic pull towards the ground, and no
+    // discontinuity that would make the response depend on the time step).
+    const qBank = (((G0 / V) * gy * gy) / gz) * smoothstep(-0.1, 0.26, s.gravZ);
     // Powered-approach (gear down) gains: pitch-rate authority reduced to 12°/s.
     const qRateMax = inp.gearDown ? Math.min(c.pitchRateMax, 12 * D2R) : c.pitchRateMax;
     const qUp = Math.min(qRateMax, Math.max(0.05, ((c.gMax - 1) * G0) / V));
@@ -333,7 +338,7 @@ export class FlightControlSystem {
 
     // ── Yaw command.
     const betaCmd = -inp.pedals * 8 * D2R;
-    const rCoord = (G0 / V) * Math.sin(phiC) * cth;
+    const rCoord = (G0 / V) * gy;
     const rCmd = rCoord + p * Math.tan(clamp(s.alpha, -20 * D2R, 45 * D2R)) + g.kbeta * (s.beta - betaCmd);
     this.rCmd = rCmd;
 

@@ -120,7 +120,7 @@ export class Sidebar {
     );
     const rec = checkbox('Record automatically from scenario start', this.app.autoRecord, (v) => (this.app.autoRecord = v));
     const status = h('div', { class: 'kv' });
-    this.refreshers.push(() => {
+    const updateStatus = () => {
       clear(status);
       const a = this.app;
       const pairs: [string, string][] = [
@@ -130,6 +130,11 @@ export class Sidebar {
         ['Trim', a.sim.lastTrim ? (a.sim.lastTrim.converged ? `α ${fmt(a.sim.lastTrim.alpha / D2R, 2)}°, δe ${fmt(a.sim.lastTrim.de / D2R, 2)}°` : 'not converged') : '— (ground start)'],
       ];
       for (const [k, v] of pairs) status.append(h('span', { text: k }), h('span', { text: v }));
+    };
+    this.refreshers.push(updateStatus);
+    // Live while the scenario tab is visible (recorder sample count, run mode changes).
+    this.app.onFrame(() => {
+      if (this.tab === 'scenario') updateStatus();
     });
     p.append(
       h('div', { class: 'group' }, h('h4', { text: 'Flight-test scenarios' }), list),

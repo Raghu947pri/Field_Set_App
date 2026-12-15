@@ -18,7 +18,7 @@ plots and CSV export.
 cd su57-simulator
 npm install
 npm run dev        # development server (http://127.0.0.1:5173)
-npm test           # 61 unit / validation tests (Vitest)
+npm test           # 72 unit, validation and flight-test scenario tests (Vitest)
 npm run build      # production build in dist/ (static files, any web host)
 ```
 

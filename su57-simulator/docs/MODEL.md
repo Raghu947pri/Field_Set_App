@@ -152,7 +152,9 @@ F_dry = F_wet,SLS · α_dry · (N/100)^m,   F_AB = F_wet,SLS (α_wet − α_dry)
   q̇_des = kq e + kqi ∫e, M_req = Iyy q̇_des + (Ixx − Izz) p r + Ixz (p² − r²), minus an onboard
   model of the bare-airframe moment; g limiter (+9/−3 g), AoA limiter (26°, or 70° in high-α
   research mode with the stick fully aft), turn compensation, stability-axis roll coordination and
-  sideslip suppression. Control moments go to the aerodynamic surfaces first and to thrust
+  sideslip suppression. Turn compensation is computed from the body-axis gravity vector
+  (q = (g/V)·g_y²/g_z, r = (g/V)·g_y) rather than Euler angles, so it remains well defined
+  through vertical attitudes, and it fades smoothly to zero towards inverted flight. Control moments go to the aerodynamic surfaces first and to thrust
   vectoring for the remainder. Bounded integrators with anti-windup.
 * Ground law (rotation-rate damping, tail-strike protection) on the runway; powered-approach
   pitch-rate limit with the gear down; schedules for leading-edge flaps, LEVCONs and high-lift

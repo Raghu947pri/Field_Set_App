@@ -333,6 +333,10 @@ export class Simulation {
       phi: e.phi,
       psi: e.psi,
       gamma: V > 1 ? Math.asin(clamp(-vNED.z / V, -1, 1)) : 0,
+      ...(() => {
+        const gb = qRotateInv(s.q, { x: 0, y: 0, z: 1 });
+        return { gravX: gb.x, gravY: gb.y, gravZ: gb.z };
+      })(),
       alt: -s.pos.z,
       verticalSpeed: -vNED.z,
       weightOnWheels: this.weightOnWheels(),
