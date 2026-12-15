@@ -1471,6 +1471,7 @@ dependencies = [
  "orbital-simulation",
  "proptest",
  "serde",
+ "serde_json",
  "thiserror",
 ]
 
