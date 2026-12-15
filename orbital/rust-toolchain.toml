@@ -1,0 +1,4 @@
+# ORBITAL builds on stable Rust. Exact dependency versions are pinned by Cargo.lock.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

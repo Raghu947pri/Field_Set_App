@@ -1,0 +1,32 @@
+[package]
+name = "orbital-benchmarks"
+description = "Criterion benchmarks for critical ORBITAL calculations"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+
+
+[dev-dependencies]
+criterion.workspace = true
+orbital-mechanics.workspace = true
+orbital-propulsion.workspace = true
+orbital-simulation.workspace = true
+
+[lib]
+path = "src/lib.rs"
+bench = false
+
+[[bench]]
+name = "orbital_mechanics"
+harness = false
+
+[[bench]]
+name = "propulsion"
+harness = false

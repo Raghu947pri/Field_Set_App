@@ -1,0 +1,30 @@
+[package]
+name = "orbital-e2e"
+description = "End-to-end tests exercising ORBITAL workflows through the HTTP interface against PostgreSQL"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+
+
+[dev-dependencies]
+orbital-core.workspace = true
+orbital-store.workspace = true
+orbital-server.workspace = true
+orbital-security.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+http-body-util.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+sqlx.workspace = true
+
+[lib]
+path = "src/lib.rs"

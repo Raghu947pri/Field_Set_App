@@ -1,0 +1,30 @@
+[package]
+name = "orbital-security"
+description = "Authentication and authorisation primitives: Argon2id passwords, TOTP MFA, session tokens, RBAC, secret encryption"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+orbital-core.workspace = true
+orbital-organisation.workspace = true
+orbital-governance.workspace = true
+serde.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+argon2.workspace = true
+hmac.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+chacha20poly1305.workspace = true
+getrandom.workspace = true
+base64.workspace = true
+subtle.workspace = true
+
+[dev-dependencies]
+

@@ -1,0 +1,87 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/security",
+    "crates/organisation",
+    "crates/governance",
+    "crates/executive_management",
+    "crates/approvals",
+    "crates/finance",
+    "crates/programmes",
+    "crates/store",
+    "crates/simulation",
+    "crates/orbital_mechanics",
+    "crates/propulsion",
+    "apps/orbital-server",
+    "apps/orbital-admin",
+    "tests",
+    "benchmarks",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+authors = ["ORBITAL Platform Engineering"]
+description = "ORBITAL: a fictional, Rust-first virtual national space agency and aerospace organisation platform"
+
+[workspace.dependencies]
+# Internal crates
+orbital-core = { path = "crates/core" }
+orbital-security = { path = "crates/security" }
+orbital-organisation = { path = "crates/organisation" }
+orbital-governance = { path = "crates/governance" }
+orbital-executive = { path = "crates/executive_management" }
+orbital-approvals = { path = "crates/approvals" }
+orbital-finance = { path = "crates/finance" }
+orbital-programmes = { path = "crates/programmes" }
+orbital-store = { path = "crates/store" }
+orbital-simulation = { path = "crates/simulation" }
+orbital-mechanics = { path = "crates/orbital_mechanics" }
+orbital-propulsion = { path = "crates/propulsion" }
+orbital-server = { path = "apps/orbital-server" }
+
+# External crates (evaluated and kept deliberately small; see documentation/adr)
+axum = "0.8.9"
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "net", "signal", "time", "sync"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["trace"] }
+http-body-util = "0.1.5"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "macros", "migrate", "json", "uuid", "chrono", "derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+uuid = { version = "1.29", features = ["v4", "v5", "v7", "serde"] }
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "serde", "std"] }
+thiserror = "2.0.21"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "fmt"] }
+maud = { version = "0.28", features = ["axum"] }
+argon2 = "0.6"
+hmac = "0.13"
+sha1 = "0.11"
+sha2 = "0.11"
+chacha20poly1305 = "0.11"
+getrandom = "0.4"
+base64 = "0.23"
+subtle = "2.6"
+nalgebra = "0.35"
+proptest = "1.12"
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Optimise third-party dependencies even in debug builds so that argon2 password
+# hashing and nalgebra numerics keep the test suite fast; workspace crates stay
+# at opt-level 0 for quick incremental builds.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
