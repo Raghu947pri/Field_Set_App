@@ -130,6 +130,7 @@ export class World {
 
   /** First-person walking at eye height above the given floor elevation (plan z). */
   startWalk(x: number, y: number, floorZ: number, headingDeg = 0): void {
+    this.tween = null; // a fly-to still in progress would drag the camera away
     this.viewMode = 'walk';
     this.controls.enabled = false;
     this.walkFloorY = floorZ + 1.7;

@@ -259,13 +259,145 @@ export interface CleanroomZoneState {
   temperature_c: number;
   supply_air_c: number;
   rh_pct: number;
-  dp_pa: number;
+  dp_pa: number | null;
+  space: string | null;
   people: number;
   ffu_count: number;
+  ffu_failed: number;
   recirc_m3_s: number;
   face_velocity_mps: number;
+  design_velocity_mps: number;
+  room_downflow_mps: number;
+  ffu_coverage: number;
   filter: string;
+  heat_to_air_kw: number;
+  ffu_power_kw: number;
+  ffu_power_w_each: number;
+  fan_dp_pa: number;
+  dp_breakdown_pa: Record<string, number>;
+  ach: number;
+  recovery_100_s: number | null;
+  floor_open_area: number | null;
   status: string;
+}
+
+export interface SpaceState {
+  id: string;
+  name: string;
+  p_pa: number;
+  target_pa: number;
+  alarm_below_pa: number;
+  rank: number;
+  supply_m3s: number;
+  exhaust_m3s: number;
+  doors_open: string[];
+  status: 'OK' | 'LOW' | 'NEGATIVE';
+}
+
+export interface LinkState {
+  id: string;
+  a: string;
+  b: string;
+  q_m3s: number;
+  dp_pa: number;
+  state: 'closed' | 'open' | 'held' | 'fixed';
+  status: 'OK' | 'LOW' | 'REVERSED';
+}
+
+export interface HumidityDomain {
+  w_kg_kg: number;
+  w_supply_kg_kg: number;
+  rh_at_setpoint_pct: number;
+  dew_point_c: number;
+  latent_gain_kg_h: number;
+  people: number;
+  oa_m3s: number;
+}
+
+export interface CertificationSummary {
+  zone: string;
+  name: string;
+  t: number;
+  datetime: string;
+  state: 'operational' | 'at_rest';
+  iso_class: number;
+  area_m2: number;
+  locations_required: number;
+  locations_sampled: number;
+  sizes_um: number[];
+  class_limits_m3: Record<string, number>;
+  min_sample_l: number;
+  sample_volume_l: number;
+  sample_time_s: number;
+  test_duration_h: number;
+  max_conc_m3: Record<string, number>;
+  mean_conc_m3: Record<string, number>;
+  failed_locations: number;
+  pass: boolean;
+  achieved_class: number;
+  method: string;
+}
+
+export interface CertificationResult extends CertificationSummary {
+  locations: { n: number; x: number; y: number; counts: Record<string, number>; conc_m3: Record<string, number>; pass: boolean }[];
+}
+
+export interface CleanroomScenario {
+  action: string;
+  target: string;
+  until: number;
+  supply_fraction?: number;
+  ffus?: number;
+  particles_per_s?: number;
+}
+
+export interface CleanroomSystemState {
+  t: number;
+  air_path: {
+    q_fab_m3s: number; q_fab_design_m3s: number; coil_face_area_m2: number; coil_face_velocity_mps: number;
+    return_dp_pa: Record<string, number>; ffu_total: number; ffu_failed: number; ffu_power_kw: number;
+    dcc_load_kw: number; dcc_chw_m3h: number; dcc_modules: number;
+  };
+  spaces: SpaceState[];
+  links: LinkState[];
+  network: { iterations: number; residual_m3s: number };
+  humidity: Record<string, HumidityDomain>;
+  outdoor: { daily_mean_c: number; w_kg_kg: number; dew_point_c: number };
+  personnel: { day_shift: boolean; gowning_in_progress: number; buildings: Record<string, { headcount: number; passes_per_h: number }> };
+  traffic_per_h: Record<string, number>;
+  mau: { supply_m3s: number; exhaust_m3s: number; dehumidification_kw: number; humidification_kw: number };
+  certifications: Record<string, CertificationSummary>;
+  scenarios: CleanroomScenario[];
+}
+
+/** [kind, x, y, z, sx, sy, h, ref] - plan centre, base elevation, size along x / y, height. */
+export type ArchBox = [string, number, number, number, number, number, number, string | null];
+
+export interface CleanroomArchitecture {
+  version: number;
+  ffu_module_m: number;
+  /** [zone, x, y0, y1, ceiling z, module count] */
+  ffu_strips: [string, number, number, number, number, number][];
+  ffu_by_zone: Record<string, number>;
+  chases: { id: string; name: string; rect: [number, number, number, number]; z0: number; z1: number; side: 'N' | 'S'; face_area_m2: number; dcc_modules: number }[];
+  dcc: ArchBox[];
+  plenum: { rect: [number, number, number, number]; z0: number; z1: number };
+  levels: { id: string; name: string; z0: number; z1: number }[];
+  columns: [number, number][];
+  column_size_m: number;
+  subfab_boxes: ArchBox[];
+  mains: { id: string; service: string; kind: 'pipe' | 'duct'; size: number[]; points: [number, number, number][] }[];
+  sensors: { id: string; kind: 'particle_counter' | 'dp_transmitter'; zone: string; x: number; y: number; z: number }[];
+  spaces: { id: string; name: string; building: string | null; rect: [number, number, number, number]; floor_z: number; target_pa: number; rank: number; label_xy: [number, number] }[];
+  doors: { id: string; kind: string; a: string; b: string; xy: [number, number] }[];
+  design_loads: Record<string, number>;
+  zones: { id: string; name: string; building: string; iso_class: number; filter: string; filter_efficiency: number; area_m2: number;
+    height_m: number; floor_z: number; ffu_count: number; design_velocity_mps: number; q_ffu_design_m3s: number; fan_shutoff_pa: number | null;
+    fan_free_delivery_m3s: number | null; floor_open_area: number | null; space: string | null }[];
+  return_design: { q_fab_m3s: number; coil_face_area_m2: number; coil_face_velocity_mps: number; subfab_dp_pa: number; chase_dp_pa: number; coil_dp_pa: number };
+  network_design: { id: string; target_pa: number; supply_m3s: number; exhaust_m3s: number }[];
+  door_traffic_design_per_h: Record<string, number>;
+  commands: string[];
 }
 
 export interface Facility {
@@ -274,9 +406,12 @@ export interface Facility {
   electrical: { total_mw: number; tools_mw: number; facility_mw: number; office_mw: number; breakdown_kw: Record<string, number>;
     apparent_mva: number; transformer_loading: number; n_minus_1_ok: boolean };
   cooling: { load_mw: number; chillers_running: number; chillers_total: number; chiller_power_kw: number; cop: number; redundancy_ok: boolean;
+    oa_cooling_mw: number; oa_heating_mw: number; dehumidification_mw: number; humidification_mw: number; dry_coil_mw: number;
     tower: Record<string, number> };
-  hvac: { outdoor_air_m3_s: number; exhaust_m3_s: number; ffu_total: number; ffu_power_kw: number };
+  hvac: { outdoor_air_m3_s: number; exhaust_m3_s: number; ffu_total: number; ffu_failed: number; ffu_power_kw: number;
+    dehumidification_kw: number; humidification_kw: number };
   cleanroom: CleanroomZoneState[];
+  cleanroom_system: CleanroomSystemState;
   upw: { production_m3h: number; capacity_m3h: number; load_fraction: number; resistivity_mohm_cm: number; toc_ppb: number; feed_m3h: number };
   water: { city_water_m3h: number; city_water_m3_per_day: number; reclaim_m3h: number; wastewater_m3h: number; cooling_tower_makeup_m3h: number; recycle_rate: number };
   gases: { n2_nm3h: number; asu_capacity_nm3h: number; asu_load: number };

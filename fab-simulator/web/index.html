@@ -21,7 +21,15 @@
       </select>
       <button id="t-cutaway" title="Remove roofs and ghost the walls of production buildings">Cutaway</button>
       <button id="t-labels" title="Building, zone and equipment labels">Labels</button>
-      <button id="t-airflow" title="Cleanroom airflow (schematic)">Airflow</button>
+      <button id="t-airflow" title="Cleanroom airflow: FFU down-flow, waffle slab, sub-fab, return chases with dry coils, plenum (schematic)">Airflow</button>
+      <select id="fablevel" title="Fab 1 level">
+        <option value="cleanroom">Cleanroom level</option>
+        <option value="subfab">Sub-fab level</option>
+        <option value="section">Section cut</option>
+      </select>
+      <input id="section-y" type="range" min="432" max="628" step="2" value="560" title="Section plane position (north-south)" hidden />
+      <button id="t-layers" title="Cleanroom architecture layers and colour legend">Layers ▾</button>
+      <div id="layers-pop" class="pop" hidden></div>
       <span class="sep"></span>
       <button id="v-overview">Overview</button>
       <button id="v-top">Top view</button>

@@ -26,3 +26,16 @@ export function boxFromRect(rect: [number, number, number, number], z0: number, 
   mesh.position.copy(toWorld((x0 + x1) / 2, (y0 + y1) / 2, z0 + h / 2));
   return mesh;
 }
+
+/** Set (or clear) local clipping planes on every material below ``root`` (section views). */
+export function applyClipping(root: THREE.Object3D, planes: THREE.Plane[] | null): void {
+  root.traverse((o) => {
+    const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+    if (!m) return;
+    for (const mat of Array.isArray(m) ? m : [m]) {
+      if (mat.clippingPlanes === planes) continue;
+      mat.clippingPlanes = planes;
+      mat.needsUpdate = true;
+    }
+  });
+}

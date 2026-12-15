@@ -1,7 +1,7 @@
 {
   "name": "fabsim-web",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Web 3D client and control centre for the VF-1 semiconductor fab digital twin",
   "type": "module",
   "scripts": {

@@ -1,7 +1,9 @@
 // Mode panels: Exploration, Manufacturing, Engineering, Factory Operations, Digital Twin.
 import { api } from '../api';
 import type { TelemetryStore } from '../telemetry';
-import type { E10State, EquipmentType, GroupRow, Layout, LotDetail, Meta, ProcessDescription, ToolDetail } from '../types';
+import type { CertificationResult, CleanroomArchitecture, E10State, EquipmentType, Facility, GroupRow, Layout, LotDetail, Meta,
+  ProcessDescription, ToolDetail } from '../types';
+import type { FabLevel } from '../scene/cleanroom';
 import { E10_COLORS, E10_LABELS } from '../scene/fab';
 import { CATEGORY_COLORS } from '../scene/campus';
 import { LineChart } from './charts';
@@ -15,6 +17,8 @@ export interface AppApi {
   layout: Layout;
   process: ProcessDescription;
   types: Map<string, EquipmentType>;
+  arch: CleanroomArchitecture;
+  fabLevel: FabLevel;
   selectedTool: string | null;
   followedLot: string | null;
   selectTool(id: string | null, fly?: boolean): void;
@@ -23,7 +27,28 @@ export interface AppApi {
   enterCleanroom(): void;
   overview(): void;
   toast(msg: string): void;
+  setFabLevel(level: FabLevel, fly?: boolean): void;
+  showCertification(res: CertificationResult): void;
+  focusZone(zoneId: string): void;
 }
+
+type EngTab = 'equipment' | 'cleanroom' | 'utilities';
+
+const DP_COLORS: Record<string, string> = {
+  filter: '#4fc3f7', amc_filter: '#ba68c8', raised_floor: '#81c784', waffle_slab: '#aed581', subfab: '#ffd54f',
+  return_chase: '#ffb74d', dry_coil: '#ff8a65', return_and_coil: '#ff8a65',
+};
+const SPACE_CHAINS: [string, string[]][] = [
+  ['Personnel', ['OUT', 'LOBBY', 'PRE', 'GOWN', 'SHOWER', 'BALLROOM', 'LITHO']],
+  ['Material', ['OUT', 'DOCK', 'MATAL', 'BALLROOM']],
+  ['AMHS / back-end', ['BALLROOM', 'BRIDGE', 'TEST_CR', 'AP_ASSY', 'AP_FT', 'OUT']],
+];
+const SCENARIOS: Record<string, { label: string; value: string; hint: string }> = {
+  hold_door: { label: 'Hold a door open', value: '', hint: 'door held open; FMS door-ajar alarm, pressure collapse across it' },
+  mau_trip: { label: 'Make-up air unit trip', value: '0.5', hint: 'value = remaining make-up air fraction (0-0.99)' },
+  ffu_fail: { label: 'FFU outage', value: '0.2', hint: 'value = share of the zone FFUs switched off' },
+  particle_source: { label: 'Particle source (maintenance)', value: '5e7', hint: 'value = particles >= 0.5 um per second' },
+};
 
 const CATEGORY_ORDER = ['fab', 'backend', 'lab', 'office', 'support', 'utility', 'hazmat', 'power', 'logistics', 'expansion', 'site'];
 
@@ -37,6 +62,9 @@ export class Panels {
   private lotDetail: LotDetail | null = null;
   private charts: { metric: string; chart: LineChart }[] = [];
   private lastHistoryFetch = 0;
+  private engTab: EngTab = 'equipment';
+  private crZone = 'Z_LITHO';
+  private certResult: CertificationResult | null = null;
 
   constructor(private app: AppApi) {
     this.left = document.getElementById('left')!;
@@ -92,6 +120,10 @@ export class Panels {
 
   onToolSelected(): void {
     this.toolDetail = null;
+    if (this.mode === 'engineering' && this.engTab !== 'equipment' && this.app.selectedTool) {
+      this.engTab = 'equipment';
+      this.setMode('engineering');
+    }
     if (this.app.selectedTool && this.mode !== 'engineering' && this.mode !== 'operations') this.app.toast(`Selected ${this.app.selectedTool} - open Engineering or Operations for details`);
     void this.poll();
   }
@@ -142,7 +174,10 @@ export class Panels {
     const views = h('div', { class: 'btnrow' },
       h('button', { onclick: () => this.app.overview() }, 'Campus overview'),
       h('button', { onclick: () => this.app.flyToBuilding('FAB1') }, 'Fab 1 cutaway'),
-      h('button', { onclick: () => this.app.enterCleanroom() }, 'Walk the cleanroom'));
+      h('button', { onclick: () => this.app.enterCleanroom() }, 'Walk the cleanroom'),
+      h('button', { onclick: () => this.app.setFabLevel('subfab') }, 'Sub-fab level'),
+      h('button', { onclick: () => this.app.setFabLevel('section') }, 'Section cut'),
+      h('button', { onclick: () => this.app.flyToBuilding('GOWN') }, 'Gowning'));
     const list = h('div', { class: 'section' });
     const groups = new Map<string, typeof campus.buildings>();
     for (const b of campus.buildings) {
@@ -227,6 +262,23 @@ export class Panels {
 
   // -------------------------------------------------------------- engineering
   private buildEngineering(): void {
+    const tabs = h('div', { class: 'tabs' });
+    const body = h('div');
+    const defs: [EngTab, string][] = [['equipment', 'Equipment'], ['cleanroom', 'Cleanroom'], ['utilities', 'Utilities']];
+    const render = () => {
+      tabs.querySelectorAll<HTMLButtonElement>('button').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === this.engTab));
+      body.innerHTML = '';
+      if (this.engTab === 'equipment') this.buildEquipmentTab(body);
+      else if (this.engTab === 'cleanroom') this.buildCleanroomTab(body);
+      else this.buildUtilitiesTab(body);
+      this.updater?.();
+    };
+    for (const [id, label] of defs) tabs.append(h('button', { 'data-tab': id, onclick: () => { this.engTab = id; render(); } }, label));
+    this.left.append(h('h2', {}, 'Engineering'), tabs, body);
+    render();
+  }
+
+  private buildEquipmentTab(body: HTMLElement): void {
     const inspector = h('div', { class: 'section' });
     const picker = h('select', {
       onchange: (e: Event) => {
@@ -236,12 +288,213 @@ export class Panels {
     });
     picker.innerHTML = '<option value="">Jump to a tool…</option>' + [...new Set(this.app.layout.tools.map((t) => t.type))].sort()
       .map((g) => `<optgroup label="${esc(g)}">${this.app.layout.tools.filter((t) => t.type === g).map((t) => `<option>${esc(t.id)}</option>`).join('')}</optgroup>`).join('');
+    body.append(h('div', { class: 'btnrow' }, picker), inspector);
+    this.updater = () => { inspector.innerHTML = this.toolInspectorHtml(); };
+  }
+
+  private buildUtilitiesTab(body: HTMLElement): void {
     const utilities = h('div', { class: 'section' });
-    this.left.append(h('h2', {}, 'Engineering'), h('div', { class: 'btnrow' }, picker), inspector, utilities);
-    this.updater = () => {
-      inspector.innerHTML = this.toolInspectorHtml();
-      utilities.innerHTML = this.utilitiesHtml();
+    body.append(utilities);
+    this.updater = () => { utilities.innerHTML = this.utilitiesHtml(); };
+  }
+
+  // ---------------------------------------------------------------- cleanroom
+  private buildCleanroomTab(body: HTMLElement): void {
+    const { app } = this;
+    const zoneOptions = () => app.arch.zones.map((z) => `<option value="${esc(z.id)}" ${z.id === this.crZone ? 'selected' : ''}>${esc(z.name)}</option>`).join('');
+    const views = h('div', { class: 'btnrow' },
+      h('button', { onclick: () => app.setFabLevel('cleanroom') }, 'Cleanroom level'),
+      h('button', { onclick: () => app.setFabLevel('subfab') }, 'Sub-fab'),
+      h('button', { onclick: () => app.setFabLevel('section') }, 'Section cut'),
+      h('button', { onclick: () => app.flyToBuilding('GOWN') }, 'Gowning'));
+    const air = h('div', { class: 'section' });
+    const zoneSel = h('select', {
+      onchange: (e: Event) => {
+        this.crZone = (e.target as HTMLSelectElement).value;
+        app.focusZone(this.crZone);
+        this.updater?.();
+      },
+    });
+    zoneSel.innerHTML = zoneOptions();
+    const zoneBox = h('div', { class: 'section' });
+    const cascade = h('div', { class: 'section' });
+    const env = h('div', { class: 'section' });
+    // ISO 14644-1 classification test
+    const certZone = h('select');
+    certZone.innerHTML = zoneOptions();
+    const certState = h('select');
+    certState.innerHTML = '<option value="operational">operational</option><option value="at_rest">at rest</option>';
+    const certOut = h('div');
+    const certBtn = h('button', {
+      onclick: async () => {
+        certBtn.disabled = true;
+        try {
+          this.certResult = await api.post<CertificationResult>('/cleanroom/certification', { zone: certZone.value, state: certState.value });
+          app.showCertification(this.certResult);
+          app.toast(`ISO 14644-1 test of ${this.certResult.name}: ${this.certResult.pass ? 'PASS' : 'FAIL'}`);
+        } catch (err) {
+          app.toast(String(err));
+        } finally {
+          certBtn.disabled = false;
+        }
+        this.updater?.();
+      },
+    }, 'Run ISO 14644-1 classification');
+    // operator scenarios
+    const action = h('select');
+    action.innerHTML = Object.entries(SCENARIOS).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('');
+    const target = h('select');
+    const minutes = h('input', { type: 'number', value: '30', min: '1', max: '10080', step: '5', class: 'num-in', title: 'duration, simulated minutes' });
+    const value = h('input', { type: 'text', class: 'num-in', title: 'value' });
+    const hint = h('div', { class: 'muted small' });
+    const fillTargets = () => {
+      const a = action.value;
+      const opts = a === 'hold_door' ? app.arch.doors.map((d) => [d.id, `${d.id} (${d.a} ↔ ${d.b})`])
+        : a === 'mau_trip' ? [['FAB1', 'Fab 1 + gowning'], ['TEST', 'Probe & Test'], ['AP', 'Assembly & Packaging']]
+          : app.arch.zones.map((z) => [z.id, z.name]);
+      target.innerHTML = opts.map(([id, label]) => `<option value="${esc(id)}">${esc(label)}</option>`).join('');
+      value.value = SCENARIOS[a].value;
+      value.disabled = a === 'hold_door';
+      hint.textContent = SCENARIOS[a].hint;
     };
+    action.onchange = fillTargets;
+    fillTargets();
+    const send = async (payload: Record<string, unknown>) => {
+      try {
+        const res = await api.post<{ message: string }>('/cleanroom/command', payload);
+        app.toast(`${res.message} - effect at the next facility update (5 simulated minutes)`);
+      } catch (err) {
+        app.toast(String(err));
+      }
+    };
+    const scenOut = h('div');
+    const scen = h('div', { class: 'section' },
+      h('h3', {}, 'Operator scenarios'),
+      h('div', { class: 'btnrow' }, action, target),
+      h('div', { class: 'btnrow' }, h('label', {}, 'min '), minutes, h('label', {}, 'value '), value,
+        h('button', {
+          onclick: () => send({ action: action.value, target: target.value, minutes: Number(minutes.value),
+            value: value.disabled || value.value === '' ? null : Number(value.value) }),
+        }, 'Apply'),
+        h('button', { onclick: () => send({ action: 'clear' }) }, 'Clear all')),
+      hint, scenOut);
+    const cert = h('div', { class: 'section' },
+      h('h3', {}, 'ISO 14644-1 classification'),
+      h('p', { class: 'muted small', html: `Annex A procedure ${provBadge('REAL', 'ISO 14644-1:2015 sampling plan and acceptance')}: sampling locations from Table A.1, ` +
+        `single sample volume for 20 counts at the class limit (min 2 L, 1 min), every location within the limit at each considered size. ` +
+        `The particle counts are simulated from the zone model ${provBadge('SIMPLIFIED')}.` }),
+      h('div', { class: 'btnrow' }, certZone, certState), h('div', { class: 'btnrow' }, certBtn), certOut);
+    body.append(views, air, h('h3', {}, 'Zone air path'), h('div', { class: 'btnrow' }, zoneSel), zoneBox, cascade, env, cert, scen);
+    this.updater = () => {
+      const f = app.store.facility;
+      if (!f?.cleanroom_system) return;
+      air.innerHTML = this.airSystemHtml(f);
+      air.querySelectorAll('tr[data-zone]').forEach((tr) => tr.addEventListener('click', () => {
+        this.crZone = (tr as HTMLElement).dataset.zone!;
+        zoneSel.value = this.crZone;
+        certZone.value = this.crZone;
+        app.focusZone(this.crZone);
+        this.updater?.();
+      }));
+      zoneBox.innerHTML = this.zoneAirHtml(f, this.crZone);
+      cascade.innerHTML = this.cascadeHtml(f);
+      env.innerHTML = this.environmentHtml(f);
+      certOut.innerHTML = this.certHtml(f);
+      scenOut.innerHTML = this.scenariosHtml(f);
+    };
+  }
+
+  private airSystemHtml(f: Facility): string {
+    const cs = f.cleanroom_system;
+    const ap = cs.air_path;
+    const rows = f.cleanroom.map((z) => `<tr data-zone="${esc(z.id)}" class="${z.status !== 'OK' ? 'bad' : ''} ${z.id === this.crZone ? 'sel' : ''}">` +
+      `<td>${esc(z.name.split(' (')[0])}</td><td class="num">${z.iso_actual.toFixed(1)}/${z.iso_spec}</td><td class="num">${z.face_velocity_mps.toFixed(2)}</td>` +
+      `<td class="num">${z.ach.toFixed(0)}</td><td class="num">${z.dp_pa === null ? '–' : z.dp_pa.toFixed(1)}</td><td class="num">${z.temperature_c.toFixed(2)}</td>` +
+      `<td class="num">${z.rh_pct.toFixed(1)}</td><td class="num">${z.people}</td></tr>`).join('');
+    return `<h3>Air system ${provBadge('SIMPLIFIED', 'fan curves against system curves; well-mixed particle balance; see docs/09')}</h3>
+      <div class="kv2"><span>FFUs</span><b>${ap.ffu_total.toLocaleString()} installed · ${ap.ffu_failed} failed · ${(ap.ffu_power_kw / 1000).toFixed(2)} MW</b>
+      <span>Fab 1 recirculation</span><b>${ap.q_fab_m3s.toLocaleString()} m³/s (design ${ap.q_fab_design_m3s.toLocaleString()})</b>
+      <span>Return path ΔP</span><b>sub-fab ${ap.return_dp_pa.subfab.toFixed(1)} · chase ${ap.return_dp_pa.return_chase.toFixed(1)} · dry coil ${ap.return_dp_pa.dry_coil.toFixed(1)} Pa</b>
+      <span>Dry cooling coils</span><b>${ap.dcc_modules} modules · ${ap.coil_face_velocity_mps.toFixed(2)} m/s face · ${(ap.dcc_load_kw / 1000).toFixed(1)} MW · CHW ${ap.dcc_chw_m3h.toLocaleString()} m³/h</b>
+      <span>Make-up / exhaust air</span><b>${cs.mau.supply_m3s.toFixed(0)} / ${cs.mau.exhaust_m3s.toFixed(0)} m³/s</b></div>
+      <table class="tbl click"><tr><th>Zone</th><th>ISO</th><th>v m/s</th><th>ACH</th><th>P Pa</th><th>T °C</th><th>RH %</th><th>ppl</th></tr>${rows}</table>`;
+  }
+
+  private zoneAirHtml(f: Facility, zoneId: string): string {
+    const z = f.cleanroom.find((zz) => zz.id === zoneId);
+    const az = this.app.arch.zones.find((zz) => zz.id === zoneId);
+    if (!z || !az) return '';
+    const parts = Object.entries(z.dp_breakdown_pa);
+    const total = parts.reduce((a, [, v]) => a + v, 0) || 1;
+    const bar = `<div class="stack">${parts.map(([k, v]) => `<span title="${esc(k.replace(/_/g, ' '))} ${v.toFixed(1)} Pa" style="width:${(100 * v) / total}%;background:${DP_COLORS[k] ?? '#90a4ae'}"></span>`).join('')}</div>` +
+      `<div class="stack-legend">${parts.map(([k, v]) => `<span><i style="background:${DP_COLORS[k] ?? '#90a4ae'}"></i>${esc(k.replace(/_/g, ' '))} ${v.toFixed(1)}</span>`).join('')}</div>`;
+    return `<div class="kv2"><span>Filter</span><b>${esc(az.filter)} (${(az.filter_efficiency * 100).toFixed(4)} % MPPS) ${provBadge('REAL', 'EN 1822 class efficiency')}</b>
+      <span>FFUs</span><b>${z.ffu_count.toLocaleString()} (${z.ffu_failed} off) · coverage ${(z.ffu_coverage * 100).toFixed(0)} % · ${z.ffu_power_w_each.toFixed(0)} W each</b>
+      <span>Face velocity</span><b>${z.face_velocity_mps.toFixed(3)} m/s (design ${z.design_velocity_mps}) · room down-flow ${z.room_downflow_mps.toFixed(3)} m/s</b>
+      <span>Fan operating point</span><b>${z.fan_dp_pa.toFixed(0)} Pa · shut-off ${az.fan_shutoff_pa ?? '–'} Pa</b>
+      <span>Recirculation</span><b>${z.recirc_m3_s.toLocaleString()} m³/s · ${z.ach.toFixed(0)} ACH · 100:1 recovery ${z.recovery_100_s ?? '–'} s ${provBadge('REAL', 'ISO 14644-3 recovery, well-mixed estimate')}</b>
+      <span>Particles ≥0.5 µm</span><b>${z.particles_0p5_m3.toLocaleString()} /m³ (limit ${z.iso_limit_0p5_m3.toLocaleString()}) → ISO ${z.iso_actual.toFixed(2)}</b>
+      <span>Heat to air</span><b>${z.heat_to_air_kw.toLocaleString()} kW · supply ${z.supply_air_c.toFixed(2)} °C</b>
+      ${z.floor_open_area !== null ? `<span>Raised floor</span><b>${(z.floor_open_area * 100).toFixed(1)} % open area</b>` : ''}</div>
+      <h4>Pressure budget along the air path (${z.fan_dp_pa.toFixed(0)} Pa)</h4>${bar}`;
+  }
+
+  private cascadeHtml(f: Facility): string {
+    const cs = f.cleanroom_system;
+    const sp = new Map(cs.spaces.map((s) => [s.id, s]));
+    const name = (id: string) => id === 'OUT' ? 'Outdoors' : (sp.get(id)?.name ?? id).replace(/\s*\(.*\)$/, '').replace('Fab 1 ballroom', 'Ballroom');
+    const pill = (id: string) => {
+      const s = sp.get(id);
+      const p = id === 'OUT' ? 0 : s?.p_pa ?? 0;
+      const cls = s && s.status !== 'OK' ? 'bad' : s && s.doors_open.length ? 'warn' : '';
+      return `<span class="pill ${cls}" title="${esc(s ? `set ${s.target_pa} Pa, alarm below ${s.alarm_below_pa} Pa` : 'reference')}">${esc(name(id))}<b>${p.toFixed(1)}</b></span>`;
+    };
+    const chains = SPACE_CHAINS.map(([label, ids]) => `<div class="chain"><i>${esc(label)}</i>${ids.map(pill).join('<span class="arr">→</span>')}</div>`).join('');
+    const doors = cs.links.filter((l) => l.state === 'open' || l.state === 'held' || l.status !== 'OK');
+    return `<h3>Pressure cascade ${provBadge('SIMPLIFIED', 'power-law airflow network (CONTAM-style), Pa relative to outdoors')}</h3>${chains}
+      <p class="muted small">Pa relative to outdoors. Make-up air holds the set points with doors closed; the snapshot shows the doors open at this instant
+      (traffic: ${Object.entries(cs.traffic_per_h).map(([k, v]) => `${k} ${v.toFixed(1)}/h`).join(' · ')}).</p>
+      ${doors.length ? `<table class="tbl"><tr><th>Door / opening</th><th>State</th><th>ΔP Pa</th><th>Flow m³/s</th></tr>${doors.map((l) =>
+        `<tr class="${l.status !== 'OK' ? 'bad' : ''}"><td>${esc(l.id)}</td><td>${esc(l.state)}${l.status !== 'OK' ? ' · ' + esc(l.status) : ''}</td><td class="num">${l.dp_pa.toFixed(2)}</td><td class="num">${l.q_m3s.toFixed(2)}</td></tr>`).join('')}</table>` : ''}`;
+  }
+
+  private environmentHtml(f: Facility): string {
+    const cs = f.cleanroom_system;
+    const hum = Object.entries(cs.humidity).map(([k, d]) => `<tr><td>${esc(k)}</td><td class="num">${d.rh_at_setpoint_pct.toFixed(1)}</td><td class="num">${d.dew_point_c.toFixed(2)}</td>` +
+      `<td class="num">${(d.w_kg_kg * 1000).toFixed(2)}</td><td class="num">${(d.w_supply_kg_kg * 1000).toFixed(2)}</td><td class="num">${d.latent_gain_kg_h.toFixed(1)}</td><td class="num">${d.oa_m3s.toFixed(0)}</td></tr>`).join('');
+    const pers = cs.personnel;
+    return `<h3>Humidity & make-up air ${provBadge('REAL', 'Magnus psychrometrics')} ${provBadge('SIMPLIFIED', 'lumped moisture balance')}</h3>
+      <table class="tbl"><tr><th>Air system</th><th>RH %</th><th>Dew pt °C</th><th>W g/kg</th><th>Supply W</th><th>Latent kg/h</th><th>OA m³/s</th></tr>${hum}</table>
+      <p class="muted small">Outdoor (daily mean) ${cs.outdoor.daily_mean_c.toFixed(1)} °C, dew point ${cs.outdoor.dew_point_c.toFixed(1)} °C ·
+      MAU dehumidification ${cs.mau.dehumidification_kw.toLocaleString()} kW · humidification ${cs.mau.humidification_kw.toLocaleString()} kW</p>
+      <h3>Personnel & gowning ${provBadge('ESTIMATED')}</h3>
+      <div class="kv2"><span>Shift</span><b>${pers.day_shift ? 'day' : 'night'} (two 12 h shifts ${provBadge('FICTIONAL')})</b>
+      ${Object.entries(pers.buildings).map(([b, v]) => `<span>${esc(b)}</span><b>${v.headcount} gowned staff · ${v.passes_per_h.toFixed(0)} gowning-chain transits/h</b>`).join('')}
+      <span>Gowning now</span><b>${pers.gowning_in_progress.toFixed(1)} people (6 min per entry)</b></div>`;
+  }
+
+  private certHtml(f: Facility): string {
+    const r = this.certResult;
+    const past = Object.values(f.cleanroom_system.certifications).sort((a, b) => b.t - a.t);
+    const hist = past.length ? `<table class="tbl"><tr><th>Zone</th><th>State</th><th>Result</th><th>Class</th><th>When</th></tr>${past.slice(0, 8).map((c) =>
+      `<tr class="${c.pass ? '' : 'bad'}"><td>${esc(c.name.split(' (')[0])}</td><td>${esc(c.state.replace('_', ' '))}</td><td>${c.pass ? 'PASS' : 'FAIL'}</td><td class="num">${c.achieved_class.toFixed(2)}</td><td>${simDays(c.t)}</td></tr>`).join('')}</table>` : '';
+    if (!r) return hist || '<p class="muted">No test run yet. The sample locations appear on the zone floor (green within limits, red above).</p>';
+    const sizes = r.sizes_um.map((sz) => `<tr><td>≥ ${sz} µm</td><td class="num">${r.class_limits_m3[String(sz)].toLocaleString()}</td>` +
+      `<td class="num">${r.max_conc_m3[String(sz)].toLocaleString()}</td><td class="num">${r.mean_conc_m3[String(sz)].toLocaleString()}</td></tr>`).join('');
+    return `<div class="certhead ${r.pass ? 'ok' : 'bad'}">${r.pass ? 'PASS' : 'FAIL'} · ISO ${r.iso_class} · ${esc(r.name)} (${esc(r.state.replace('_', ' '))})</div>
+      <div class="kv2"><span>Locations</span><b>${r.locations_sampled} sampled (Table A.1 minimum ${r.locations_required} for ${r.area_m2.toLocaleString()} m²) · ${r.failed_locations} above limit</b>
+      <span>Sample</span><b>${r.sample_volume_l} L in ${r.sample_time_s} s (minimum ${r.min_sample_l} L) at 28.3 L/min</b>
+      <span>Test duration</span><b>${r.test_duration_h} h with one counter</b>
+      <span>Worst location</span><b>ISO ${r.achieved_class.toFixed(2)} equivalent</b></div>
+      <table class="tbl"><tr><th>Size</th><th>Limit /m³</th><th>Max /m³</th><th>Mean /m³</th></tr>${sizes}</table>${hist}`;
+  }
+
+  private scenariosHtml(f: Facility): string {
+    const now = this.app.store.simTime;
+    const active = f.cleanroom_system.scenarios;
+    if (!active.length) return '<p class="muted small">No scenario active.</p>';
+    return `<table class="tbl"><tr><th>Scenario</th><th>Target</th><th>Left</th></tr>${active.map((a) =>
+      `<tr><td>${esc(SCENARIOS[a.action]?.label ?? a.action)}</td><td>${esc(a.target)}</td><td class="num">${Math.max(0, (a.until - now) / 60).toFixed(0)} min</td></tr>`).join('')}</table>`;
   }
 
   private e10Bar(fr: Record<E10State, number>): string {
@@ -281,19 +534,18 @@ export class Panels {
     const maxKw = Math.max(...Object.values(el.breakdown_kw));
     const bars = Object.entries(el.breakdown_kw).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
       `<div class="hbar"><span class="hl">${esc(k.replace(/_/g, ' '))}</span><span class="hb"><span style="width:${(100 * v) / maxKw}%"></span></span><span class="hv">${(v / 1000).toFixed(2)} MW</span></div>`).join('');
-    const zones = f.cleanroom.map((z) => `<tr class="${z.status !== 'OK' ? 'bad' : ''}"><td>${esc(z.name.split(' (')[0])}</td><td class="num">${z.iso_actual.toFixed(1)} / ${z.iso_spec}</td>` +
-      `<td class="num">${z.dp_pa.toFixed(1)}</td><td class="num">${z.temperature_c.toFixed(2)}</td><td class="num">${z.rh_pct.toFixed(1)}</td></tr>`).join('');
     return `<h3>Utilities & infrastructure ${provBadge('SIMPLIFIED', 'lumped balance models, see docs/05')}</h3>
       <div class="kv2"><span>Site load</span><b>${el.total_mw.toFixed(1)} MW (${el.apparent_mva.toFixed(1)} MVA, transformers ${pct(el.transformer_loading)}${el.n_minus_1_ok ? ', N-1 ok' : ', N-1 LOST'})</b>
       <span>Cooling</span><b>${f.cooling.load_mw.toFixed(1)} MW · chillers ${f.cooling.chillers_running}/${f.cooling.chillers_total} · COP ${f.cooling.cop}</b>
       <span>Cooling tower make-up</span><b>${f.cooling.tower.makeup_m3h.toFixed(0)} m³/h (evap ${f.cooling.tower.evaporation_m3h.toFixed(0)})</b>
       <span>Outdoor air</span><b>${f.outdoor_temp_c.toFixed(1)} °C · OA ${f.hvac.outdoor_air_m3_s.toFixed(0)} m³/s · exhaust ${f.hvac.exhaust_m3_s.toFixed(0)} m³/s</b>
-      <span>FFUs</span><b>${f.hvac.ffu_total.toLocaleString()} units · ${(f.hvac.ffu_power_kw / 1000).toFixed(2)} MW</b>
+      <span>FFUs</span><b>${f.hvac.ffu_total.toLocaleString()} units (${f.hvac.ffu_failed} off) · ${(f.hvac.ffu_power_kw / 1000).toFixed(2)} MW</b>
+      <span>MAU latent</span><b>dehumidification ${(f.cooling.dehumidification_mw).toFixed(2)} MW · humidification ${(f.cooling.humidification_mw).toFixed(2)} MW · dry coils ${f.cooling.dry_coil_mw.toFixed(1)} MW</b>
       <span>UPW</span><b>${f.upw.production_m3h.toFixed(0)} / ${f.upw.capacity_m3h} m³/h · ${f.upw.resistivity_mohm_cm.toFixed(2)} MΩ·cm ${provBadge('REAL', '18.2 MΩ·cm theoretical purity')} · TOC ${f.upw.toc_ppb.toFixed(2)} ppb</b>
       <span>Water</span><b>intake ${f.water.city_water_m3_per_day.toLocaleString()} m³/d · reclaim ${f.water.reclaim_m3h.toFixed(0)} m³/h · waste ${f.water.wastewater_m3h.toFixed(0)} m³/h</b>
       <span>Nitrogen</span><b>${f.gases.n2_nm3h.toLocaleString()} Nm³/h (ASU ${pct(f.gases.asu_load)})</b></div>
       <h4>Electrical load breakdown</h4>${bars}
-      <h4>Cleanroom zones</h4><table class="tbl"><tr><th>Zone</th><th>ISO act/spec</th><th>ΔP Pa</th><th>T °C</th><th>RH %</th></tr>${zones}</table>`;
+      <p class="muted small">Cleanroom air systems, pressures and certification: Cleanroom tab.</p>`;
   }
 
   // -------------------------------------------------------------- operations
@@ -393,7 +645,7 @@ export class Panels {
       const k = this.app.store.kpi;
       const f = this.app.store.facility;
       if (!k) return;
-      const crOk = f ? f.cleanroom.every((z) => z.status === 'OK') : true;
+      const crOk = f ? f.cleanroom.every((z) => z.status === 'OK') && (f.cleanroom_system?.spaces ?? []).every((sp) => sp.status === 'OK') : true;
       const c = (label: string, value: string, sub: string, cls = '') => `<div class="kcard ${cls}"><div class="kl">${label}</div><div class="kv">${value}</div><div class="ks">${sub}</div></div>`;
       grid.innerHTML = `<div class="kgrid three">` +
         c('Wafers in production', fmt(k.wip_wafers, 0), `${k.wip_lots} lots · ${k.queue_lots} queued`) +
@@ -401,7 +653,7 @@ export class Panels {
         c('Equipment utilisation', pct(k.utilization), `avail ${pct(k.availability)} · OEE ${pct(k.oee)}`) +
         c('Production yield', pct(k.die_yield), `line ${pct(k.line_yield, 2)} · FT ${pct(k.final_test_yield)}`) +
         c('Defect density', k.d0_per_cm2 === null ? '–' : `${k.d0_per_cm2.toFixed(3)}`, `/cm² · reworks ${fmt(k.reworks_per_day, 0)}/d`) +
-        c('Cleanroom', crOk ? 'In spec' : 'ALARM', f ? `${f.cleanroom.length} zones · ${f.hvac.ffu_total.toLocaleString()} FFUs` : '', crOk ? '' : 'bad') +
+        c('Cleanroom', crOk ? 'In spec' : 'ALARM', f ? `${f.cleanroom.length} zones · ${f.hvac.ffu_total.toLocaleString()} FFUs · ${f.cleanroom_system?.personnel.buildings.FAB1?.headcount ?? 0} staff in Fab 1` : '', crOk ? '' : 'bad') +
         c('Water', fmt(k.city_water_m3_per_day, 0), `m³/day · UPW ${fmt(k.upw_m3h, 0)} m³/h`) +
         c('Electricity', `${fmt(k.power_mw)} MW`, `${fmt((k.power_mw ?? 0) * 24, 0)} MWh/day`) +
         c('Chemicals', fmt(k.chemical_l_per_day, 0), 'L/day bulk chemicals') +

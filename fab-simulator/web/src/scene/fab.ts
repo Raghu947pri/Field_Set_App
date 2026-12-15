@@ -1,8 +1,8 @@
-// Fab interior: cleanroom zones, procedurally composed tools (instanced), stockers, OHT track,
-// FOUPs on load ports and the technical airflow visualisation.
+// Fab interior: cleanroom zones, procedurally composed tools (instanced), stockers, OHT track and
+// FOUPs on load ports. The cleanroom architecture and airflow live in scene/cleanroom.ts.
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
-import type { E10State, EquipmentType, Layout, ToolPlacement, Zone } from '../types';
+import type { E10State, EquipmentType, Layout, ToolPlacement } from '../types';
 import { boxFromRect, setWorld, toWorld } from './coords';
 
 export const E10_COLORS: Record<E10State, string> = {
@@ -47,9 +47,6 @@ export class FabView {
   private zoneLabels: CSS2DObject[] = [];
   private toolLabels = new Map<string, CSS2DObject>();
   private highlight: THREE.Mesh;
-  private airflow: THREE.Points | null = null;
-  private airflowParams: Float32Array | null = null;
-  private airflowZones: Zone[] = [];
   vizMode: VizMode = 'normal';
   readonly maxFoups = 1200;
 
@@ -183,7 +180,7 @@ export class FabView {
       m.userData.stockerId = st.id;
       this.group.add(m);
     }
-    const alMat = new THREE.MeshStandardMaterial({ color: '#ef5350', roughness: 0.6 });
+    const alMat = new THREE.MeshStandardMaterial({ color: '#ffcdd2', roughness: 0.6, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide });
     for (const al of this.layout.airlocks) {
       const z = al.building === 'FAB1' ? 9.6 : 0;
       this.group.add(boxFromRect(al.rect, z, 3, alMat));
@@ -326,79 +323,5 @@ export class FabView {
     const ref = this.tools.get(toolId);
     if (!ref) return null;
     return toWorld(ref.placement.x, ref.placement.y, ref.placement.z + ref.placement.h / 2);
-  }
-
-  // -------------------------------------------------------------- airflow
-  /** Technical view: unidirectional down-flow through the FFU ceiling, return via waffle slab,
-   *  sub-fab and wall chases back to the supply plenum (schematic, not CFD). */
-  setAirflow(on: boolean): void {
-    if (!on) {
-      if (this.airflow) this.airflow.visible = false;
-      return;
-    }
-    if (!this.airflow) this.buildAirflow();
-    this.airflow!.visible = true;
-  }
-
-  private buildAirflow(): void {
-    this.airflowZones = this.layout.zones.filter((z) => z.building === 'FAB1');
-    const n = 5000;
-    const params = new Float32Array(n * 4); // zone index, u, v, phase
-    for (let i = 0; i < n; i++) {
-      params[i * 4] = Math.floor(Math.random() * this.airflowZones.length);
-      params[i * 4 + 1] = Math.random();
-      params[i * 4 + 2] = Math.random();
-      params[i * 4 + 3] = Math.random();
-    }
-    this.airflowParams = params;
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
-    const colors = new Float32Array(n * 3);
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    this.airflow = new THREE.Points(geo, new THREE.PointsMaterial({ size: 1.3, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false }));
-    this.group.add(this.airflow);
-  }
-
-  updateAirflow(dt: number): void {
-    if (!this.airflow || !this.airflow.visible || !this.airflowParams) return;
-    const pos = this.airflow.geometry.getAttribute('position') as THREE.BufferAttribute;
-    const col = this.airflow.geometry.getAttribute('color') as THREE.BufferAttribute;
-    const p = this.airflowParams;
-    const v = new THREE.Vector3();
-    const supply = new THREE.Color('#4fc3f7');
-    const ret = new THREE.Color('#ff8a65');
-    const c = new THREE.Color();
-    // circuit: [0,0.45) cleanroom down-flow, [0.45,0.6) waffle/sub-fab to wall, [0.6,0.8) wall chase up, [0.8,1) plenum back
-    for (let i = 0; i < pos.count; i++) {
-      const z = this.airflowZones[p[i * 4]];
-      const [x0, y0, x1, y1] = z.rect;
-      const x = x0 + p[i * 4 + 1] * (x1 - x0);
-      const y = y0 + p[i * 4 + 2] * (y1 - y0);
-      let ph = p[i * 4 + 3] + dt * (0.03 + z.face_velocity_mps * 0.05);
-      if (ph >= 1) ph -= 1;
-      p[i * 4 + 3] = ph;
-      const wallY = z.side === 'N' ? 640 : 420;
-      if (ph < 0.45) {
-        const f = ph / 0.45;
-        setWorld(v, x, y, 16.4 - f * 6.6);
-        c.copy(supply);
-      } else if (ph < 0.6) {
-        const f = (ph - 0.45) / 0.15;
-        setWorld(v, x, y + (wallY - y) * f, 9.3 - Math.min(f * 4, 1) * 5.5);
-        c.copy(supply).lerp(ret, f);
-      } else if (ph < 0.8) {
-        const f = (ph - 0.6) / 0.2;
-        setWorld(v, x, wallY + (z.side === 'N' ? -1.5 : 1.5), 3.8 + f * 15);
-        c.copy(ret);
-      } else {
-        const f = (ph - 0.8) / 0.2;
-        setWorld(v, x, wallY + (y - wallY) * f, 18.8);
-        c.copy(ret).lerp(supply, f);
-      }
-      pos.setXYZ(i, v.x, v.y, v.z);
-      col.setXYZ(i, c.r, c.g, c.b);
-    }
-    pos.needsUpdate = true;
-    col.needsUpdate = true;
   }
 }

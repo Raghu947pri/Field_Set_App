@@ -9,7 +9,8 @@ export const CATEGORY_COLORS: Record<string, string> = {
   logistics: '#e2c9a0', utility: '#e9c49c', hazmat: '#e8a9a6', power: '#eadb93', site: '#b0b8bc',
 };
 
-const INTERIOR_BUILDINGS = new Set(['FAB1', 'TEST', 'AP']);
+/** Buildings drawn as walls + roof so the interior can be shown in cutaway (GOWN: gowning rooms). */
+const INTERIOR_BUILDINGS = new Set(['FAB1', 'TEST', 'AP', 'GOWN']);
 
 function windowTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas');
@@ -22,6 +23,37 @@ function windowTexture(): THREE.CanvasTexture {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
+}
+
+/** A doorway or pass-through cut into a building wall: plan rectangle crossing the wall, z range. */
+export interface WallOpening {
+  building: string;
+  rect: [number, number, number, number];
+  z0: number;
+  z1: number;
+}
+
+/** Split an axis-aligned wall into boxes around the openings that cross it. */
+function wallPieces(r: [number, number, number, number], height: number, openings: WallOpening[]): [[number, number, number, number], number, number][] {
+  const [x0, y0, x1, y1] = r;
+  const alongX = x1 - x0 >= y1 - y0;
+  const lo = alongX ? x0 : y0;
+  const hi = alongX ? x1 : y1;
+  const cuts = openings
+    .filter((o) => o.rect[0] < x1 && o.rect[2] > x0 && o.rect[1] < y1 && o.rect[3] > y0)
+    .map((o) => ({ a: Math.max(lo, alongX ? o.rect[0] : o.rect[1]), b: Math.min(hi, alongX ? o.rect[2] : o.rect[3]), z0: o.z0, z1: o.z1 }))
+    .sort((m, n) => m.a - n.a);
+  const span = (a: number, b: number): [number, number, number, number] => (alongX ? [a, y0, b, y1] : [x0, a, x1, b]);
+  const out: [[number, number, number, number], number, number][] = [];
+  let pos = lo;
+  for (const c of cuts) {
+    if (c.a > pos) out.push([span(pos, c.a), 0, height]);
+    if (c.z0 > 0) out.push([span(c.a, c.b), 0, c.z0]);
+    if (c.z1 < height) out.push([span(c.a, c.b), c.z1, height - c.z1]);
+    pos = Math.max(pos, c.b);
+  }
+  if (pos < hi) out.push([span(pos, hi), 0, height]);
+  return out;
 }
 
 export interface BuildingObject {
@@ -40,7 +72,7 @@ export class CampusView {
   private cutaway = false;
   private labelsVisible = true;
 
-  constructor(private campus: Campus) {
+  constructor(private campus: Campus, private openings: WallOpening[] = []) {
     this.build();
   }
 
@@ -130,14 +162,17 @@ export class CampusView {
       const wallMat = new THREE.MeshStandardMaterial({ color, roughness: 0.7, transparent: true, opacity: 1 });
       const t = 0.6;
       const walls: [number, number, number, number][] = [[x0, y0, x1, y0 + t], [x0, y1 - t, x1, y1], [x0, y0, x0 + t, y1], [x1 - t, y0, x1, y1]];
+      const mine = this.openings.filter((o) => o.building === b.id);
       for (const r of walls) {
-        const w = boxFromRect(r, 0, height, wallMat);
-        w.castShadow = w.receiveShadow = true;
-        w.userData.buildingId = b.id;
-        w.userData.wall = true;
-        shell.push(w);
-        pickable.push(w);
-        this.group.add(w);
+        for (const [piece, z0, hgt] of wallPieces(r, height, mine)) {
+          const w = boxFromRect(piece, z0, hgt, wallMat);
+          w.castShadow = w.receiveShadow = true;
+          w.userData.buildingId = b.id;
+          w.userData.wall = true;
+          shell.push(w);
+          pickable.push(w);
+          this.group.add(w);
+        }
       }
       const roof = boxFromRect(b.rect, height - 0.5, 0.5, new THREE.MeshStandardMaterial({ color: '#c3c8ce', roughness: 0.9 }));
       roof.castShadow = roof.receiveShadow = true;
@@ -146,12 +181,13 @@ export class CampusView {
       pickable.push(roof);
       this.group.add(roof);
       if (b.levels) {
-        // sub-fab structure and the cleanroom (waffle + raised floor) slab
-        const slab = boxFromRect(b.rect, 8.1, 1.5, new THREE.MeshStandardMaterial({ color: '#9aa3ab', roughness: 0.9 }));
+        // sub-fab ground slab; the waffle slab, raised floor, columns, chases and sub-fab equipment
+        // come from the cleanroom architecture (scene/cleanroom.ts)
+        const slab = boxFromRect(b.rect, 0, 0.3, new THREE.MeshStandardMaterial({ color: '#8f979e', roughness: 0.95 }));
         slab.receiveShadow = true;
+        slab.userData.keep = true;
+        shell.push(slab);
         this.group.add(slab);
-        const sub = boxFromRect([x0 + 1, y0 + 1, x1 - 1, y1 - 1], 0, 8.1, new THREE.MeshStandardMaterial({ color: '#6c747c', roughness: 1 }));
-        this.group.add(sub);
       } else {
         const floor = boxFromRect(b.rect, 0, 0.2, new THREE.MeshStandardMaterial({ color: '#c9ced3', roughness: 0.9 }));
         floor.receiveShadow = true;
@@ -283,7 +319,7 @@ export class CampusView {
           const mat = mesh.material as THREE.MeshStandardMaterial;
           mat.opacity = on ? 0.12 : 1;
           mat.depthWrite = !on;
-        } else {
+        } else if (!mesh.userData.keep) {
           o.visible = !on;
         }
       }
