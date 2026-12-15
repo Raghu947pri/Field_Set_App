@@ -1,0 +1,26 @@
+# Example configuration overriding the srb01 defaults.
+#   basin-geo build --config examples/srb01-custom.toml --out out/custom
+# Any parameter of basin_geo.config can be set; unknown keys are rejected.
+
+basin_id = "srb02"
+name = "Synthetic Reference Basin 02 (wetter, lower ranges)"
+seed = 42
+
+[domain]
+cell_m = 500.0           # 500 m preview; use 250.0 for the full-resolution basin
+
+[tectonics]
+uplift_north_mm_yr = 3.0 # lower northern range
+coarse_steps = 160
+fine_steps = 25
+fine_dt_yr = 40000.0
+
+[climate]
+moist_regime_fraction = 0.14
+background_precip_coast_mm = 1400.0
+
+[hydrography]
+stream_threshold_km2 = 5.0
+
+[settlements]
+n_settlements = 10

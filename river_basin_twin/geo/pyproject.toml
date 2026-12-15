@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "basin-geo"
+version = "0.1.0"
+description = "River Basin Digital Twin - Phase 1 geographic modelling pipeline (terrain, hydrography, watersheds, environment layers)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "numba>=0.59",
+  "scipy>=1.11",
+  "rasterio>=1.3",
+  "pyproj>=3.6",
+  "shapely>=2.0",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.20"]
+
+[project.scripts]
+basin-geo = "basin_geo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end pipeline runs (deselect with -m 'not slow')"]
