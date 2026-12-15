@@ -12,15 +12,15 @@ XL ≈ more than 6 person-months), as orientation for planning rather than as a 
 | Phase | Theme | Foundation 0.1 delivered | Next increment | Size |
 |-------|-------|--------------------------|----------------|------|
 | 1 | Factory campus and master layout | ✅ 25 buildings and yards, roads, racks, bridges, tanks; validation; SVG plans; 3D campus | Terrain, landscaping, site-specific data, gate and traffic simulation | M |
-| 2 | Main fab building and cleanroom architecture | ✅ Levels, 11 classified zones (ISO 5–8), airlocks, procedural aisle layout, cleanroom design parameters | Detailed sub-fab, return chases, ceiling grid, JSON Schema validation | L |
+| 2 | Main fab building and cleanroom architecture | ✅ **Phase 2 (0.2):** FFU ceiling, raised floor, waffle slab, return chases with dry coils, plenum, sub-fab columns, tool support equipment and mains; fan-curve air path; 12-space pressure network with doors and alarms; personnel and gowning; humidity; ISO 14644-1 certification; section, sub-fab and walk-through views ([09](09_cleanroom_architecture.md)) | Fire and egress, room-pressure controllers, zonal particle maps, tool hook-up detail, JSON Schema validation | L |
 | 3 | Industrial equipment modelling | ✅ 32 equipment types with provenance; procedural 3D tool composition; E10 status lights | Blender asset library (glTF and USD) per type with LODs; interactive sub-components | XL |
 | 4 | Semiconductor manufacturing workflow | ✅ 18 stages, 163-step 15-mask route, physics-based step times, SPC, rework, holds, yield | Product-specific routes, longer FEOL and MOL, mask-set and reticle logistics | L |
 | 5 | Factory automation and wafer transport | ✅ OHT rail graph (5 km), 160 vehicles, stockers, AGVs, bridge; animated moves | Congestion and blocking, OHB storage, stocker capacity, AMHS KPIs, AGV fleet routing | L |
-| 6 | Industrial utilities and infrastructure | ✅ Electrical, cooling, HVAC, UPW, water, gases, chemicals and logistics balances | Equipment-level utility plant models, specialty gas, outage and redundancy scenarios, psychrometrics | L |
+| 6 | Industrial utilities and infrastructure | ✅ Electrical, cooling, HVAC, UPW, water, gases, chemicals and logistics balances; Phase 2 added psychrometric MAU loads and sub-fab power per tool | Equipment-level utility plant models, specialty gas, outage and redundancy scenarios | L |
 | 7 | Physics and engineering simulation | ✅ Deal-Grove, Rayleigh/DOF, implant, Preston, pump-down, thermal, ISO class, orifice pressurisation, fan law, cooling-tower balance | Zonal or coarse CFD for cleanroom airflow; thin-oxide, CMP pattern and diffusion models; vibration | XL |
 | 8 | Operations dashboard and digital twin | ✅ Five modes, KPI wall, 12 live charts, alarms, MES commands, PostgreSQL history | Scheduling optimiser, maintenance planner, scenario manager and comparison, reports, authentication | L |
 | 9 | Performance optimisation and high-fidelity visualisation | ⏳ Instanced web rendering; contract ready for UE5 | **Unreal Engine 5 client** (FabTwinLink plugin, Nanite, Lumen, World Partition, Pixel Streaming); binary telemetry | XL |
-| 10 | Testing, validation and deployment | ✅ 57 automated tests (physics, model invariants, API, DB); Docker and local scripts | CI pipeline, load tests, validation against reference models and real data, cloud deployment, security hardening | L |
+| 10 | Testing, validation and deployment | ✅ 87 automated tests (physics, cleanroom systems, model invariants, API, DB); Docker and local scripts | CI pipeline, load tests, validation against reference models and real data, cloud deployment, security hardening | L |
 
 ## Phase details
 
@@ -34,12 +34,33 @@ XL ≈ more than 6 person-months), as orientation for planning rather than as a 
   documented adjacencies (met for 0.1).
 
 ### Phase 2: Main fab building and cleanroom architecture
-* **Done:** six-level section, zones with ISO class, FFU coverage and face velocity, airlocks,
+* **Done in 0.1:** six-level section, zones with ISO class, FFU coverage and face velocity, airlocks,
   procedural aisle and stocker layout, yellow-light litho.
-* **Next:** explicit return-air chases and plenum geometry, sub-fab equipment placement (pumps and
-  abatement under each tool), fire and egress, cleanroom certification test simulation
-  (ISO 14644-1 sampling locations and statistics).
-* **Exit:** zone schedule matches the facility design basis; layout regenerates for any start rate.
+* **Done in 0.2 (Phase 2 release, [09](09_cleanroom_architecture.md)):**
+  * Architecture generated from `data/cleanroom.json`:
+    * 25,759 FFUs in ceiling strips, raised floor and waffle slab;
+    * three return chases with 277 dry-coil modules, and the supply plenum;
+    * 648 sub-fab columns;
+    * 580 support units (pumps, abatement, chillers, RF racks, EUV source modules) under the tools
+      they serve;
+    * sized PCW, UPW, CDA and N₂ mains, four exhaust duct banks per row, PCW laterals per aisle;
+    * 199 particle-counter points and DP transmitters.
+  * Air path from fan curves against filter, floor, slab and shared return losses, with FFU failures.
+  * Pressurisation network of 12 spaces, from the gowning lobby to final test, with interlocked doors
+    driven by personnel, material and lot traffic, and alarms with a delay.
+  * Two-shift personnel and gowning model, humidity control with latent loads, and sub-fab power by
+    tool.
+  * Simulated ISO 14644-1 classification test.
+  * Operator scenarios: held door, make-up air trip, FFU outage, particle source.
+  * 3D: cleanroom, sub-fab and section-cut views with level markers, architecture layers,
+    walk-through from the ballroom to the gowning lobby, pressure map, certification pins and
+    return-path airflow.
+* **Next:** fire zones and egress, room-pressure controllers with dynamic door events, zonal or
+  CFD-based particle maps, per-tool hook-up detail, JSON Schema for the cleanroom data.
+* **Exit (met for 0.2):** the cleanroom design basis is data-driven and validated by
+  `fabsim validate`. The cascade holds at the set points with doors closed and raises no alarm over a
+  28-day reference run. Every zone passes its ISO 14644-1 classification at steady state, and the
+  scenarios raise the expected alarms.
 
 ### Phase 3: Industrial equipment modelling
 * **Done:** equipment catalogue with provenance, procedural 3D composites (EFEM, load ports,
@@ -115,7 +136,7 @@ XL ≈ more than 6 person-months), as orientation for planning rather than as a 
 6. Product-specific routes and reticle logistics.
 7. Utility outage scenarios (grid dip, chiller trip) with production impact.
 8. Binary telemetry and per-building subscriptions.
-9. Operator and shift model.
+9. Operator assignment to tools (staffing now exists as a two-shift model since Phase 2).
 10. CI pipeline with contract tests.
 
 ## Risk register

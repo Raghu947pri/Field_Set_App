@@ -98,25 +98,27 @@ flowchart LR
 | `core.simtime` | `SimClock` | Simulated seconds ↔ UTC calendar; sun elevation and azimuth for day/night | 1 / 9 |
 | `layout.campus` | `Campus`, `Building` | Site plan model and geometric validation (overlaps, roads crossing buildings) | 1 |
 | `layout.placement` | `place_zone`, `ToolPlacement` | Deterministic procedural tool layout in aisle modules, plus stockers | 2 / 3 |
+| `layout.cleanroom_architecture` | `CleanroomArchitecture` | FFU ceiling strips, return chases and dry coils, plenum, columns, sub-fab support units under each tool, sized mains, sensors (Phase 2) | 2 |
 | `layout.amhs_network` | `RailNetwork` | Directed OHT track graph: interbay loop, intrabay loops, crossovers, airlock spur, bridge; Dijkstra with caches | 5 |
 | `process.equipment` | `EquipmentType`, `EquipmentCatalog` | 32 equipment types with provenance-tagged parameters | 3 |
 | `process.route` | `Route`, `RouteStep` | Template expansion of modules into the 163-step route, rework links | 4 |
 | `process.timing` | `step_time` | Physics-based processing time per time model | 4 / 7 |
 | `process.capacity` | `plan_capacity` | Static capacity plan, used to size tool counts | 4 / 8 |
-| `physics.*` | pure functions | Deal-Grove, Rayleigh and DOF, implant charge counting, Preston, pump-down, furnace and RTP cycles, ISO 14644-1, orifice pressurisation, fan law, cooling-tower balance, yield models, diffusion budget, solar position | 7 |
+| `physics.*` | pure functions | Deal-Grove, Rayleigh and DOF, implant charge counting, Preston, pump-down, furnace and RTP cycles, ISO 14644-1 (class limits, Annex A sampling plan), orifice pressurisation, fan curves and operating points, power-law airflow networks, psychrometrics, recovery time, cooling-tower balance, yield models, diffusion budget, solar position | 2 / 7 |
 | `fab.tool` | `Tool`, `E10` | SEMI E10 state machine and time-in-state accounting | 3 / 5 |
 | `fab.lot` | `Lot`, `LotStatus` | FOUP lot (25 wafers), history, defect density, yield bookkeeping | 4 |
 | `fab.dispatch` | `Dispatcher` | FIFO / EDD / SPT / CR dispatch rules, hot lots, setup avoidance, full-batch-first batching | 5 / 8 |
 | `fab.amhs` | `AMHS`, `TransportJob` | OHT fleet with nearest-vehicle assignment and AGV fleet; move timetables | 5 |
 | `fab.quality` | `QualitySystem`, `SPCChart` | SPC (Western Electric rules 1–2), excursions, inspection UCL, rework and holds | 4 / 8 |
-| `fab.utilities` | `Facility`, `CleanroomZone` | Electrical, cooling plant, HVAC, cleanroom zones, UPW, water, gases, chemicals and logistics, costs | 6 / 7 |
+| `fab.cleanroom` | `CleanroomSystem`, `ZoneAir` | Air path, pressurisation network and alarms, personnel, humidity, particles, ISO 14644-1 certification, operator scenarios, design validation (Phase 2) | 2 / 6 / 7 |
+| `fab.utilities` | `Facility` | Electrical, sub-fab power, cooling plant, HVAC loads, UPW, water, gases, chemicals and logistics, costs | 6 / 7 |
 | `fab.kpi` | `KPITracker` | Rolling-window KPIs, bottleneck ranking, Little's-law check, history | 8 |
 | `fab.alarms` | `AlarmManager` | Active alarms, event log, severities | 8 |
 | `fab.model` | `FabModel` | Builds the factory and implements the MES lot life-cycle and equipment events; snapshot and frame API | 1–8 |
 | `runtime.runner` | `SimulationRunner` | Real-time pacing, subscriber queues, resynchronisation | 8 |
 | `api.app` | `create_app` | REST and WebSocket service, static web hosting | 8 |
 | `persistence.recorder` | `PostgresRecorder` | Database writer | 8 |
-| `render` | `site_plan_svg`, `fab_plan_svg` | Documentation drawings generated from master data | 1 |
+| `render` | `site_plan_svg`, `fab_plan_svg`, `section_svg` | Documentation drawings generated from master data (site plan, Fab 1 plan, Fab 1 section) | 1 / 2 |
 
 ## 5. Behaviour: the lot life cycle
 
@@ -206,6 +208,10 @@ yellow-light litho. **Technical** colours zones by ISO class and shows schematic
   part type, for example tool bodies, chambers, status lights, vehicles, FOUPs), CSS2D labels, canvas
   charts, and no UI framework. The client interpolates vehicles and FOUPs from move timetables
   (t0–t4), so motion stays smooth at any simulation speed while frames arrive at only 4 Hz.
+  `scene/cleanroom.ts` (Phase 2) draws the architecture from `/cleanroom/architecture`:
+  * instanced FFU strips, dry coils, columns, sub-fab units, people and certification pins;
+  * fab levels and a section cut through local clipping planes;
+  * wall openings for the walk-through route.
 * **Phase 9: Unreal Engine 5 client.** A C++ plugin (`FabTwinLink`) holds the WebSocket client
   (UE `WebSockets` module), a REST client (`HTTP` module) and a replicated state store. It spawns
   instanced static meshes from `/layout`. Equipment meshes come from Blender (one asset per equipment
@@ -233,13 +239,13 @@ foundation release the API is unauthenticated and meant for local use.
 
 ## 11. Non-functional requirements and current status
 
-| Requirement | Target | Status (0.1) |
+| Requirement | Target | Status (0.2) |
 |-------------|--------|--------------|
-| Faster-than-real-time simulation | ≥ 7200× at reference scale | About 86,000× of CPU headroom (1 s per simulated day) |
+| Faster-than-real-time simulation | ≥ 7200× at reference scale | About 55,000× of CPU headroom (≈ 1.6 s per simulated day including the Phase 2 cleanroom systems; 1 s in 0.1) |
 | Telemetry latency | < 500 ms to clients | 250 ms frames |
 | Determinism | Bit-identical results for a seed | Tested (`test_determinism`) |
-| Test coverage of physics | Every REAL equation against a published value | 15 physics tests, 57 tests in total |
-| Provenance completeness | 100 % of numeric master data tagged | 752 parameters tagged (15 REAL, 670 ESTIMATED, 42 SIMPLIFIED, 25 FICTIONAL) |
+| Test coverage of physics | Every REAL equation against a published value | 26 physics and 29 cleanroom-system test cases, 87 tests in total |
+| Provenance completeness | 100 % of numeric master data tagged | 880 parameters tagged (18 REAL, 788 ESTIMATED, 46 SIMPLIFIED, 28 FICTIONAL) |
 | Web client frame rate | 60 fps on an integrated GPU at campus scale | Instanced rendering; to be profiled in Phase 9 |
 | Portability | Windows 11 and Linux | Pure-Python core; web client is browser-only |
 

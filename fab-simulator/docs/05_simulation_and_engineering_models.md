@@ -117,14 +117,18 @@ Evaluated every 300 s of simulated time.
 | System | Model | Provenance |
 |--------|-------|------------|
 | Tool power | Idle in SBY; run in PRD; idle + 0.8·(run − idle) in ENG; 0.6 × idle in SDT; 0.5 × idle in UDT | ESTIMATED / SIMPLIFIED |
-| Electrical total | Tools + sub-fab pumps and abatement + FFUs + MAU fans + exhaust fans + chillers + pumps + tower fans + UPW + WWT + N₂ ASU + CDA + house vacuum + lighting + heating + offices. MVA = MW / PF; transformer loading; N-1 check. | ESTIMATED inputs |
-| Fan power | P = Q·Δp / η (MAU, exhaust); FFU fan law P ∝ (v/v₀)³ | REAL relations, ESTIMATED inputs |
-| Cooling | Load = 0.9 × (tools + pumps) + FFUs + lighting + MAU fans + outdoor-air sensible cooling; chillers staged ⌈load/(0.9·cap)⌉, N+1 check; P = load/COP | SIMPLIFIED (latent loads ignored) |
+| Sub-fab | Per tool: dry pumps (4 kW, 60 % when not processing), abatement by type, chillers, RF racks, EUV source auxiliaries, from the tool type's support-unit list | ESTIMATED |
+| Electrical total | Tools + sub-fab + FFUs + MAU fans + exhaust fans + chillers + pumps + tower fans + UPW + WWT + N₂ ASU + CDA + house vacuum + lighting + heating/humidification + offices. MVA = MW / PF; transformer loading; N-1 check. | ESTIMATED inputs |
+| Fan power | P = Q·Δp / η (MAU, exhaust, FFUs); FFU flow and pressure from fan curves solved against the system curves (Phase 2, [09](09_cleanroom_architecture.md)) | REAL relations, ESTIMATED inputs |
+| Cooling | Load = 0.9 × (tools + sub-fab) + FFUs + lighting + MAU fans + people + outdoor-air sensible cooling + MAU dehumidification; chillers staged ⌈load/(0.9·cap)⌉, N+1 check; P = load/COP | SIMPLIFIED |
 | Cooling tower | E = Q/h_fg; B = E/(COC − 1) − D; M = E + B + D | REAL balance (`COOLING_TOWER_BALANCE`), h_fg ≈ 2.43 MJ/kg |
 | Outdoor climate | T_out = mean + seasonal·cos(2π(doy − 200)/365) + diurnal·cos(2π(h − 15)/24) | FICTIONAL climate |
-| Cleanroom airflow | Q_recirc = A·coverage·v; FFUs = ⌈A·coverage / 1.44 m²⌉ | ESTIMATED design inputs |
-| Cleanroom particles | Well-mixed balance: C = (G + Q_oa(1 − η_oa)C_out) / (Q_r·η + Q_oa); G = people·emission + area·tool emission; class N = log₁₀C + 2.08·log₁₀(D/0.1) | ISO formula REAL (`ISO_14644_1`); filter classes REAL (`EN_1822`); emissions ESTIMATED; well-mixed SIMPLIFIED |
-| Pressurisation | Δp = (ρ/2)·(Q_offset / (C_d·A_leak))², A_leak = envelope + door-open fraction × door area (Poisson entries) | Orifice equation REAL (`ORIFICE_LEAKAGE`), C_d = 0.61; leakage ESTIMATED |
+| Cleanroom airflow | Generated FFU ceiling (1.2 m modules in strips); quadratic fan curves against filter (linear), raised floor and waffle slab (orifice on the open area), shared sub-fab / chase / dry-coil return; FFU failures and repairs | Relations REAL; curve shape SIMPLIFIED; design values ESTIMATED |
+| Cleanroom particles | Well-mixed balance: C = (G + Q_oa(1 − η_oa)C_out) / (Q_r·η + Q_oa) with the live recirculation and occupancy; class N = log₁₀C + 2.08·log₁₀(D/0.1) | ISO formula REAL (`ISO_14644_1`); filter classes REAL (`EN_1822`); emissions ESTIMATED; well-mixed SIMPLIFIED |
+| Pressurisation | Multizone power-law network Q = C·Δpⁿ (12 spaces, envelope cracks n = 0.65, doors and openings n = 0.5), Newton-Raphson; make-up air set for the set points with doors closed; doors sampled from personnel, material and lot traffic; alarms with a 120 s delay | Method REAL (`AIRFLOW_NETWORK`, `ORIFICE_LEAKAGE`); leakage and set points ESTIMATED; instantaneous door states SIMPLIFIED |
+| Humidity | Moisture balance per building air system; MAU dew-point control with latent feed-forward; Magnus psychrometrics; dehumidification to the chillers, adiabatic humidification to the heating plant | Relations REAL (`PSYCHROMETRICS`); control SIMPLIFIED; outdoor RH FICTIONAL |
+| Personnel | Two 12 h shifts, head-counts per building, gowning transits with a shift-change surge, 75 W / 55 W per person | ESTIMATED; schedule FICTIONAL |
+| Certification | ISO 14644-1:2015 Annex A sampling plan and acceptance; simulated counts (lognormal spatial factor, Poisson) | Procedure REAL (`ISO_14644_1`); counts SIMPLIFIED |
 | Zone temperature | C·dT/dt = Q_air − ρc_p·Q_r·(T − T_supply); PI supply-air control with a lagged feed-forward; explicit Euler sub-stepping | SIMPLIFIED lumped model |
 | UPW | Production = used + baseline; feed = production / 0.70 recovery; resistivity 18.2 MΩ·cm with a slight degradation near capacity; TOC | Purity limit REAL (`UPW`); recovery, kWh/m³ ESTIMATED |
 | Water balance | City water = UPW feed + tower make-up + domestic − reclaim (45 % of used UPW) | ESTIMATED |
@@ -161,6 +165,11 @@ Evaluated every 300 s of simulated time.
 * Implant charge counting, Preston, pump-down, cooling-tower balance, orifice round trip, fan law,
   negative-binomial → Poisson limit, dies per wafer, solar noon azimuth = 180°.
 
+**Cleanroom systems** (`tests/test_cleanroom.py`, Phase 2): saturation pressure against tabulated
+values; network against the orifice equation and mass balance; fan operating point; ISO 14644-1
+sampling table and sample volumes; set points held with doors closed; design-validation and scenario
+alarms; passing and failing certifications. Details in [09](09_cleanroom_architecture.md).
+
 **Model invariants** (`tests/test_layout_and_model.py`): E10 fractions sum to 1; tools inside zones
 and non-overlapping; rail network strongly connected; lot/tool consistency; determinism; telemetry
 frames well-formed.
@@ -189,12 +198,15 @@ real data the project obtains, replacing ESTIMATED values and re-tagging them as
 | A1 | Simplified 163-step route; one route for both products | Shorter raw process time, lower days per mask layer | Product-specific routes, longer FEOL/MOL (4) |
 | A2 | Exponential failures and repairs | Variability may be under- or over-stated | Weibull/lognormal from data (5) |
 | A3 | No OHT congestion or blocking | Transport times optimistic at high load | Zone-blocking model (5) |
-| A4 | Operators always available | No staffing-induced waiting | Shift and operator model (8) |
+| A4 | Operators always available (cleanroom staffing exists since Phase 2 but does not gate tools) | No staffing-induced waiting | Operator assignment to tools (8) |
 | A5 | Well-mixed cleanroom particle model | Zone average, not work-height concentration | Coarse CFD or zonal model; offline CFD maps (7) |
 | A6 | Lumped zone thermal model | No spatial gradients | Multi-node model per bay (7) |
-| A7 | Latent HVAC loads ignored | Underestimates cooling in humid climates | Psychrometric MAU model (6) |
+| A7 | ~~Latent HVAC loads ignored~~ resolved in Phase 2 (MAU moisture balance); MAU dehumidify-and-reheat sensible penalty not modelled | Small underestimate of MAU cooling in humid climates | Full MAU coil sequence (6) |
 | A8 | Thin dry oxides via Deal-Grove with xᵢ = 0 | Conservative (long) oxidation times below 25 nm | Massoud thin-oxide model (7) |
 | A9 | Linear Preston CMP | No pattern-dependent dishing or erosion | Pattern-density model (7) |
 | A10 | Defect adders linear in time since PM | Simplified tool-condition physics | Data-driven chamber-health model (8) |
 | A11 | Cost model is fictional | Not a business case | Replace with project-specific data (8) |
 | A12 | Fictional site, climate and wind | Demonstration only | Site-specific data (1) |
+| A13 | Constant-volume pressurisation without room-pressure controllers; door states sampled at each update | Transients shown as snapshots; no controller recovery dynamics | Dynamic door events and controllers (6) |
+| A14 | One FFU type per zone; lumped shared return path | No per-FFU or per-chase imbalance | FFU groups per bay, chase-level network (7) |
+| A15 | Certification counts from the zone average with a lognormal spatial factor | No real spatial structure around sources | Zonal or CFD concentration maps (7) |

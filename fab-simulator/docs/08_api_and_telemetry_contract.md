@@ -35,7 +35,12 @@ talks to the simulation through this contract. The OpenAPI description is genera
 | POST | `/lots/{id}/command` | `{"action": "hot" \| "normal"}` |
 | GET | `/kpi` | Latest KPI sample (section 4) |
 | GET | `/kpi/history?metrics=a,b&points=600` | Time series `[[t, value], …]` |
-| GET | `/facility` | Utilities and cleanroom state |
+| GET | `/facility` | Utilities and cleanroom state (includes `cleanroom` zones and `cleanroom_system`) |
+| GET | `/cleanroom/architecture` | Static cleanroom architecture (section 2.1); cache it |
+| GET | `/cleanroom` | Live cleanroom state: zones + air path, spaces, links, humidity, personnel, make-up air, certifications, scenarios |
+| POST | `/cleanroom/certification` | `{"zone": "Z_LITHO", "state": "operational" \| "at_rest"}` → simulated ISO 14644-1 test with every sampling location |
+| GET | `/cleanroom/certification`, `/cleanroom/certification/{zone}` | Last result per zone (summary), full result with locations |
+| POST | `/cleanroom/command` | `{"action": "hold_door" \| "mau_trip" \| "ffu_fail" \| "particle_source" \| "clear", "target": id, "minutes": 30, "value": x}` |
 | GET | `/alarms?recent=100` | Active alarms, recent events, counts |
 | GET | `/spc`, `/spc/{recipe}` | SPC chart list and points (target, σ, spec and control limits) |
 | GET | `/sim` | Runner status (speed, paused, events, step time) |
@@ -45,6 +50,35 @@ talks to the simulation through this contract. The OpenAPI description is genera
 | GET | `/snapshot` | Same payload as the WebSocket snapshot |
 
 Errors use HTTP status codes with `{"detail": "..."}`: 400 invalid command, 404 unknown id.
+
+### 2.1 Cleanroom architecture (`/cleanroom/architecture`, Phase 2)
+
+Plan coordinates in metres; boxes are `[kind, x, y, z, sx, sy, h, ref]`: plan centre, base
+elevation, size along x and y, height and an optional reference (the tool a sub-fab unit serves).
+
+| Field | Content |
+|-------|---------|
+| `ffu_strips` | `[zone, x, y0, y1, ceiling_z, modules]`: north-south strips of 1.2 m FFUs |
+| `chases`, `dcc` | Return chases (rect, z range, face area, coil count) and dry-coil module boxes |
+| `plenum`, `levels`, `columns`, `column_size_m` | Supply plenum box, building levels, sub-fab column grid |
+| `subfab_boxes` | Dry pumps, abatement, chillers, RF racks, EUV source modules under their tools |
+| `mains` | `{id, service, kind: pipe \| duct, size: [d] \| [w, h], points: [[x, y, z], …]}` |
+| `sensors` | Particle counters and DP transmitters `{id, kind, zone, x, y, z}` |
+| `spaces`, `doors` | Pressurised spaces (rect, floor z, set point, rank, label position) and door positions |
+| `zones` | Per zone: filter, efficiency, FFU count, design velocity, fan shut-off and free delivery, floor open area, space |
+| `design_loads`, `return_design`, `network_design`, `door_traffic_design_per_h` | Sizing basis of the mains, return path and make-up air |
+
+`facility.cleanroom_system` (every facility update) carries:
+
+* `air_path`: recirculation, coil face velocity, return Δp, FFU count, failures and power, dry-coil
+  load;
+* `spaces[]`: `p_pa`, `target_pa`, `alarm_below_pa`, `doors_open` and `status` (OK, LOW or NEGATIVE);
+* `links[]`: flow, Δp, `state` (closed, open, held or fixed) and `status` (OK, LOW or REVERSED);
+* `humidity{FAB1, TEST, AP}`, `outdoor`, `personnel`, `traffic_per_h`, `mau`, `certifications` and
+  `scenarios`.
+
+Each `facility.cleanroom[]` zone adds `space`, `ffu_failed`, `fan_dp_pa`, `dp_breakdown_pa{…}`, `ach`,
+`recovery_100_s`, `room_downflow_mps` and `ffu_power_w_each` to the Phase 1 fields.
 
 ## 3. WebSocket `/ws/telemetry`
 
@@ -116,6 +150,7 @@ Compact rows:
 
 Severities: info, warning, major, critical. Categories include `tool_down`, `spc_ooc`,
 `spc_rework`, `spc_pm`, `defect_excursion`, `cleanroom_pressure`, `cleanroom_particles`,
+`pressure_reversal`, `pressure_cascade`, `door_ajar`, `certification`, `cleanroom_scenario`,
 `cooling_redundancy`, `chemical_low`, `chemical_empty`, `logistics`, `operations`.
 
 ### 3.5 Back-pressure

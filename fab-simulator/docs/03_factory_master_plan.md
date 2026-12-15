@@ -100,14 +100,24 @@ eleven roads.
 * **Airflow.** FFUs push air through ULPA (litho) or HEPA filters down through the room, through the
   raised floor and waffle slab, into the sub-fab and side return chases, and back up to the supply
   plenum. Make-up air units on the roof replace exhaust air and keep the room pressurised.
-* **Pressure cascade.** Design +12 Pa against the adjacent less-clean space, with an alarm below 5 Pa,
-  within the 5–20 Pa band cited from ISO 14644-4 guidance (`ISO_14644_4`). Door openings at airlocks
-  temporarily raise the leakage area, and the simulation shows the resulting pressure dips.
+* **Pressure cascade.** Set points relative to outdoors rise step by step along the personnel route:
+  lobby 2.5 Pa → pre-gown 5 → gowning room 10 → air showers 12.5 → ballroom 15 → litho enclosure 20.
+  The material route is dock 1 → airlock 10 → ballroom. The AMHS bridge (13) and the back-end
+  cleanrooms (10, final test 5) complete the cascade. Steps of 2–5 Pa sit within the usual 5–20 Pa
+  band between classes (`ISO_14644_4`). Doors open with the simulated traffic and the pressures dip
+  for a moment; see [09](09_cleanroom_architecture.md) for the network model and the alarms.
 * **Yellow-light lithography.** The litho zone is lit without short wavelengths, so resist is not
   exposed. It is rendered with amber ceiling panels.
-* **Personnel and material entry.** Personnel enter from the gowning building through air showers
-  (west wall). Consumables and raw-wafer FOUPs enter through a material transfer airlock (east wall).
-  Finished front-end lots leave through the enclosed AMHS bridge to Probe & Test (south wall).
+* **Personnel and material entry.** Personnel enter from the gowning building (lobby, pre-gown,
+  gowning room, two interlocked air-shower tunnels) through the west wall. Consumables and raw-wafer
+  FOUPs enter through a material transfer airlock from the east receiving dock. Finished front-end
+  lots leave through the enclosed AMHS bridge to Probe & Test (south wall).
+* **Return path and sub-fab.** Return air passes through the perforated raised floor and the waffle
+  slab into the sub-fab, then rises in the north and south return chases through 277 dry cooling coil
+  modules into the supply plenum. Every front-end tool has its pumps, abatement, chillers and RF racks
+  directly below it in the sub-fab, next to the PCW, UPW, CDA and N₂ mains and four exhaust duct
+  banks. See [09](09_cleanroom_architecture.md) and the generated section drawing
+  `img/fab1_section.svg`.
 
 ### 4.3 Zoning plan
 
@@ -116,21 +126,22 @@ eleven roads.
 | Zone | Rect (m) | Area | ISO class | FFU coverage / face velocity | FFUs | Filter | Recirculation | Tool groups (tools at reference scale) |
 |------|----------|------|-----------|------------------------------|------|--------|---------------|----------------------------------------|
 | Z_WET Wet clean | 428–500 × 536–632 | 6,912 m² | 6 | 35 % / 0.40 m/s | 1,680 | HEPA H14 | 968 m³/s | WET-SWC (30), SORT-MARK (2) |
-| Z_DIFF Diffusion & thermal | 500–580 × 536–632 | 7,680 m² | 6 | 30 % / 0.40 | 1,600 | HEPA H14 | 922 m³/s | FUR-OX (28), FUR-LPCVD (8), RTP (13) |
-| Z_IMP Ion implantation | 580–650 × 536–632 | 6,720 m² | 6 | 30 % / 0.40 | 1,400 | HEPA H14 | 806 m³/s | IMP-HC (10), IMP-MC (3) |
+| Z_DIFF Diffusion & thermal | 500–580 × 536–632 | 7,680 m² | 6 | 30 % / 0.40 | 1,520 | HEPA H14 | 875 m³/s | FUR-OX (28), FUR-LPCVD (8), RTP (13) |
+| Z_IMP Ion implantation | 580–650 × 536–632 | 6,720 m² | 6 | 30 % / 0.40 | 1,360 | HEPA H14 | 783 m³/s | IMP-HC (10), IMP-MC (3) |
 | Z_TF Thin film | 650–770 × 536–632 | 11,520 m² | 6 | 30 % / 0.40 | 2,400 | HEPA H14 | 1,382 m³/s | CVD-PE (9), CVD-MET (2), ALD (6), PVD (4), ECP (5) |
-| Z_CMP Planarisation | 770–852 × 536–632 | 7,872 m² | 6 | 30 % / 0.40 | 1,640 | HEPA H14 | 945 m³/s | CMP-DIEL (6), CMP-METAL (14) |
-| Z_LITHO Photolithography | 428–620 × 428–524 | 18,432 m² | **5** | 60 % / 0.45 | 7,680 | **ULPA U15** | 4,977 m³/s | LITHO-EUV (13), LITHO-ARFI (9), LITHO-KRF (15) |
+| Z_CMP Planarisation | 770–852 × 536–632 | 7,872 m² | 6 | 30 % / 0.40 | 1,600 | HEPA H14 | 922 m³/s | CMP-DIEL (6), CMP-METAL (14) |
+| Z_LITHO Photolithography | 428–620 × 428–524 | 18,432 m² | **5** | 60 % / 0.45 | 7,680 | **ULPA U15** + AMC | 4,977 m³/s | LITHO-EUV (13), LITHO-ARFI (9), LITHO-KRF (15) |
 | Z_ETCH Plasma etch & strip | 620–740 × 428–524 | 11,520 m² | 6 | 30 % / 0.40 | 2,400 | HEPA H14 | 1,382 m³/s | ETCH-COND (3), ETCH-DIEL (11), ASH (15) |
-| Z_METRO Metrology & test | 740–852 × 428–524 | 10,752 m² | 6 | 35 % / 0.40 | 2,614 | HEPA H14 | 1,505 m³/s | MET-CD (7), MET-OVL (7), MET-FILM (2), INSP-DEF (7), WAT (5) |
-| Z_PROBE Wafer sort (TEST) | 646–854 × 306–384 | 16,224 m² | 7 | 20 % / 0.35 | 2,254 | HEPA H14 | 1,136 m³/s | PROBE (12) |
-| Z_ASSY Assembly (AP) | 646–750 × 166–264 | 10,192 m² | 7 | 20 % / 0.35 | 1,416 | HEPA H14 | 713 m³/s | GRIND (2), DICE (2), BOND (7), MOLD (3) |
-| Z_FT Final test (AP) | 750–854 × 166–264 | 10,192 m² | 8 | 15 % / 0.30 | 1,062 | HEPA H14 | 459 m³/s | FT (7), FVI (2) |
+| Z_METRO Metrology & test | 740–852 × 428–524 | 10,752 m² | 6 | 35 % / 0.40 | 2,560 | HEPA H14 | 1,475 m³/s | MET-CD (7), MET-OVL (7), MET-FILM (2), INSP-DEF (7), WAT (5) |
+| Z_PROBE Wafer sort (TEST) | 646–854 × 306–384 | 16,224 m² | 7 | 20 % / 0.35 | 2,210 | HEPA H14 | 1,114 m³/s | PROBE (12) |
+| Z_ASSY Assembly (AP) | 646–750 × 166–264 | 10,192 m² | 7 | 20 % / 0.35 | 1,377 | HEPA H14 | 694 m³/s | GRIND (2), DICE (2), BOND (7), MOLD (3) |
+| Z_FT Final test (AP) | 750–854 × 166–264 | 10,192 m² | 8 | 15 % / 0.30 | 972 | HEPA H14 | 420 m³/s | FT (7), FVI (2) |
 
 Coverage, velocity, class allocation and filter choice are **ESTIMATED** design inputs. FFU counts
-and airflows are derived. Filter efficiencies (H14 ≥ 99.995 %, U15 ≥ 99.9995 %) are EN 1822 class
+come from the generated FFU ceiling (whole 1.2 m strips; Phase 2), and airflows are the fan operating
+points at design. Filter efficiencies (H14 ≥ 99.995 %, U15 ≥ 99.9995 %) are EN 1822 class
 limits (`EN_1822`). In normal operation the simulated zone-average particle levels correspond to
-about ISO 3.7–4.4, inside every zone's specification. This is a well-mixed indicator, not a
+about ISO 3.8–4.5, inside every zone's specification. This is a well-mixed indicator, not a
 work-height measurement (see [05](05_simulation_and_engineering_models.md)).
 
 **Tool layout.** Zones are filled with *aisle modules* (tools on both sides of an aisle with an

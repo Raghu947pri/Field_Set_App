@@ -37,9 +37,10 @@ In every master-data JSON file a numeric value is a **provenance tuple**:
 | Web client | Badge next to every parameter in the Engineering inspector; legend in the status bar; FICTIONAL badges on costs, site and products |
 | Documentation | Each document states the class of the figures it quotes |
 
-## 4. Current inventory (foundation release)
+## 4. Current inventory (release 0.2, Phase 2)
 
-752 registered parameters: **15 REAL, 670 ESTIMATED, 42 SIMPLIFIED, 25 FICTIONAL**.
+880 registered parameters: **18 REAL, 788 ESTIMATED, 46 SIMPLIFIED, 28 FICTIONAL**. The foundation
+release had 752 (15 / 670 / 42 / 25). Phase 2 added `data/cleanroom.json`.
 
 REAL parameters, all cited:
 
@@ -52,16 +53,27 @@ REAL parameters, all cited:
 | Wafers per FOUP | 25 | `SEMI_E47_1` |
 | HEPA H14 / ULPA U15 integral efficiency | 99.995 % / 99.9995 % | `EN_1822` |
 | Sharp-edged orifice discharge coefficient | 0.61 | `ORIFICE_LEAKAGE` |
+| ISO 14644-1 minimum single sample volume / time / counts at the class limit | 2 L / 1 min / 20 | `ISO_14644_1` |
 | UPW resistivity limit | 18.2 MΩ·cm | `UPW` |
 | Latent heat of water near 30 °C; air density; air c_p | 2.43 MJ/kg; 1.2 kg/m³; 1005 J/(kg·K) | `PHYSICAL_CONSTANTS` |
 
 Model constants hard-coded in `fabsim/physics` are also REAL and are documented in the docstrings
-with their reference ids: Deal-Grove C₁, E₁, C₂, E₂ and the (100) factor (`DEAL_GROVE`); the
-ISO 14644-1 class formula (`ISO_14644_1`); elementary charge and Boltzmann constant (SI 2019 exact
-values).
+with their reference ids:
 
-The FICTIONAL parameters are: the site (latitude, climate, wind), the wafer start rate of the
-reference scenario, the hot-lot share, the HV feeder configuration, and all prices and costs.
+* Deal-Grove C₁, E₁, C₂, E₂ and the (100) factor (`DEAL_GROVE`);
+* the ISO 14644-1 class formula and the Annex A Table A.1 sampling-location table (`ISO_14644_1`);
+* the 100:1 recovery relation (`ISO_14644_3`);
+* the Magnus saturation-pressure coefficients and the humidity-ratio constant 0.621945
+  (`PSYCHROMETRICS`);
+* the elementary charge and Boltzmann constant (SI 2019 exact values).
+
+The FICTIONAL parameters are:
+
+* the site (latitude, climate, wind, outdoor humidity);
+* the wafer start rate of the reference scenario and the hot-lot share;
+* the shift schedule;
+* the HV feeder configuration;
+* all prices and costs.
 
 ## 5. Reference register
 
@@ -81,6 +93,16 @@ design practice. Not yet checked against a primary source: yield-model papers, d
 textbook formula, EN 1822 class limits, vibration criteria, ASHRAE balances, pump-down equation,
 RCA clean paper, Little's law paper, solar declination formula and the KrF wavelength. These are
 well established but are flagged `checked: false` until a primary-source check is done.
+
+Phase 2 additions:
+
+* **Checked:** ISO 14644-1 Annex A (Table A.1 sampling locations, 27 × A/1000 above 1,000 m², minimum
+  sample volume and time); the ISO 14644-3 recovery test (secondary sources); LBNL fan-filter unit
+  test reports (pressure range and whole-unit efficiency); raised-floor panel open area (patent and
+  vendor sources).
+* **Flagged `checked: false`:** the Magnus coefficients (the paper was confirmed, the values were not
+  re-read), CONTAM power-law documentation, ASHRAE occupant heat gains and the personnel
+  particle-emission order of magnitude (Whyte).
 
 ## 6. Rules for contributors
 
