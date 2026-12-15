@@ -87,6 +87,14 @@ macro_rules! text_enum {
             }
         }
 
+        impl ::core::convert::TryFrom<::std::string::String> for $name {
+            type Error = $crate::DomainError;
+
+            fn try_from(value: ::std::string::String) -> ::core::result::Result<Self, Self::Error> {
+                value.parse()
+            }
+        }
+
         impl $crate::__private::serde::Serialize for $name {
             fn serialize<S>(&self, serializer: S) -> ::core::result::Result<S::Ok, S::Error>
             where
