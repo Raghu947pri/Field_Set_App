@@ -1,0 +1,12 @@
+# build outputs and caches
+out/
+.dem-cache/
+*.sql.gz
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+# generated load scripts (schemas/postgis/*.sql are tracked)
+/geo/*.sql

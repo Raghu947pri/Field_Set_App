@@ -1,0 +1,35 @@
+name: river-basin-twin
+
+on:
+  push:
+    paths: ["river_basin_twin/**", ".github/workflows/river-twin-ci.yml"]
+  pull_request:
+    paths: ["river_basin_twin/**", ".github/workflows/river-twin-ci.yml"]
+
+jobs:
+  geo-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: river_basin_twin/geo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: river_basin_twin/geo/pyproject.toml
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Test
+        run: pytest -q
+      - name: Build the quick reference basin
+        run: basin-geo build --preset srb01-quick --out ../out/quick --no-quicklook
+      - name: Validate the package manifest
+        run: |
+          python - <<'PY'
+          import json, jsonschema
+          m = json.load(open("../out/quick/manifest.json"))
+          jsonschema.validate(m, json.load(open("../schemas/basin-data-package.schema.json")))
+          print("manifest valid:", m["package_id"][:16])
+          PY
