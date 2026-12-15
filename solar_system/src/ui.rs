@@ -9,6 +9,7 @@ use bevy_egui::EguiContexts;
 use crate::camera::{FocusBody, MainCamera, ResetCamera, FIELD_OF_VIEW};
 use crate::data::{BodyData, BodyId, AU_KM, SPEED_OF_LIGHT_KM_S};
 use crate::physics::{BodyState, BodyStates, SimClock, MAX_DAYS_PER_SECOND};
+use crate::procedural::TextureProgress;
 use crate::{AppSet, Selection, UiCapture, VisualSettings};
 
 pub struct UiPlugin;
@@ -78,6 +79,7 @@ fn hud(
     mut capture: ResMut<UiCapture>,
     states: Res<BodyStates>,
     diagnostics: Res<DiagnosticsStore>,
+    textures: Res<TextureProgress>,
     mut focus_events: EventWriter<FocusBody>,
     mut reset_events: EventWriter<ResetCamera>,
     mut theme_applied: Local<bool>,
@@ -92,8 +94,8 @@ fn hud(
         time_bar(ctx, &mut clock, &mut selection, &mut reset_events);
         navigator(ctx, &mut settings, &mut selection, &mut focus_events);
         inspector(ctx, selection.body, &states, &clock);
+        performance_overlay(ctx, &diagnostics, &textures);
     }
-    performance_overlay(ctx, &diagnostics);
 
     capture.pointer = ctx.wants_pointer_input() || ctx.is_pointer_over_area();
     capture.keyboard = ctx.wants_keyboard_input();
@@ -567,7 +569,7 @@ fn live_grid(ui: &mut egui::Ui, id: BodyId, state: &BodyState, states: &BodyStat
 // Performance overlay
 // ---------------------------------------------------------------------------
 
-fn performance_overlay(ctx: &egui::Context, diagnostics: &DiagnosticsStore) {
+fn performance_overlay(ctx: &egui::Context, diagnostics: &DiagnosticsStore, textures: &TextureProgress) {
     let fps = diagnostics
         .get(&FrameTimeDiagnosticsPlugin::FPS)
         .and_then(|d| d.smoothed())
@@ -600,6 +602,20 @@ fn performance_overlay(ctx: &egui::Context, diagnostics: &DiagnosticsStore) {
                         )
                         .wrap_mode(egui::TextWrapMode::Extend),
                     );
+                    if !textures.is_complete() {
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(format!(
+                                    "textures {}/{}  {:.1} s",
+                                    textures.completed, textures.total, textures.elapsed_secs
+                                ))
+                                .monospace()
+                                .small()
+                                .color(MUTED),
+                            )
+                            .wrap_mode(egui::TextWrapMode::Extend),
+                        );
+                    }
                 });
         });
 }

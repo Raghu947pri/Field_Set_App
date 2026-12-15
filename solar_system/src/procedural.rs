@@ -1134,7 +1134,28 @@ fn generate_surface(id: BodyId) -> SurfaceSet {
         BodyId::Jupiter => jupiter_surface(),
         BodyId::Saturn => saturn_surface(),
         BodyId::Uranus => uranus_surface(),
-        BodyId::Neptune | BodyId::Sun => neptune_surface(),
+        BodyId::Neptune => neptune_surface(),
+        // The Sun is shaded entirely on the GPU by the plasma shader; a tiny
+        // solid map keeps this function total.
+        BodyId::Sun => solid_surface(rgb(1.0, 0.82, 0.45)),
+    }
+}
+
+fn solid_surface(color: Vec3) -> SurfaceSet {
+    let texels = vec![
+        Texel {
+            color,
+            alpha: 1.0,
+            height: 0.0,
+            roughness: 1.0,
+        };
+        8
+    ];
+    SurfaceSet {
+        albedo: encode_color(&texels, 4, 2, false),
+        normal: None,
+        roughness: None,
+        clouds: None,
     }
 }
 
@@ -2037,7 +2058,7 @@ fn spawn_solar_system(
     states: Res<BodyStates>,
 ) {
     // Planet maps are generated on background threads and applied as each
-    // finishes; until then every body shows a flat placeholder colour.
+    // finishes; until then every body shows its flat catalogue colour.
     commands.insert_resource(start_texture_jobs());
     let saturn_rings = saturn_ring_texture();
     let uranus_rings = uranus_ring_texture();
@@ -2096,17 +2117,17 @@ fn spawn_solar_system(
         let compensation = light_compensation(id);
         let (roughness, reflectance) = surface_finish(id);
         let [r, g, b] = id.data().color;
-        let placeholder = Color::srgb(r, g, b).to_linear();
+        let flat = Color::srgb(r, g, b).to_linear();
         let surface_material = standard_materials.add(StandardMaterial {
             base_color: Color::LinearRgba(LinearRgba::rgb(
-                placeholder.red * compensation * 0.6,
-                placeholder.green * compensation * 0.6,
-                placeholder.blue * compensation * 0.6,
+                flat.red * compensation * 0.6,
+                flat.green * compensation * 0.6,
+                flat.blue * compensation * 0.6,
             )),
             emissive: LinearRgba::rgb(
-                placeholder.red * NIGHT_SIDE_GLOW,
-                placeholder.green * NIGHT_SIDE_GLOW,
-                placeholder.blue * NIGHT_SIDE_GLOW,
+                flat.red * NIGHT_SIDE_GLOW,
+                flat.green * NIGHT_SIDE_GLOW,
+                flat.blue * NIGHT_SIDE_GLOW,
             ),
             perceptual_roughness: roughness,
             metallic: 0.0,
@@ -2312,7 +2333,7 @@ fn start_texture_jobs() -> TextureJobs {
     }
 }
 
-/// Swaps each body's placeholder material for its procedural maps as soon
+/// Swaps each body's flat-coloured material for its procedural maps as soon
 /// as the corresponding worker finishes.
 fn apply_generated_textures(
     mut commands: Commands,
