@@ -1,0 +1,198 @@
+{
+  "_comment": "Bibliography for every parameter tagged REAL (and for selected ESTIMATED values). 'checked' = true means the fact was cross-checked against the listed public source while this repository was prepared; false means it comes from standard textbooks/literature and must be verified before being relied on. Standards bodies sell the normative texts; links to secondary sources are given where the standard itself is paywalled.",
+  "references": [
+    {
+      "id": "ISO_14644_1",
+      "citation": "ISO 14644-1:2015 Cleanrooms and associated controlled environments - Part 1: Classification of air cleanliness by particle concentration.",
+      "used_for": "Class limit formula Cn = 10^N x (0.1/D)^2.08 (particles/m3 >= D um); ISO 5 = 3,520 /m3 at 0.5 um.",
+      "urls": [
+        "https://www.beckman.com/resources/industry-standards/iso-14644-1/terms-and-formulas",
+        "https://engineeringtoolbox.com/clean-rooms-iso-d_933.html"
+      ],
+      "checked": true
+    },
+    {
+      "id": "ISO_14644_4",
+      "citation": "ISO 14644-4 Cleanrooms - Design, construction and start-up (pressure differential guidance between zones of different class).",
+      "used_for": "Design band of 5-20 Pa between adjacent zones of different cleanliness (secondary source).",
+      "urls": ["https://testo.com/en-US/applications/cleanroom-pressure"],
+      "checked": true,
+      "note": "Secondary (instrument vendor) source; confirm clause against the purchased standard."
+    },
+    {
+      "id": "SEMI_E10",
+      "citation": "SEMI E10-0422 Specification for Definition and Measurement of Equipment Reliability, Availability, and Maintainability (RAM) and Utilization.",
+      "used_for": "Six basic equipment states: Productive, Standby, Engineering, Scheduled downtime, Unscheduled downtime, Non-scheduled.",
+      "urls": [
+        "https://store-us.semi.org/products/e01000-semi-e10-specification-for-definition-and-measurement-of-equipment-reliability-availability-and-maintainability-ram-and-utilization",
+        "https://reference.opcfoundation.org/specs/OPC-40001-1/c-3"
+      ],
+      "checked": true
+    },
+    {
+      "id": "SEMI_E79",
+      "citation": "SEMI E79-0422 Specification for Definition and Measurement of Equipment Productivity (OEE).",
+      "used_for": "OEE definition built on E10 time-in-state data. The simulator's OEE is a simplified A x P x Q form.",
+      "urls": [
+        "https://store-dev2.semi.org/products/e07900-semi-e79-specification-for-definition-and-measurement-of-equipment-productivity"
+      ],
+      "checked": true
+    },
+    {
+      "id": "SEMI_GEM300",
+      "citation": "SEMI E5 (SECS-II), E30 (GEM), E37 (HSMS), E40 (Process Job), E87 (Carrier Management), E90 (Substrate Tracking), E94 (Control Job), E116 (Equipment Performance Tracking).",
+      "used_for": "Naming of the future equipment-integration layer (real-tool connectivity in a production digital twin).",
+      "urls": ["https://www.semi.org/en/industry-groups/smart-manufacturing/standards", "https://cimetrix.com/gem300"],
+      "checked": true
+    },
+    {
+      "id": "SEMI_M1",
+      "citation": "SEMI M1 Specification for Polished Single Crystal Silicon Wafers.",
+      "used_for": "300 mm wafer, nominal thickness 775 um (typical +/-25 um in supplier specs).",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Wafer_(electronics)",
+        "https://store-us.semi.org/products/m00100-semi-m1-specification-for-polished-single-crystal-silicon-wafers"
+      ],
+      "checked": true,
+      "note": "Nominal values cross-checked in secondary sources; tolerances must be taken from the current SEMI M1 revision."
+    },
+    {
+      "id": "SEMI_E47_1",
+      "citation": "SEMI E47.1 Mechanical Specification for FOUPs Used to Transport and Store 300 mm Wafers.",
+      "used_for": "FOUP carrier with 25 wafer slots (13-slot variant exists), 10 mm slot pitch.",
+      "urls": [
+        "https://store-us.semi.org/products/e04701-semi-e47-1-mechanical-specification-for-foups-used-to-transport-and-store-300-mm-wafers",
+        "https://www.entegris.com/content/dam/product-assets/a300foups/datasheet-a300foups.pdf"
+      ],
+      "checked": true
+    },
+    {
+      "id": "DEAL_GROVE",
+      "citation": "B. E. Deal and A. S. Grove, 'General Relationship for the Thermal Oxidation of Silicon', J. Appl. Phys. 36, 3770 (1965); rate constants as tabulated in J. D. Plummer, M. D. Deal, P. B. Griffin, 'Silicon VLSI Technology' (Prentice Hall, 2000), Table 6-2.",
+      "used_for": "(111) Si, 1 atm: dry O2 C1=7.72e2 um2/h, E1=1.23 eV, C2=6.23e6 um/h, E2=2.0 eV; H2O C1=3.86e2 um2/h, E1=0.78 eV, C2=1.63e8 um/h, E2=2.05 eV; divide C2 by 1.68 for (100). Dry initial-regime offset x_i = 25 nm.",
+      "urls": [
+        "https://dunham.ece.uw.edu/ee528/notes/Chapter6.pdf",
+        "https://en.wikipedia.org/wiki/Deal%E2%80%93Grove_model"
+      ],
+      "checked": true,
+      "note": "Wet constants are quoted for pyrogenic steam (about 640 Torr H2O); no pressure correction is applied in the simulator (SIMPLIFIED)."
+    },
+    {
+      "id": "ASML_OPTICS",
+      "citation": "ASML, 'Lenses and mirrors' (lithography principles); imec, 'High-NA EUVL: a leap in resolution'.",
+      "used_for": "Rayleigh criterion CD = k1 x lambda / NA; ArF immersion NA 1.35; EUV 13.5 nm at NA 0.33 and 0.55 (High-NA); practical k1 floor 0.25.",
+      "urls": [
+        "https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors",
+        "https://www.imec-int.com/en/articles/high-na-euvl-next-major-step-lithography"
+      ],
+      "checked": true
+    },
+    {
+      "id": "PRESTON",
+      "citation": "F. W. Preston, 'The theory and design of plate glass polishing machines', J. Soc. Glass Technol. 11, 214 (1927); see also MIT CMP thesis chapter on removal-rate models.",
+      "used_for": "Removal rate MRR = kp x P x V. Its linearity is an approximation; non-linear variants exist.",
+      "urls": ["https://mit.edu/cmp/publications/thesis/jiunyulai/ch3.pdf"],
+      "checked": true
+    },
+    {
+      "id": "YIELD_MODELS",
+      "citation": "B. T. Murphy, 'Cost-size optima of monolithic integrated circuits', Proc. IEEE 52, 1537 (1964); C. H. Stapper, 'Defect density distribution for LSI yield calculations', IEEE Trans. Electron Devices 20, 655 (1973).",
+      "used_for": "Poisson Y = exp(-AD), Murphy Y = ((1 - exp(-AD))/AD)^2, negative binomial Y = (1 + AD/alpha)^-alpha.",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "DIES_PER_WAFER",
+      "citation": "J. L. Hennessy and D. A. Patterson, 'Computer Architecture: A Quantitative Approach' (die-per-wafer approximation).",
+      "used_for": "Gross dies per wafer = pi (d/2)^2 / S - pi d / sqrt(2 S).",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "UPW",
+      "citation": "MKS Instruments 'Ultrapure Water for Semiconductor Manufacturing'; Xylem 'Ultrapure water for microelectronics FAQs'; SEMI F63 / ASTM D5127 UPW guides.",
+      "used_for": "Resistivity 18.2 MOhm-cm at 25 C (theoretical about 18.2-18.25); treatment train RO -> EDI/IX -> UV(185 nm) TOC reduction -> polishing loop -> degasification -> UF; TOC < 1 ppb targets.",
+      "urls": [
+        "https://www.mks.com/n/semiconductor-ultrapure-water",
+        "https://www.xylem.com/en-ge/resources/faqs/ultrapure-water-for-microelectronics-faqs/",
+        "https://en.wikipedia.org/wiki/Ultrapure_water"
+      ],
+      "checked": true
+    },
+    {
+      "id": "FAB_CLEANROOM_DESIGN",
+      "citation": "R&D World fab cleanroom case study (ballroom with minienvironments, FFU coverage about 25%); ASU Semiconductor Cleanroom Facility Guidelines; Semiconductor Digest 'Enhancing cleanroom design with airflow modeling' (waffle slab 90 cm deep, 35% free area).",
+      "used_for": "Ballroom + minienvironment/FOUP concept, FFU partial coverage, through-floor return via waffle slab and sub-fab.",
+      "urls": [
+        "https://www.rdworldonline.com/?p=40260",
+        "https://www.asu.edu/fm/documents/project_guidelines/Semiconductor-Cleanroom-Facility-Guidelines.pdf",
+        "https://sst.semiconductor-digest.com/?p=42763"
+      ],
+      "checked": true,
+      "note": "Case-study values; used as ESTIMATED design inputs, not as universal facts."
+    },
+    {
+      "id": "EN_1822",
+      "citation": "EN 1822-1 High efficiency air filters (EPA, HEPA and ULPA) - filter classes H13/H14/U15-U17 by integral efficiency at MPPS.",
+      "used_for": "H14 >= 99.995 %, U15 >= 99.9995 % (MPPS integral efficiency).",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "VC_CRITERIA",
+      "citation": "C. G. Gordon, 'Generic criteria for vibration-sensitive equipment', Proc. SPIE 1619 (1991); H. Amick et al., 'Evolving criteria for research facilities: vibration' (2005).",
+      "used_for": "Vibration criterion curves VC-A 50, VC-B 25, VC-C 12.5, VC-D 6.25, VC-E 3.12 um/s (rms, one-third octave bands).",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "ORIFICE_LEAKAGE",
+      "citation": "ASHRAE Handbook - Fundamentals (airflow through openings / building leakage); standard orifice equation Q = Cd A sqrt(2 dP / rho).",
+      "used_for": "Room pressurisation from offset air through leakage area.",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "COOLING_TOWER_BALANCE",
+      "citation": "ASHRAE Handbook - HVAC Systems and Equipment (cooling towers); standard evaporation/blowdown balance: E = Q/h_fg, B = E/(COC-1).",
+      "used_for": "Cooling-tower make-up water model.",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "VACUUM_PUMPDOWN",
+      "citation": "J. F. O'Hanlon, 'A User's Guide to Vacuum Technology' (Wiley): ideal pump-down t = (V/S) ln(P0/P).",
+      "used_for": "Load-lock pump-down overhead in vacuum cluster tools.",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "RCA_CLEAN",
+      "citation": "W. Kern and D. A. Puotinen, 'Cleaning solutions based on hydrogen peroxide for use in silicon semiconductor technology', RCA Review 31, 187 (1970).",
+      "used_for": "SC-1 (NH4OH:H2O2:H2O) and SC-2 (HCl:H2O2:H2O) cleaning chemistries.",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "FACTORY_PHYSICS",
+      "citation": "W. J. Hopp and M. L. Spearman, 'Factory Physics' (Waveland); J. D. C. Little, 'A proof for the queuing formula L = lambda W', Operations Research 9, 383 (1961).",
+      "used_for": "Little's law WIP = TH x CT, X-factor = CT / raw process time, capacity planning.",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "SOLAR_DECLINATION",
+      "citation": "P. I. Cooper, 'The absorption of radiation in solar stills', Solar Energy 12, 333 (1969) - declination approximation.",
+      "used_for": "Approximate sun position for the day/night lighting cycle.",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "PHYSICAL_CONSTANTS",
+      "citation": "CODATA recommended values (elementary charge, Boltzmann constant); IAPWS properties of water (latent heat of vaporisation about 2.43 MJ/kg near 30 C); standard air properties (rho about 1.2 kg/m3, cp about 1005 J/kg K at 20 C).",
+      "used_for": "Implant charge counting, Arrhenius terms, cooling-tower evaporation, air-side heat balance.",
+      "urls": [],
+      "checked": false
+    }
+  ]
+}
