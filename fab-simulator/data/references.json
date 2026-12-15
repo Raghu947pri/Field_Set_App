@@ -4,10 +4,11 @@
     {
       "id": "ISO_14644_1",
       "citation": "ISO 14644-1:2015 Cleanrooms and associated controlled environments - Part 1: Classification of air cleanliness by particle concentration.",
-      "used_for": "Class limit formula Cn = 10^N x (0.1/D)^2.08 (particles/m3 >= D um); ISO 5 = 3,520 /m3 at 0.5 um.",
+      "used_for": "Class limit formula Cn = 10^N x (0.1/D)^2.08 (particles/m3 >= D um); ISO 5 = 3,520 /m3 at 0.5 um. Annex A Table A.1 minimum sampling locations N_L (27 x A/1000 above 1000 m2); minimum single sample volume for 20 counts at the class limit of the largest considered size, at least 2 L and 1 min; each location's average must be within the class limit.",
       "urls": [
         "https://www.beckman.com/resources/industry-standards/iso-14644-1/terms-and-formulas",
-        "https://engineeringtoolbox.com/clean-rooms-iso-d_933.html"
+        "https://engineeringtoolbox.com/clean-rooms-iso-d_933.html",
+        "https://cleanroom.net/faqs/what-is-the-minimum-number-of-sampling-locations-relating-to-the-area-of-the-cleanroom/"
       ],
       "checked": true
     },
@@ -201,6 +202,61 @@
       "urls": ["https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors"],
       "checked": false,
       "note": "Well-established physical value; the linked page was not verified to state 248 nm explicitly."
+    },
+    {
+      "id": "ISO_14644_3",
+      "citation": "ISO 14644-3 Cleanrooms and associated controlled environments - Part 3: Test methods (recovery test).",
+      "used_for": "100:1 recovery time; for a well-mixed space C(t) = C0 exp(-ACH t), so t(100:1) = ln(100)/ACH.",
+      "urls": ["https://www.beckman.com/resources/industry-standards/iso-14644/iso-14644-3"],
+      "checked": true,
+      "note": "Secondary sources; recovery test is intended for non-unidirectional airflow spaces."
+    },
+    {
+      "id": "PSYCHROMETRICS",
+      "citation": "O. A. Alduchov and R. E. Eskridge, 'Improved Magnus form approximation of saturation vapor pressure', J. Appl. Meteor. 35, 601 (1996); ASHRAE Handbook - Fundamentals, Psychrometrics.",
+      "used_for": "e_s = 610.94 exp(17.625 T/(T + 243.04)) Pa; humidity ratio W = 0.621945 p_w/(p - p_w).",
+      "urls": ["https://www.osti.gov/biblio/548871"],
+      "checked": false,
+      "note": "Paper confirmed; coefficient values from the paper's recommended form, not re-read in this session."
+    },
+    {
+      "id": "AIRFLOW_NETWORK",
+      "citation": "NIST CONTAM multizone airflow and contaminant transport model documentation (power-law airflow elements Q = C dP^n).",
+      "used_for": "Multizone pressurisation network with power-law leakage paths, n between 0.5 (orifice) and 1 (laminar).",
+      "urls": ["https://www.nist.gov/node/1326311"],
+      "checked": false
+    },
+    {
+      "id": "LBNL_FFU",
+      "citation": "Lawrence Berkeley National Laboratory, fan-filter unit energy performance test reports (LBNL-61684 and related).",
+      "used_for": "FFUs at 0.3-0.45 m/s exit velocity mostly operate at 100-200 Pa total pressure; whole-unit efficiency.",
+      "urls": ["https://eta-publications.lbl.gov/sites/default/files/lbnl-61684.pdf"],
+      "checked": true
+    },
+    {
+      "id": "RAISED_FLOOR",
+      "citation": "Clean room perforated floor panel patents and vendor data (perforated panels about 25 % open area; grated panels up to about 59 %).",
+      "used_for": "Open-area fraction of perforated raised-floor panels.",
+      "urls": [
+        "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4791763",
+        "https://cleanroomspecialists.squarespace.com/raised-floors"
+      ],
+      "checked": true,
+      "note": "Secondary / vendor sources; ESTIMATED design value."
+    },
+    {
+      "id": "ASHRAE_OCCUPANT_HEAT",
+      "citation": "ASHRAE Handbook - Fundamentals, Nonresidential cooling and heating load calculations (heat gain from occupants).",
+      "used_for": "Sensible and latent heat gains of a person doing light work.",
+      "urls": [],
+      "checked": false
+    },
+    {
+      "id": "WHYTE_CLEANROOM",
+      "citation": "W. Whyte, 'Cleanroom Technology: Fundamentals of Design, Testing and Operation' (Wiley).",
+      "used_for": "Order of magnitude of airborne particle dispersion from gowned personnel.",
+      "urls": [],
+      "checked": false
     }
   ]
 }

@@ -42,6 +42,7 @@ class EquipmentType:
     cd_drift_nm_per_100h: float
     cost_musd: float
     building: str
+    subfab: dict[str, Any] = field(default_factory=dict)
     refs: list[str] = field(default_factory=list)
     raw: dict[str, Any] = field(default_factory=dict, repr=False)
 
@@ -86,6 +87,7 @@ class EquipmentType:
             "quality": {k: parse_param(v).to_dict() for k, v in raw.get("quality", {}).items()},
             "cost_musd": parse_param(raw.get("cost_musd", [0, "MUSD", "E"])).to_dict(),
             "availability_estimate": round(self.availability, 4),
+            "subfab": self.subfab,
             "refs": self.refs,
         }
 
@@ -135,6 +137,7 @@ def build_equipment_type(raw: dict[str, Any]) -> EquipmentType:
         cd_drift_nm_per_100h=_num(quality.get("cd_drift_nm_per_100h")),
         cost_musd=_num(raw.get("cost_musd")),
         building=raw.get("building", "FAB1"),
+        subfab=dict(raw.get("subfab", {})),
         refs=list(raw.get("refs", [])),
         raw=raw,
     )

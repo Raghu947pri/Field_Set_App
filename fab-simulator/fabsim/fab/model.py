@@ -34,6 +34,7 @@ from ..process.timing import gross_dies, step_time
 from ..provenance import ParamRegistry, value_of
 from .alarms import AlarmManager
 from .amhs import AMHS, TransportJob
+from .cleanroom import CleanroomSystem
 from .dispatch import Dispatcher
 from .kpi import KPITracker
 from .lot import Lot, LotStatus
@@ -62,6 +63,7 @@ class FabModel:
         self.registry.register_tree("site", self.data.campus["site"])
         self.registry.register_tree("fab_layout", {k: v for k, v in self.data.fab_layout.items() if k != "_comment"})
         self.registry.register_tree("utilities", {k: v for k, v in self.data.utilities.items() if k != "_comment"})
+        self.registry.register_tree("cleanroom", {k: v for k, v in self.data.cleanroom.items() if k != "_comment"})
         self.registry.register_tree("process.lot", self.data.process["lot"])
         self.registry.register_tree("scenario", {k: v for k, v in sc.items() if k != "_comment"})
 
@@ -88,6 +90,8 @@ class FabModel:
         self._build_amhs()
         self._precompute()
         self.dispatcher = Dispatcher(sc.get("dispatch_rule", "CR"), self._remaining_rpt, self._nominal_step_time)
+        self.building_moves: dict[tuple[str, str], int] = {}
+        self.cleanroom = CleanroomSystem(self)
         self.facility = Facility(self)
         self.kpis = KPITracker(self)
 
@@ -365,6 +369,9 @@ class FabModel:
         self.queues[group].append(lot)
 
     def _move(self, lot: Lot, src: str, dst: str, callback: Any) -> TransportJob:
+        ba, bb = self.location_building.get(src, "?"), self.location_building.get(dst, "?")
+        if ba != bb:  # cross-building moves drive the door traffic of the back-end cleanrooms
+            self.building_moves[(ba, bb)] = self.building_moves.get((ba, bb), 0) + 1
         lot.status = LotStatus.TRANSPORT
         job = self.amhs.request(lot, src, dst, callback)
         lot.location = f"MOVE:{job.id}"
@@ -958,6 +965,15 @@ class FabModel:
             "warehouse_dock": list(WAREHOUSE_XYZ),
             "locations": {k: [round(c, 2) for c in v] for k, v in self.locations.items()},
         }
+
+    def cleanroom_architecture(self) -> dict[str, Any]:
+        return self.cleanroom.describe()
+
+    def certify_cleanroom(self, zone_id: str, state: str = "operational") -> dict[str, Any]:
+        return self.cleanroom.certify(zone_id, state)
+
+    def cleanroom_command(self, action: str, target: str = "", minutes: float = 30.0, value: float | None = None) -> dict[str, Any]:
+        return self.cleanroom.command(action, target, minutes, value)
 
     def process_description(self) -> dict[str, Any]:
         return {

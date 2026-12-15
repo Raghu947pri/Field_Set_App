@@ -7,16 +7,8 @@
     "transformer_rating_mva": [120, "MVA", "E"],
     "power_factor": [0.95, "-", "E"],
     "office_lab_load_mw": [6.0, "MW", "E", null, "Offices, labs, warehouse, back-end non-tool loads"],
-    "lighting_w_per_m2": [10.0, "W/m2", "E"],
     "cda_kw": [3500, "kW", "E", null, "Compressed dry air plant"],
     "house_vacuum_kw": [900, "kW", "E"],
-    "pump_abatement_kw_per_tool": [
-      12.0,
-      "kW",
-      "E",
-      null,
-      "Sub-fab dry pumps and point-of-use abatement per front-end tool (not included in tool power)"
-    ],
     "ups_critical_fraction": [0.35, "-", "E", null, "Share of load on static UPS"]
   },
   "cooling": {
@@ -33,7 +25,6 @@
     "pcw_supply_c": [18.0, "degC", "E"]
   },
   "hvac": {
-    "outdoor_air_m3s_per_1000m2": [1.0, "m3/s", "E", null, "Make-up air for exhaust replacement and pressurisation, per 1000 m2 cleanroom"],
     "mau_supply_c": [16.0, "degC", "E"],
     "mau_fan_pressure_pa": [1500, "Pa", "E"],
     "fan_efficiency": [0.65, "-", "E"],

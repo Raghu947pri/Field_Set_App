@@ -58,4 +58,5 @@ class MasterData:
         self.process = load_json("process_flow.json", self.directory)
         self.equipment = load_json("equipment.json", self.directory)
         self.utilities = load_json("utilities.json", self.directory)
+        self.cleanroom = load_json("cleanroom.json", self.directory)
         self.references = load_json("references.json", self.directory)

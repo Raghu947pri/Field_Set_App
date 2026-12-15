@@ -61,7 +61,15 @@
         "scrap_per_wafer": [2e-05, "-", "E"]
       },
       "cost_musd": [6, "MUSD", "E"],
-      "refs": ["RCA_CLEAN"]
+      "refs": ["RCA_CLEAN"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "FUR-OX",
@@ -102,7 +110,15 @@
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
       "cost_musd": [3.5, "MUSD", "E"],
-      "refs": ["DEAL_GROVE"]
+      "refs": ["DEAL_GROVE"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "FUR-LPCVD",
@@ -138,7 +154,15 @@
         "drift_k": [0.6, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [4, "MUSD", "E"]
+      "cost_musd": [4, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 1,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "CVD-PE",
@@ -174,7 +198,15 @@
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
       "cost_musd": [7, "MUSD", "E"],
-      "refs": ["VACUUM_PUMPDOWN"]
+      "refs": ["VACUUM_PUMPDOWN"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 2,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "CVD-MET",
@@ -209,7 +241,15 @@
         "drift_k": [1.0, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [8, "MUSD", "E"]
+      "cost_musd": [8, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 1,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "ALD",
@@ -245,7 +285,15 @@
         "drift_k": [0.8, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [6, "MUSD", "E"]
+      "cost_musd": [6, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 1,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "PVD",
@@ -280,7 +328,15 @@
         "drift_k": [0.8, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [8, "MUSD", "E"]
+      "cost_musd": [8, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 5,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 2,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "ECP",
@@ -315,7 +371,15 @@
         "drift_k": [0.6, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [5, "MUSD", "E"]
+      "cost_musd": [5, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "LITHO-EUV",
@@ -366,7 +430,15 @@
         "cd_drift_nm_per_100h": [0.3, "nm", "S"]
       },
       "cost_musd": [180, "MUSD", "E", null, "Press-reported price range for 0.33 NA EUV scanners; order of magnitude only"],
-      "refs": ["ASML_OPTICS"]
+      "refs": ["ASML_OPTICS"],
+      "subfab": {
+        "dry_pumps": 2,
+        "abatement": "none",
+        "chillers": 2,
+        "rf_racks": 0,
+        "euv_source": 1,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "LITHO-ARFI",
@@ -408,7 +480,15 @@
         "cd_drift_nm_per_100h": [0.5, "nm", "S"]
       },
       "cost_musd": [75, "MUSD", "E"],
-      "refs": ["ASML_OPTICS"]
+      "refs": ["ASML_OPTICS"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 2,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "LITHO-KRF",
@@ -449,7 +529,15 @@
         "scrap_per_wafer": [1e-05, "-", "E"],
         "cd_drift_nm_per_100h": [3.0, "nm", "S"]
       },
-      "cost_musd": [20, "MUSD", "E"]
+      "cost_musd": [20, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "ETCH-COND",
@@ -485,7 +573,15 @@
         "drift_k": [1.0, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [7, "MUSD", "E"]
+      "cost_musd": [7, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 2,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "ETCH-DIEL",
@@ -521,7 +617,15 @@
         "drift_k": [1.0, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [8, "MUSD", "E"]
+      "cost_musd": [8, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "plasma",
+        "chillers": 1,
+        "rf_racks": 2,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "ASH",
@@ -549,7 +653,15 @@
         "drift_k": [0.4, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [3, "MUSD", "E"]
+      "cost_musd": [3, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 2,
+        "abatement": "none",
+        "chillers": 0,
+        "rf_racks": 1,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "IMP-HC",
@@ -583,7 +695,15 @@
         "drift_k": [0.6, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [8, "MUSD", "E"]
+      "cost_musd": [8, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 3,
+        "abatement": "dry_bed",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "IMP-MC",
@@ -617,7 +737,15 @@
         "drift_k": [0.5, "-", "S"],
         "scrap_per_wafer": [1e-05, "-", "E"]
       },
-      "cost_musd": [7, "MUSD", "E"]
+      "cost_musd": [7, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 3,
+        "abatement": "dry_bed",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "RTP",
@@ -651,7 +779,15 @@
         "drift_k": [0.3, "-", "S"],
         "scrap_per_wafer": [2e-05, "-", "E"]
       },
-      "cost_musd": [5, "MUSD", "E"]
+      "cost_musd": [5, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
     },
     {
       "id": "CMP-DIEL",

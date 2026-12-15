@@ -94,6 +94,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         covered = n in stages or (n in (5, 7, 8) and 6 in stages) or (n == 14 and any(s.level for s in model.route.steps))
         if not covered:
             problems.append(f"stage {n} not represented in the route")
+    problems += [f"cleanroom: {p}" for p in model.cleanroom.validate()]
     for p in problems:
         print("PROBLEM:", p)
     print("validation", "FAILED" if problems else "passed", f"({len(model.registry)} parameters, provenance {model.registry.summary()})")

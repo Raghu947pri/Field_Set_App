@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fabsim"
-version = "0.1.0"
+version = "0.2.0"
 description = "Semiconductor fab mega-factory simulator - discrete-event digital-twin core with REST/WebSocket telemetry"
 readme = "README.md"
 requires-python = ">=3.11"

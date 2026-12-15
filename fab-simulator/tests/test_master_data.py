@@ -51,7 +51,7 @@ def test_rework_links_point_to_litho(master):
 def test_every_real_parameter_cites_a_reference(master):
     known = {r["id"] for r in master.references["references"]}
     reg = ParamRegistry()
-    for name in ("campus", "fab_layout", "process", "equipment", "utilities"):
+    for name in ("campus", "fab_layout", "process", "equipment", "utilities", "cleanroom"):
         reg.register_tree(name, getattr(master, name))
     assert len(reg) > 500
     real = [(path, p) for path, p in reg if p.provenance == Provenance.REAL]

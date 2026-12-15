@@ -1,5 +1,5 @@
 {
-  "_comment": "Interior zoning of the production buildings. Zones are rectangles in campus plan coordinates (m). Tools are placed procedurally inside each zone (fabsim/layout/placement.py) in aisles perpendicular to the AMHS spine. Cleanroom class, FFU coverage, face velocity and leakage are ESTIMATED design inputs unless tagged otherwise.",
+  "_comment": "Interior zoning of the production buildings. Zones are rectangles in campus plan coordinates (m). Tools are placed procedurally inside each zone (fabsim/layout/placement.py) in aisles perpendicular to the AMHS spine. Cleanroom class, FFU coverage, face velocity and leakage are ESTIMATED design inputs unless tagged otherwise. Cleanroom system design values live in cleanroom.json.",
   "amhs": {
     "fab_building": "FAB1",
     "floor_z_m": 9.6,
@@ -197,35 +197,5 @@
       "rect": [814, 420, 826, 428],
       "door_area_m2": 0.5
     }
-  ],
-  "cleanroom_design": {
-    "supply_temp_setpoint_c": [21.0, "degC", "E"],
-    "room_temp_setpoint_c": [22.0, "degC", "E"],
-    "rh_setpoint_pct": [43.0, "%", "E"],
-    "pressure_setpoint_pa": [12.0, "Pa", "E", "ISO_14644_4", "Cleanroom vs. adjacent less-clean space; alarm below 5 Pa"],
-    "pressure_alarm_pa": [5.0, "Pa", "E", "ISO_14644_4"],
-    "ffu_module_area_m2": [1.44, "m2", "E", null, "Nominal 1.2 m x 1.2 m FFU module"],
-    "ffu_power_nominal_w": [120.0, "W", "E", null, "EC-motor FFU at 0.45 m/s face velocity"],
-    "ffu_nominal_velocity_mps": [0.45, "m/s", "E"],
-    "filter_efficiency_hepa_h14": [0.99995, "-", "R", "EN_1822", "Integral efficiency at MPPS"],
-    "filter_efficiency_ulpa_u15": [0.999995, "-", "R", "EN_1822", "Integral efficiency at MPPS"],
-    "leakage_area_per_m2_floor": [0.0002, "m2/m2", "E", null, "Effective envelope leakage area per m2 of zone floor"],
-    "orifice_cd": [0.61, "-", "R", "ORIFICE_LEAKAGE", "Sharp-edged orifice discharge coefficient"],
-    "people_per_1000_m2": [1.2, "persons", "E"],
-    "particle_emission_per_person_s": [20000.0, "particles(>=0.5um)/s", "E", null, "Gowned person, moderate activity; order of magnitude only"],
-    "tool_particle_emission_per_m2_s": [10.0, "particles(>=0.5um)/s/m2", "E"],
-    "zone_thermal_mass_factor": [
-      25.0,
-      "-",
-      "S",
-      null,
-      "Effective heat capacity of structure+equipment as a multiple of zone air heat capacity"
-    ],
-    "heat_to_air_fraction": [0.25, "-", "E", null, "Share of tool electrical power released to cleanroom air (rest to PCW/exhaust)"],
-    "door_open_s_per_entry": [12.0, "s", "E"],
-    "entries_per_hour_per_zone": [18.0, "1/h", "E"],
-    "outdoor_particles_per_m3": [35000000.0, "particles(>=0.5um)/m3", "E", null, "Typical urban outdoor air, order of magnitude"],
-    "mau_filter_efficiency": [0.9995, "-", "E", null, "Make-up air filter train ending in HEPA"],
-    "people_heat_w": [100.0, "W", "E"]
-  }
+  ]
 }

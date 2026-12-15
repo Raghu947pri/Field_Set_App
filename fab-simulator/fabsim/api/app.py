@@ -69,6 +69,18 @@ class StartRate(BaseModel):
     wafers_per_day: float
 
 
+class CertificationRequest(BaseModel):
+    zone: str
+    state: str = "operational"
+
+
+class CleanroomCommand(BaseModel):
+    action: str
+    target: str = ""
+    minutes: float = 30.0
+    value: float | None = None
+
+
 def create_app(model: FabModel | None = None, runner: SimulationRunner | None = None, *, autostart: bool = True,
                warmup: bool = True, static_dir: Path | None = None, recorder: Any = None) -> FastAPI:
     model = model or FabModel()
@@ -77,6 +89,7 @@ def create_app(model: FabModel | None = None, runner: SimulationRunner | None = 
                                         max_speed=float(tel.get("max_speed", 7200)),
                                         max_paths_per_frame=int(tel.get("max_transport_paths_per_frame", 400)))
     layout_cache: dict[str, Any] = {}
+    arch_cache: dict[str, Any] = {}
 
     @contextlib.asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -228,6 +241,44 @@ def create_app(model: FabModel | None = None, runner: SimulationRunner | None = 
     @app.get("/api/v1/facility")
     async def facility() -> dict[str, Any]:
         return model.facility.state
+
+    # ---- cleanroom (Phase 2) -------------------------------------------------------
+    @app.get("/api/v1/cleanroom/architecture")
+    async def cleanroom_architecture() -> JSONResponse:
+        if "body" not in arch_cache:
+            arch_cache["body"] = json.dumps(model.cleanroom_architecture(), separators=(",", ":"))
+        return JSONResponse(content=json.loads(arch_cache["body"]))
+
+    @app.get("/api/v1/cleanroom")
+    async def cleanroom_state() -> dict[str, Any]:
+        return {"zones": model.facility.state.get("cleanroom", []), **model.cleanroom.state}
+
+    @app.get("/api/v1/cleanroom/certification")
+    async def certifications() -> dict[str, Any]:
+        return {zid: {k: v for k, v in c.items() if k != "locations"} for zid, c in model.cleanroom.certifications.items()}
+
+    @app.get("/api/v1/cleanroom/certification/{zone_id}")
+    async def certification_detail(zone_id: str) -> dict[str, Any]:
+        result = model.cleanroom.certifications.get(zone_id)
+        if result is None:
+            raise not_found("certification of zone", zone_id)
+        return result
+
+    @app.post("/api/v1/cleanroom/certification")
+    async def certify(body: CertificationRequest) -> dict[str, Any]:
+        try:
+            return model.certify_cleanroom(body.zone, body.state)
+        except KeyError as exc:
+            raise not_found("zone", body.zone) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/api/v1/cleanroom/command")
+    async def cleanroom_command(body: CleanroomCommand) -> dict[str, Any]:
+        try:
+            return model.cleanroom_command(body.action, body.target, body.minutes, body.value)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.get("/api/v1/alarms")
     async def alarms(recent: int = Query(100, le=2000)) -> dict[str, Any]:

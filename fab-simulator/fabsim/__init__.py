@@ -7,5 +7,5 @@ Visual clients (the bundled web client, a future Unreal Engine client) only rend
 what this core publishes.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 TELEMETRY_SCHEMA_VERSION = 1

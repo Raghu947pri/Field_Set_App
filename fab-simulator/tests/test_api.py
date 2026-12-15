@@ -83,3 +83,21 @@ def test_websocket_snapshot(client):
         snap = ws.receive_json()
         assert snap["type"] == "snapshot"
         assert snap["tools"] and "kpi" in snap and "facility" in snap
+
+
+def test_cleanroom_endpoints(client):
+    arch = client.get("/api/v1/cleanroom/architecture").json()
+    assert {"ffu_strips", "chases", "dcc", "subfab_boxes", "mains", "sensors", "spaces", "doors", "zones"} <= set(arch)
+    state = client.get("/api/v1/cleanroom").json()
+    assert {"zones", "air_path", "spaces", "links", "humidity", "personnel"} <= set(state)
+    assert client.get("/api/v1/cleanroom/certification/Z_WET").status_code == 404
+    res = client.post("/api/v1/cleanroom/certification", json={"zone": "Z_WET", "state": "operational"}).json()
+    assert res["locations_sampled"] >= res["locations_required"] and isinstance(res["pass"], bool)
+    assert client.get("/api/v1/cleanroom/certification/Z_WET").json()["zone"] == "Z_WET"
+    assert "Z_WET" in client.get("/api/v1/cleanroom/certification").json()
+    assert client.post("/api/v1/cleanroom/certification", json={"zone": "NOPE"}).status_code == 404
+    assert client.post("/api/v1/cleanroom/certification", json={"zone": "Z_WET", "state": "as_built"}).status_code == 400
+    cmd = client.post("/api/v1/cleanroom/command", json={"action": "hold_door", "target": "D_LOBBY_OUT", "minutes": 5}).json()
+    assert cmd["ok"] and cmd["active"][0]["target"] == "D_LOBBY_OUT"
+    assert client.post("/api/v1/cleanroom/command", json={"action": "clear"}).json()["active"] == []
+    assert client.post("/api/v1/cleanroom/command", json={"action": "melt", "target": "Z_WET"}).status_code == 400
