@@ -1,0 +1,1241 @@
+{
+  "_comment": "Production equipment catalogue. Each type is also the tool group the MES dispatches to. Numbers use [value, unit, provenance, source?, note?] with R=REAL (cited), E=ESTIMATED (engineering estimate, order-of-magnitude consistent with public information, to be calibrated), S=SIMPLIFIED (model assumption), F=FICTIONAL. Throughputs, reliability, power and costs are ESTIMATES for simulation and are not vendor specifications.",
+  "types": [
+    {
+      "id": "SORT-MARK",
+      "name": "Wafer sorter + laser marker",
+      "category": "WAFER_HANDLING",
+      "shape": "box",
+      "stages": ["WAFER_PREP"],
+      "time_model": "per_wafer",
+      "description": "Reads incoming wafer IDs, laser-scribes lot/wafer IDs and performs incoming flatness/particle checks before release into the line.",
+      "params": {"wafer_s": [25, "s", "E"], "lot_overhead_s": [120, "s", "E"]},
+      "footprint_m": [3.5, 2.5, 2.2],
+      "power_kw": {"idle": [4, "kW", "E"], "run": [7, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [600, "h", "E"],
+        "mttr_h": [2, "h", "E"],
+        "pm_interval_h": [720, "h", "E"],
+        "pm_duration_h": [4, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {"upw_l": [0, "L", "E"]},
+      "exhaust_m3h": [200, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0005, "1/cm2", "E"],
+        "drift_k": [0.2, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [1.5, "MUSD", "E"]
+    },
+    {
+      "id": "WET-SWC",
+      "name": "Single-wafer spin clean tool (12 chambers)",
+      "category": "WET_PROCESS",
+      "shape": "wet",
+      "chambers": 12,
+      "stages": ["CLEAN"],
+      "time_model": "per_wafer",
+      "description": "Single-wafer spin processors running SC-1 / SC-2 / dilute-HF / solvent cleans with UPW rinse and spin dry.",
+      "params": {
+        "wafer_s": [20, "s", "E", null, "Effective cycle with 12 chambers in parallel (about 180 wafers/h)"],
+        "lot_overhead_s": [150, "s", "E"]
+      },
+      "footprint_m": [9.0, 4.5, 3.2],
+      "power_kw": {"idle": [40, "kW", "E"], "run": [95, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [350, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [8, "h", "E"],
+        "qual_h": [1, "h", "E"]
+      },
+      "consumption_per_wafer": {
+        "upw_l": [45, "L", "E"],
+        "chem_l": {"SC1": [0.15, "L", "E"], "SC2": [0.1, "L", "E"], "DHF": [0.05, "L", "E"]}
+      },
+      "exhaust_m3h": [3000, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.001, "1/cm2", "E"],
+        "drift_k": [0.5, "-", "S"],
+        "scrap_per_wafer": [2e-05, "-", "E"]
+      },
+      "cost_musd": [6, "MUSD", "E"],
+      "refs": ["RCA_CLEAN"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "FUR-OX",
+      "name": "Vertical furnace - oxidation / anneal (batch)",
+      "category": "THERMAL",
+      "shape": "furnace",
+      "stages": ["OXIDATION", "ANNEAL"],
+      "time_model": "furnace",
+      "description": "Batch vertical furnace for dry/wet thermal oxidation and inert anneals. Oxidation time is computed with Deal-Grove kinetics for the target thickness and temperature.",
+      "batch": {
+        "max_lots": [6, "lots", "E"],
+        "min_lots": [2, "lots", "E"],
+        "max_wait_s": [5400, "s", "E", null, "Start a partial batch if the oldest lot has waited this long"]
+      },
+      "params": {
+        "load_unload_s": [2400, "s", "E", null, "Boat load, door, boat unload and cool-down handling"],
+        "standby_c": [600, "degC", "E"],
+        "ramp_up_c_per_min": [10, "degC/min", "E"],
+        "ramp_down_c_per_min": [4, "degC/min", "E"],
+        "stabilize_s": [900, "s", "E"],
+        "purge_s": [600, "s", "E"],
+        "crystal_orientation": ["100", "", "E", null, "(100) substrates: Deal-Grove C2 divided by 1.68"]
+      },
+      "footprint_m": [4.0, 9.0, 4.8],
+      "power_kw": {"idle": [60, "kW", "E"], "run": [220, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [700, "h", "E"],
+        "mttr_h": [6, "h", "E"],
+        "pm_interval_h": [1000, "h", "E"],
+        "pm_duration_h": [12, "h", "E"],
+        "qual_h": [3, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.15, "Nm3", "E"], "o2_nm3": [0.02, "Nm3", "E"]},
+      "exhaust_m3h": [1500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0008, "1/cm2", "E"],
+        "drift_k": [0.3, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [3.5, "MUSD", "E"],
+      "refs": ["DEAL_GROVE"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "FUR-LPCVD",
+      "name": "Vertical LPCVD furnace (nitride / poly-Si, batch)",
+      "category": "THERMAL",
+      "shape": "furnace",
+      "stages": ["DEPOSITION"],
+      "time_model": "furnace",
+      "description": "Low-pressure CVD batch furnace for Si3N4 and poly-Si films.",
+      "batch": {"max_lots": [6, "lots", "E"], "min_lots": [2, "lots", "E"], "max_wait_s": [5400, "s", "E"]},
+      "params": {
+        "load_unload_s": [2400, "s", "E"],
+        "standby_c": [500, "degC", "E"],
+        "ramp_up_c_per_min": [10, "degC/min", "E"],
+        "ramp_down_c_per_min": [4, "degC/min", "E"],
+        "stabilize_s": [1200, "s", "E", null, "Includes pump-down and leak check"],
+        "purge_s": [900, "s", "E"],
+        "dep_rate_nm_per_min": [3.0, "nm/min", "E", null, "Typical LPCVD nitride / poly order of magnitude"]
+      },
+      "footprint_m": [4.0, 9.0, 4.8],
+      "power_kw": {"idle": [60, "kW", "E"], "run": [200, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [500, "h", "E"],
+        "mttr_h": [8, "h", "E"],
+        "pm_interval_h": [600, "h", "E"],
+        "pm_duration_h": [16, "h", "E", null, "Tube clean / replace"],
+        "qual_h": [4, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.15, "Nm3", "E"]},
+      "exhaust_m3h": [1500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0015, "1/cm2", "E"],
+        "drift_k": [0.6, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [4, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 1,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "CVD-PE",
+      "name": "PECVD / gap-fill dielectric cluster (4 chambers)",
+      "category": "DEPOSITION",
+      "shape": "cluster",
+      "chambers": 4,
+      "stages": ["DEPOSITION"],
+      "time_model": "deposition",
+      "description": "Plasma-enhanced CVD cluster for oxide, nitride, low-k and gap-fill dielectrics.",
+      "params": {
+        "rate_nm_per_min": [400, "nm/min", "E"],
+        "wafer_overhead_s": [45, "s", "E", null, "Per chamber: transfer, heat-up, plasma strike"],
+        "lot_overhead_s": [120, "s", "E"],
+        "loadlock_volume_l": [30, "L", "E"],
+        "pump_speed_l_s": [15, "L/s", "E"],
+        "loadlock_base_torr": [0.1, "Torr", "E"]
+      },
+      "footprint_m": [7.0, 6.0, 3.2],
+      "power_kw": {"idle": [50, "kW", "E"], "run": [130, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [250, "h", "E"],
+        "mttr_h": [5, "h", "E"],
+        "pm_interval_h": [400, "h", "E"],
+        "pm_duration_h": [10, "h", "E"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.05, "Nm3", "E"]},
+      "exhaust_m3h": [2500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.002, "1/cm2", "E"],
+        "drift_k": [1.0, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [7, "MUSD", "E"],
+      "refs": ["VACUUM_PUMPDOWN"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 2,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "CVD-MET",
+      "name": "Metal CVD cluster (W plug fill, 4 chambers)",
+      "category": "DEPOSITION",
+      "shape": "cluster",
+      "chambers": 4,
+      "stages": ["DEPOSITION"],
+      "time_model": "deposition",
+      "description": "Thermal CVD of tungsten (WF6 chemistry) for contact plugs.",
+      "params": {
+        "rate_nm_per_min": [150, "nm/min", "E"],
+        "wafer_overhead_s": [60, "s", "E"],
+        "lot_overhead_s": [120, "s", "E"],
+        "loadlock_volume_l": [30, "L", "E"],
+        "pump_speed_l_s": [15, "L/s", "E"],
+        "loadlock_base_torr": [0.1, "Torr", "E"]
+      },
+      "footprint_m": [7.0, 6.0, 3.2],
+      "power_kw": {"idle": [50, "kW", "E"], "run": [120, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [250, "h", "E"],
+        "mttr_h": [5, "h", "E"],
+        "pm_interval_h": [350, "h", "E"],
+        "pm_duration_h": [10, "h", "E"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.05, "Nm3", "E"]},
+      "exhaust_m3h": [2500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0025, "1/cm2", "E"],
+        "drift_k": [1.0, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [8, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 1,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "ALD",
+      "name": "ALD cluster (high-k / spacer nitride, 4 chambers)",
+      "category": "DEPOSITION",
+      "shape": "cluster",
+      "chambers": 4,
+      "stages": ["DEPOSITION"],
+      "time_model": "ald",
+      "description": "Atomic layer deposition: self-limiting precursor/reactant cycles; thickness = cycles x growth per cycle.",
+      "params": {
+        "gpc_nm": [0.1, "nm/cycle", "E"],
+        "cycle_s": [2.5, "s", "E"],
+        "wafer_overhead_s": [60, "s", "E"],
+        "lot_overhead_s": [120, "s", "E"],
+        "loadlock_volume_l": [30, "L", "E"],
+        "pump_speed_l_s": [15, "L/s", "E"],
+        "loadlock_base_torr": [0.1, "Torr", "E"]
+      },
+      "footprint_m": [7.0, 6.0, 3.2],
+      "power_kw": {"idle": [40, "kW", "E"], "run": [90, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [300, "h", "E"],
+        "mttr_h": [5, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [10, "h", "E"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.05, "Nm3", "E"]},
+      "exhaust_m3h": [2000, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.001, "1/cm2", "E"],
+        "drift_k": [0.8, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [6, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 1,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "PVD",
+      "name": "PVD cluster (barrier / seed / metal, 5 chambers)",
+      "category": "DEPOSITION",
+      "shape": "cluster",
+      "chambers": 5,
+      "stages": ["DEPOSITION"],
+      "time_model": "deposition",
+      "description": "Magnetron sputtering cluster for Ti/TiN, TaN/Ta barriers, Cu seed and silicide metals.",
+      "params": {
+        "rate_nm_per_min": [200, "nm/min", "E"],
+        "wafer_overhead_s": [50, "s", "E"],
+        "lot_overhead_s": [120, "s", "E"],
+        "loadlock_volume_l": [30, "L", "E"],
+        "pump_speed_l_s": [20, "L/s", "E"],
+        "loadlock_base_torr": [0.05, "Torr", "E"]
+      },
+      "footprint_m": [7.0, 6.5, 3.2],
+      "power_kw": {"idle": [50, "kW", "E"], "run": [140, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [300, "h", "E"],
+        "mttr_h": [5, "h", "E"],
+        "pm_interval_h": [600, "h", "E"],
+        "pm_duration_h": [12, "h", "E", null, "Target / shield kit change"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.03, "Nm3", "E"]},
+      "exhaust_m3h": [1500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0015, "1/cm2", "E"],
+        "drift_k": [0.8, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [8, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 5,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 2,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "ECP",
+      "name": "Copper electroplating tool (8 cells)",
+      "category": "DEPOSITION",
+      "shape": "wet",
+      "chambers": 8,
+      "stages": ["DEPOSITION"],
+      "time_model": "deposition",
+      "description": "Electrochemical Cu deposition for damascene fill, with integrated rinse/dry and bevel clean.",
+      "params": {
+        "rate_nm_per_min": [300, "nm/min", "E"],
+        "wafer_overhead_s": [90, "s", "E", null, "Pre-wet, rinse, spin dry, edge-bevel removal"],
+        "lot_overhead_s": [120, "s", "E"]
+      },
+      "footprint_m": [8.0, 4.5, 3.0],
+      "power_kw": {"idle": [30, "kW", "E"], "run": [60, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [300, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [400, "h", "E"],
+        "pm_duration_h": [8, "h", "E"],
+        "qual_h": [1, "h", "E"]
+      },
+      "consumption_per_wafer": {
+        "upw_l": [30, "L", "E"],
+        "chem_l": {"CU_BATH": [0.05, "L", "E"]}
+      },
+      "exhaust_m3h": [1500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0015, "1/cm2", "E"],
+        "drift_k": [0.6, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [5, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "LITHO-EUV",
+      "name": "EUV lithography cell (0.33 NA scanner + inline coat/develop track)",
+      "category": "LITHOGRAPHY",
+      "shape": "litho",
+      "stages": ["RESIST_COAT", "LITHO", "EXPOSURE", "DEVELOP"],
+      "time_model": "litho_cell",
+      "description": "Inline cell: track coats and soft-bakes resist, the scanner aligns to the previous layer and exposes each field at 13.5 nm, the track performs post-exposure bake and TMAH development. Reticle exchange is accounted as SEMI E10 setup.",
+      "params": {
+        "scanner_wph": [
+          150,
+          "wafers/h",
+          "E",
+          null,
+          "Order of magnitude of public nameplate figures for recent 0.33 NA systems; effective production rate is lower"
+        ],
+        "lot_overhead_s": [240, "s", "E", null, "Lot start, alignment model update, reticle check"],
+        "pipeline_latency_s": [900, "s", "E", null, "First wafer through coat/bake + last wafer through PEB/develop"],
+        "wavelength_nm": [13.5, "nm", "R", "ASML_OPTICS"],
+        "na": [0.33, "-", "R", "ASML_OPTICS"],
+        "k1": [0.4, "-", "E", "ASML_OPTICS", "Production-like single-exposure k1 (physical floor 0.25)"],
+        "k2": [0.5, "-", "E"],
+        "dose_mj_cm2": [50, "mJ/cm2", "E"]
+      },
+      "setup_s": [300, "s", "E", null, "Reticle exchange + reticle alignment (E10 setup)"],
+      "footprint_m": [20.0, 7.0, 3.8],
+      "power_kw": {
+        "idle": [700, "kW", "E", null, "Public commentary places EUV system power around the MW scale"],
+        "run": [1300, "kW", "E"]
+      },
+      "reliability": {
+        "mtbf_h": [120, "h", "E"],
+        "mttr_h": [6, "h", "E"],
+        "pm_interval_h": [168, "h", "E"],
+        "pm_duration_h": [8, "h", "E"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {
+        "upw_l": [3, "L", "E"],
+        "chem_l": {"RESIST": [0.002, "L", "E"], "TMAH": [0.08, "L", "E"]}
+      },
+      "exhaust_m3h": [2000, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0025, "1/cm2", "E"],
+        "drift_k": [1.0, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"],
+        "cd_drift_nm_per_100h": [0.3, "nm", "S"]
+      },
+      "cost_musd": [180, "MUSD", "E", null, "Press-reported price range for 0.33 NA EUV scanners; order of magnitude only"],
+      "refs": ["ASML_OPTICS"],
+      "subfab": {
+        "dry_pumps": 2,
+        "abatement": "none",
+        "chillers": 2,
+        "rf_racks": 0,
+        "euv_source": 1,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "LITHO-ARFI",
+      "name": "ArF immersion lithography cell (193 nm, NA 1.35) + track",
+      "category": "LITHOGRAPHY",
+      "shape": "litho",
+      "stages": ["RESIST_COAT", "LITHO", "EXPOSURE", "DEVELOP"],
+      "time_model": "litho_cell",
+      "description": "193 nm immersion scanner (water between lens and wafer raises NA to 1.35) linked to a coat/develop track.",
+      "params": {
+        "scanner_wph": [260, "wafers/h", "E"],
+        "lot_overhead_s": [200, "s", "E"],
+        "pipeline_latency_s": [700, "s", "E"],
+        "wavelength_nm": [193, "nm", "R", "ASML_OPTICS"],
+        "na": [1.35, "-", "R", "ASML_OPTICS"],
+        "k1": [0.3, "-", "E"],
+        "k2": [0.5, "-", "E"],
+        "dose_mj_cm2": [30, "mJ/cm2", "E"]
+      },
+      "setup_s": [240, "s", "E"],
+      "footprint_m": [18.0, 6.5, 3.5],
+      "power_kw": {"idle": [180, "kW", "E"], "run": [320, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [200, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [336, "h", "E"],
+        "pm_duration_h": [8, "h", "E"],
+        "qual_h": [1.5, "h", "E"]
+      },
+      "consumption_per_wafer": {
+        "upw_l": [4, "L", "E"],
+        "chem_l": {"RESIST": [0.002, "L", "E"], "TMAH": [0.08, "L", "E"]}
+      },
+      "exhaust_m3h": [1800, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.002, "1/cm2", "E"],
+        "drift_k": [0.8, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"],
+        "cd_drift_nm_per_100h": [0.5, "nm", "S"]
+      },
+      "cost_musd": [75, "MUSD", "E"],
+      "refs": ["ASML_OPTICS"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 2,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "LITHO-KRF",
+      "name": "KrF lithography cell (248 nm) + track",
+      "category": "LITHOGRAPHY",
+      "shape": "litho",
+      "stages": ["RESIST_COAT", "LITHO", "EXPOSURE", "DEVELOP"],
+      "time_model": "litho_cell",
+      "description": "248 nm scanner for non-critical and implant-mask layers.",
+      "params": {
+        "scanner_wph": [220, "wafers/h", "E"],
+        "lot_overhead_s": [180, "s", "E"],
+        "pipeline_latency_s": [600, "s", "E"],
+        "wavelength_nm": [248, "nm", "R", "EXCIMER_LASERS"],
+        "na": [0.8, "-", "E"],
+        "k1": [0.55, "-", "E"],
+        "k2": [0.5, "-", "E"],
+        "dose_mj_cm2": [25, "mJ/cm2", "E"]
+      },
+      "setup_s": [180, "s", "E"],
+      "footprint_m": [16.0, 6.0, 3.3],
+      "power_kw": {"idle": [120, "kW", "E"], "run": [220, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [300, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [336, "h", "E"],
+        "pm_duration_h": [6, "h", "E"],
+        "qual_h": [1, "h", "E"]
+      },
+      "consumption_per_wafer": {
+        "upw_l": [4, "L", "E"],
+        "chem_l": {"RESIST": [0.002, "L", "E"], "TMAH": [0.08, "L", "E"]}
+      },
+      "exhaust_m3h": [1500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.001, "1/cm2", "E"],
+        "drift_k": [0.5, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"],
+        "cd_drift_nm_per_100h": [3.0, "nm", "S"]
+      },
+      "cost_musd": [20, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "ETCH-COND",
+      "name": "Conductor plasma etch (Si / poly / metal, 4 chambers)",
+      "category": "ETCH",
+      "shape": "cluster",
+      "chambers": 4,
+      "stages": ["ETCH"],
+      "time_model": "etch",
+      "description": "Inductively coupled plasma etch with Cl2/HBr/O2 chemistries for silicon trench, gate and metal patterning.",
+      "params": {
+        "etch_rate_nm_per_min": [250, "nm/min", "E"],
+        "over_etch_frac": [0.3, "-", "E"],
+        "wafer_overhead_s": [45, "s", "E"],
+        "lot_overhead_s": [120, "s", "E"],
+        "loadlock_volume_l": [30, "L", "E"],
+        "pump_speed_l_s": [15, "L/s", "E"],
+        "loadlock_base_torr": [0.1, "Torr", "E"]
+      },
+      "footprint_m": [7.0, 6.0, 3.2],
+      "power_kw": {"idle": [60, "kW", "E"], "run": [160, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [200, "h", "E"],
+        "mttr_h": [5, "h", "E"],
+        "pm_interval_h": [300, "h", "E"],
+        "pm_duration_h": [8, "h", "E", null, "Chamber wet clean"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.04, "Nm3", "E"]},
+      "exhaust_m3h": [3000, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0025, "1/cm2", "E"],
+        "drift_k": [1.0, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [7, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "burn_wet",
+        "chillers": 1,
+        "rf_racks": 2,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "ETCH-DIEL",
+      "name": "Dielectric plasma etch (oxide / nitride / low-k, 4 chambers)",
+      "category": "ETCH",
+      "shape": "cluster",
+      "chambers": 4,
+      "stages": ["ETCH"],
+      "time_model": "etch",
+      "description": "Capacitively coupled fluorocarbon plasma etch for contacts, vias, trenches and spacers.",
+      "params": {
+        "etch_rate_nm_per_min": [350, "nm/min", "E"],
+        "over_etch_frac": [0.25, "-", "E"],
+        "wafer_overhead_s": [45, "s", "E"],
+        "lot_overhead_s": [120, "s", "E"],
+        "loadlock_volume_l": [30, "L", "E"],
+        "pump_speed_l_s": [15, "L/s", "E"],
+        "loadlock_base_torr": [0.1, "Torr", "E"]
+      },
+      "footprint_m": [7.0, 6.0, 3.2],
+      "power_kw": {"idle": [60, "kW", "E"], "run": [170, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [200, "h", "E"],
+        "mttr_h": [5, "h", "E"],
+        "pm_interval_h": [300, "h", "E"],
+        "pm_duration_h": [8, "h", "E"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.04, "Nm3", "E"]},
+      "exhaust_m3h": [3000, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0025, "1/cm2", "E"],
+        "drift_k": [1.0, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [8, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 4,
+        "abatement": "plasma",
+        "chillers": 1,
+        "rf_racks": 2,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "ASH",
+      "name": "Plasma resist strip / ash (twin chambers)",
+      "category": "ETCH",
+      "shape": "cluster",
+      "chambers": 2,
+      "stages": ["ETCH"],
+      "time_model": "per_wafer",
+      "description": "Downstream O2/forming-gas plasma removal of photoresist after etch or implant.",
+      "params": {"wafer_s": [18, "s", "E"], "lot_overhead_s": [120, "s", "E"]},
+      "footprint_m": [5.0, 4.0, 3.0],
+      "power_kw": {"idle": [30, "kW", "E"], "run": [80, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [400, "h", "E"],
+        "mttr_h": [3, "h", "E"],
+        "pm_interval_h": [600, "h", "E"],
+        "pm_duration_h": [6, "h", "E"],
+        "qual_h": [1, "h", "E"]
+      },
+      "consumption_per_wafer": {"o2_nm3": [0.01, "Nm3", "E"]},
+      "exhaust_m3h": [1200, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0008, "1/cm2", "E"],
+        "drift_k": [0.4, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [3, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 2,
+        "abatement": "none",
+        "chillers": 0,
+        "rf_racks": 1,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "IMP-HC",
+      "name": "High-current ion implanter",
+      "category": "IMPLANT",
+      "shape": "implanter",
+      "stages": ["IMPLANT"],
+      "time_model": "implant",
+      "description": "High-dose, low/medium-energy implants (LDD, source/drain). Implant time follows from charge counting.",
+      "params": {
+        "beam_current_ma": [15, "mA", "E"],
+        "scan_efficiency": [0.6, "-", "S", null, "Fraction of beam charge landing on the wafer"],
+        "wafer_exchange_s": [12, "s", "E"],
+        "lot_overhead_s": [180, "s", "E"],
+        "charge_state": [1, "e", "S"]
+      },
+      "setup_s": [900, "s", "E", null, "Beam tune when species/energy changes (E10 setup)"],
+      "footprint_m": [14.0, 6.0, 3.0],
+      "power_kw": {"idle": [90, "kW", "E"], "run": [220, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [150, "h", "E"],
+        "mttr_h": [6, "h", "E"],
+        "pm_interval_h": [300, "h", "E"],
+        "pm_duration_h": [10, "h", "E", null, "Ion source replacement"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.03, "Nm3", "E"]},
+      "exhaust_m3h": [1500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0015, "1/cm2", "E"],
+        "drift_k": [0.6, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [8, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 3,
+        "abatement": "dry_bed",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "IMP-MC",
+      "name": "Medium-current ion implanter",
+      "category": "IMPLANT",
+      "shape": "implanter",
+      "stages": ["IMPLANT"],
+      "time_model": "implant",
+      "description": "Lower-dose implants (wells, threshold adjust) with precise angle control.",
+      "params": {
+        "beam_current_ma": [1.5, "mA", "E"],
+        "scan_efficiency": [0.6, "-", "S"],
+        "wafer_exchange_s": [10, "s", "E"],
+        "lot_overhead_s": [180, "s", "E"],
+        "charge_state": [1, "e", "S"]
+      },
+      "setup_s": [900, "s", "E"],
+      "footprint_m": [11.0, 5.0, 3.0],
+      "power_kw": {"idle": [70, "kW", "E"], "run": [160, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [200, "h", "E"],
+        "mttr_h": [5, "h", "E"],
+        "pm_interval_h": [400, "h", "E"],
+        "pm_duration_h": [8, "h", "E"],
+        "qual_h": [2, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.03, "Nm3", "E"]},
+      "exhaust_m3h": [1500, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.001, "1/cm2", "E"],
+        "drift_k": [0.5, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [7, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 3,
+        "abatement": "dry_bed",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "RTP",
+      "name": "Rapid thermal processing (single wafer, 2 chambers)",
+      "category": "THERMAL",
+      "shape": "cluster",
+      "chambers": 2,
+      "stages": ["ANNEAL"],
+      "time_model": "rtp",
+      "description": "Lamp-heated single-wafer anneals: spike activation, silicide formation, Cu anneal.",
+      "params": {
+        "ramp_up_c_per_s": [150, "degC/s", "E"],
+        "cool_c_per_s": [60, "degC/s", "E", null, "Effective average cool-down rate"],
+        "preheat_c": [400, "degC", "E"],
+        "handling_s": [40, "s", "E"],
+        "lot_overhead_s": [120, "s", "E"]
+      },
+      "footprint_m": [6.0, 4.0, 3.0],
+      "power_kw": {"idle": [30, "kW", "E"], "run": [250, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [350, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [6, "h", "E"],
+        "qual_h": [1.5, "h", "E"]
+      },
+      "consumption_per_wafer": {"n2_nm3": [0.02, "Nm3", "E"]},
+      "exhaust_m3h": [800, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0008, "1/cm2", "E"],
+        "drift_k": [0.3, "-", "S"],
+        "scrap_per_wafer": [2e-05, "-", "E"]
+      },
+      "cost_musd": [5, "MUSD", "E"],
+      "subfab": {
+        "dry_pumps": 0,
+        "abatement": "none",
+        "chillers": 1,
+        "rf_racks": 0,
+        "euv_source": 0,
+        "provenance": "ESTIMATED"
+      }
+    },
+    {
+      "id": "CMP-DIEL",
+      "name": "Dielectric CMP polisher (3 platens) + integrated clean",
+      "category": "CMP",
+      "shape": "cmp",
+      "stages": ["CMP"],
+      "time_model": "cmp",
+      "description": "Rotary multi-platen polisher for STI and ILD planarisation with integrated brush/megasonic clean.",
+      "params": {
+        "kp_per_pa": [2.1e-13, "1/Pa", "E", "PRESTON", "Chosen so MRR is about 250 nm/min at 20 kPa and 1 m/s"],
+        "pressure_kpa": [20, "kPa", "E"],
+        "velocity_mps": [1.0, "m/s", "E"],
+        "platens": [3, "-", "E"],
+        "handling_s": [40, "s", "E"],
+        "lot_overhead_s": [150, "s", "E"]
+      },
+      "footprint_m": [9.0, 5.0, 3.0],
+      "power_kw": {"idle": [45, "kW", "E"], "run": [110, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [250, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [300, "h", "E"],
+        "pm_duration_h": [8, "h", "E", null, "Pad / conditioner change"],
+        "qual_h": [1, "h", "E"]
+      },
+      "consumption_per_wafer": {
+        "upw_l": [25, "L", "E"],
+        "chem_l": {"SLURRY_OX": [0.25, "L", "E"]}
+      },
+      "exhaust_m3h": [800, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.003, "1/cm2", "E"],
+        "drift_k": [1.0, "-", "S"],
+        "scrap_per_wafer": [3e-05, "-", "E"]
+      },
+      "cost_musd": [6, "MUSD", "E"],
+      "refs": ["PRESTON"]
+    },
+    {
+      "id": "CMP-METAL",
+      "name": "Metal CMP polisher (Cu / W, 3 platens) + integrated clean",
+      "category": "CMP",
+      "shape": "cmp",
+      "stages": ["CMP"],
+      "time_model": "cmp",
+      "description": "Multi-step Cu and W polishing (bulk, barrier, buff) with integrated post-CMP clean.",
+      "params": {
+        "kp_per_pa": [4.2e-13, "1/Pa", "E", "PRESTON"],
+        "pressure_kpa": [14, "kPa", "E"],
+        "velocity_mps": [1.0, "m/s", "E"],
+        "platens": [3, "-", "E"],
+        "handling_s": [40, "s", "E"],
+        "lot_overhead_s": [150, "s", "E"]
+      },
+      "footprint_m": [9.0, 5.0, 3.0],
+      "power_kw": {"idle": [45, "kW", "E"], "run": [110, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [250, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [300, "h", "E"],
+        "pm_duration_h": [8, "h", "E"],
+        "qual_h": [1, "h", "E"]
+      },
+      "consumption_per_wafer": {
+        "upw_l": [25, "L", "E"],
+        "chem_l": {"SLURRY_CU": [0.3, "L", "E"]}
+      },
+      "exhaust_m3h": [800, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.003, "1/cm2", "E"],
+        "drift_k": [1.0, "-", "S"],
+        "scrap_per_wafer": [3e-05, "-", "E"]
+      },
+      "cost_musd": [6, "MUSD", "E"],
+      "refs": ["PRESTON"]
+    },
+    {
+      "id": "MET-CD",
+      "name": "CD-SEM critical-dimension metrology",
+      "category": "METROLOGY",
+      "shape": "metro",
+      "stages": ["METROLOGY"],
+      "time_model": "metrology",
+      "description": "Top-down SEM measurement of resist (ADI) and etched (AEI) critical dimensions.",
+      "params": {
+        "wafers_measured": [3, "wafers", "E"],
+        "sites_per_wafer": [17, "sites", "E"],
+        "s_per_site": [4, "s", "E"],
+        "lot_overhead_s": [180, "s", "E"]
+      },
+      "footprint_m": [4.0, 3.5, 2.6],
+      "power_kw": {"idle": [8, "kW", "E"], "run": [12, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [500, "h", "E"],
+        "mttr_h": [3, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [4, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [100, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0002, "1/cm2", "E"],
+        "drift_k": [0.1, "-", "S"],
+        "scrap_per_wafer": [5e-06, "-", "E"]
+      },
+      "cost_musd": [6, "MUSD", "E"]
+    },
+    {
+      "id": "MET-OVL",
+      "name": "Overlay metrology",
+      "category": "METROLOGY",
+      "shape": "metro",
+      "stages": ["METROLOGY"],
+      "time_model": "metrology",
+      "description": "Image- or diffraction-based overlay measurement between the current and previous layers.",
+      "params": {
+        "wafers_measured": [3, "wafers", "E"],
+        "sites_per_wafer": [40, "sites", "E"],
+        "s_per_site": [1.2, "s", "E"],
+        "lot_overhead_s": [150, "s", "E"]
+      },
+      "footprint_m": [4.0, 3.0, 2.4],
+      "power_kw": {"idle": [6, "kW", "E"], "run": [9, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [600, "h", "E"],
+        "mttr_h": [3, "h", "E"],
+        "pm_interval_h": [600, "h", "E"],
+        "pm_duration_h": [4, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [100, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0001, "1/cm2", "E"],
+        "drift_k": [0.1, "-", "S"],
+        "scrap_per_wafer": [5e-06, "-", "E"]
+      },
+      "cost_musd": [7, "MUSD", "E"]
+    },
+    {
+      "id": "MET-FILM",
+      "name": "Film thickness (ellipsometry) + sheet-resistance metrology",
+      "category": "METROLOGY",
+      "shape": "metro",
+      "stages": ["METROLOGY"],
+      "time_model": "metrology",
+      "description": "Spectroscopic ellipsometry / reflectometry for film thickness and four-point-probe sheet resistance.",
+      "params": {
+        "wafers_measured": [3, "wafers", "E"],
+        "sites_per_wafer": [49, "sites", "E"],
+        "s_per_site": [0.6, "s", "E"],
+        "lot_overhead_s": [120, "s", "E"]
+      },
+      "footprint_m": [3.5, 3.0, 2.4],
+      "power_kw": {"idle": [4, "kW", "E"], "run": [6, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [700, "h", "E"],
+        "mttr_h": [2, "h", "E"],
+        "pm_interval_h": [700, "h", "E"],
+        "pm_duration_h": [3, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [100, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0001, "1/cm2", "E"],
+        "drift_k": [0.1, "-", "S"],
+        "scrap_per_wafer": [5e-06, "-", "E"]
+      },
+      "cost_musd": [3, "MUSD", "E"]
+    },
+    {
+      "id": "INSP-DEF",
+      "name": "Brightfield / darkfield wafer defect inspection",
+      "category": "METROLOGY",
+      "shape": "metro",
+      "stages": ["METROLOGY"],
+      "time_model": "inspection",
+      "description": "Optical patterned-wafer inspection; detects defect excursions and triggers lot hold / tool investigation.",
+      "params": {
+        "wafers_inspected": [2, "wafers", "E"],
+        "s_per_wafer": [360, "s", "E"],
+        "lot_overhead_s": [180, "s", "E"],
+        "capture_rate": [0.8, "-", "S", null, "Fraction of killer defects detected"]
+      },
+      "footprint_m": [6.0, 4.0, 3.0],
+      "power_kw": {"idle": [15, "kW", "E"], "run": [25, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [400, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [6, "h", "E"],
+        "qual_h": [1, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [150, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0001, "1/cm2", "E"],
+        "drift_k": [0.1, "-", "S"],
+        "scrap_per_wafer": [5e-06, "-", "E"]
+      },
+      "cost_musd": [18, "MUSD", "E"]
+    },
+    {
+      "id": "WAT",
+      "name": "Parametric (WAT) tester + prober",
+      "category": "TEST",
+      "shape": "metro",
+      "stages": ["WAFER_TEST"],
+      "time_model": "metrology",
+      "description": "Wafer acceptance test on scribe-line test structures (transistor, resistor, capacitor parameters).",
+      "params": {
+        "wafers_measured": [5, "wafers", "E"],
+        "sites_per_wafer": [9, "sites", "E"],
+        "s_per_site": [45, "s", "E"],
+        "lot_overhead_s": [300, "s", "E"],
+        "parametric_yield": [0.985, "-", "E", null, "Probability a wafer passes WAT limits"]
+      },
+      "footprint_m": [3.5, 3.0, 2.2],
+      "power_kw": {"idle": [8, "kW", "E"], "run": [12, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [500, "h", "E"],
+        "mttr_h": [3, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [4, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [100, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0, "1/cm2", "E"],
+        "drift_k": [0.0, "-", "S"],
+        "scrap_per_wafer": [5e-06, "-", "E"]
+      },
+      "cost_musd": [4, "MUSD", "E"]
+    },
+    {
+      "id": "PROBE",
+      "name": "Wafer prober + ATE (multi-site wafer sort)",
+      "category": "TEST",
+      "shape": "tester",
+      "stages": ["WAFER_TEST"],
+      "time_model": "probe",
+      "description": "Functional/structural test of every die; produces bin maps used for die yield and assembly maps.",
+      "params": {
+        "index_s": [0.6, "s", "E", null, "Step-and-repeat time per touchdown"],
+        "wafer_handling_s": [60, "s", "E"],
+        "lot_overhead_s": [300, "s", "E"]
+      },
+      "setup_s": [1800, "s", "E", null, "Probe card + program change when the product changes"],
+      "footprint_m": [5.0, 3.0, 2.2],
+      "power_kw": {"idle": [15, "kW", "E"], "run": [30, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [300, "h", "E"],
+        "mttr_h": [3, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [6, "h", "E", null, "Probe card clean / inspection"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [100, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0, "1/cm2", "E"],
+        "drift_k": [0.0, "-", "S"],
+        "scrap_per_wafer": [1e-05, "-", "E"]
+      },
+      "cost_musd": [4, "MUSD", "E"],
+      "building": "TEST"
+    },
+    {
+      "id": "GRIND",
+      "name": "Backgrinder + stress-relief polish",
+      "category": "BACKEND",
+      "shape": "box",
+      "stages": ["DICING"],
+      "time_model": "per_wafer",
+      "description": "Thins wafers to the package thickness after tape lamination; stress-relief polish limits die strength loss.",
+      "params": {"wafer_s": [150, "s", "E"], "lot_overhead_s": [300, "s", "E"], "target_thickness_um": [100, "um", "E"]},
+      "footprint_m": [6.0, 3.5, 2.5],
+      "power_kw": {"idle": [30, "kW", "E"], "run": [70, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [400, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [400, "h", "E"],
+        "pm_duration_h": [6, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {"upw_l": [20, "L", "E"]},
+      "exhaust_m3h": [300, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0, "1/cm2", "E"],
+        "drift_k": [0.0, "-", "S"],
+        "scrap_per_wafer": [0.0001, "-", "E", null, "Thin-wafer breakage"]
+      },
+      "cost_musd": [4, "MUSD", "E"],
+      "building": "AP"
+    },
+    {
+      "id": "DICE",
+      "name": "Dicing saw / laser dicer (dual spindle)",
+      "category": "BACKEND",
+      "shape": "box",
+      "stages": ["DICING"],
+      "time_model": "dicing",
+      "description": "Cuts along all scribe streets; process time = total street length / feed speed / spindles.",
+      "params": {
+        "feed_mm_per_s": [60, "mm/s", "E"],
+        "spindles": [2, "-", "E"],
+        "align_s": [60, "s", "E"],
+        "kerf_um": [40, "um", "E"],
+        "lot_overhead_s": [300, "s", "E"]
+      },
+      "footprint_m": [3.0, 2.5, 2.0],
+      "power_kw": {"idle": [10, "kW", "E"], "run": [25, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [400, "h", "E"],
+        "mttr_h": [3, "h", "E"],
+        "pm_interval_h": [300, "h", "E"],
+        "pm_duration_h": [4, "h", "E", null, "Blade change and height setup"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {"upw_l": [15, "L", "E", null, "Cutting / cooling water"]},
+      "exhaust_m3h": [200, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0, "1/cm2", "E"],
+        "drift_k": [0.0, "-", "S"],
+        "scrap_per_wafer": [5e-05, "-", "E"]
+      },
+      "cost_musd": [1.5, "MUSD", "E"],
+      "building": "AP"
+    },
+    {
+      "id": "BOND",
+      "name": "Flip-chip bonder + underfill",
+      "category": "BACKEND",
+      "shape": "box",
+      "stages": ["PACKAGING"],
+      "time_model": "units",
+      "description": "Picks known-good die from the sawn wafer (using the probe bin map) and bonds them to package substrates.",
+      "params": {"uph": [2000, "units/h", "E"], "lot_overhead_s": [600, "s", "E"], "unit_yield": [0.998, "-", "E"]},
+      "footprint_m": [4.0, 3.0, 2.2],
+      "power_kw": {"idle": [10, "kW", "E"], "run": [25, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [300, "h", "E"],
+        "mttr_h": [3, "h", "E"],
+        "pm_interval_h": [400, "h", "E"],
+        "pm_duration_h": [4, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [100, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0, "1/cm2", "E"],
+        "drift_k": [0.0, "-", "S"],
+        "scrap_per_wafer": [0.0, "-", "E"]
+      },
+      "cost_musd": [2, "MUSD", "E"],
+      "building": "AP"
+    },
+    {
+      "id": "MOLD",
+      "name": "Moulding, laser mark and package singulation line",
+      "category": "BACKEND",
+      "shape": "box",
+      "stages": ["PACKAGING"],
+      "time_model": "units",
+      "description": "Transfer moulding of substrate strips, laser marking and saw singulation into individual packages.",
+      "params": {"uph": [6000, "units/h", "E"], "lot_overhead_s": [600, "s", "E"], "unit_yield": [0.999, "-", "E"]},
+      "footprint_m": [8.0, 4.0, 2.5],
+      "power_kw": {"idle": [25, "kW", "E"], "run": [70, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [400, "h", "E"],
+        "mttr_h": [4, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [6, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [300, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0, "1/cm2", "E"],
+        "drift_k": [0.0, "-", "S"],
+        "scrap_per_wafer": [0.0, "-", "E"]
+      },
+      "cost_musd": [3, "MUSD", "E"],
+      "building": "AP"
+    },
+    {
+      "id": "FT",
+      "name": "Final test handler + ATE",
+      "category": "BACKEND",
+      "shape": "tester",
+      "stages": ["FINAL_QA"],
+      "time_model": "final_test",
+      "description": "Multi-site electrical test of packaged units at temperature; bins pass/fail.",
+      "params": {
+        "index_s": [0.8, "s", "E"],
+        "lot_overhead_s": [900, "s", "E", null, "Test program load / handler kit"],
+        "unit_yield": [0.985, "-", "E"]
+      },
+      "footprint_m": [4.0, 3.0, 2.2],
+      "power_kw": {"idle": [15, "kW", "E"], "run": [35, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [300, "h", "E"],
+        "mttr_h": [3, "h", "E"],
+        "pm_interval_h": [500, "h", "E"],
+        "pm_duration_h": [4, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [100, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0, "1/cm2", "E"],
+        "drift_k": [0.0, "-", "S"],
+        "scrap_per_wafer": [0.0, "-", "E"]
+      },
+      "cost_musd": [3, "MUSD", "E"],
+      "building": "AP"
+    },
+    {
+      "id": "FVI",
+      "name": "Automated final visual inspection + tape-and-reel",
+      "category": "BACKEND",
+      "shape": "box",
+      "stages": ["FINAL_QA"],
+      "time_model": "units",
+      "description": "Outgoing optical inspection of package marking, leads/balls and coplanarity; packing for shipment.",
+      "params": {"uph": [12000, "units/h", "E"], "lot_overhead_s": [300, "s", "E"], "unit_yield": [0.999, "-", "E"]},
+      "footprint_m": [5.0, 3.0, 2.2],
+      "power_kw": {"idle": [5, "kW", "E"], "run": [8, "kW", "E"]},
+      "reliability": {
+        "mtbf_h": [500, "h", "E"],
+        "mttr_h": [2, "h", "E"],
+        "pm_interval_h": [600, "h", "E"],
+        "pm_duration_h": [3, "h", "E"],
+        "qual_h": [0.5, "h", "E"]
+      },
+      "consumption_per_wafer": {},
+      "exhaust_m3h": [100, "m3/h", "E"],
+      "quality": {
+        "defect_adder_cm2": [0.0, "1/cm2", "E"],
+        "drift_k": [0.0, "-", "S"],
+        "scrap_per_wafer": [0.0, "-", "E"]
+      },
+      "cost_musd": [1, "MUSD", "E"],
+      "building": "AP"
+    }
+  ]
+}

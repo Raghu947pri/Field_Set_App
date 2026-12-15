@@ -1,0 +1,132 @@
+{
+  "_comment": "Facility / utility system parameters for the simplified engineering models in fabsim/fab/utilities.py and fabsim/physics/. Most values are ESTIMATED design inputs; costs are FICTIONAL demonstration values.",
+  "electrical": {
+    "incoming_feeders": [2, "feeders", "F"],
+    "feeder_voltage_kv": [230, "kV", "F"],
+    "main_transformers": [4, "units", "F"],
+    "transformer_rating_mva": [120, "MVA", "E"],
+    "power_factor": [0.95, "-", "E"],
+    "office_lab_load_mw": [6.0, "MW", "E", null, "Offices, labs, warehouse, back-end non-tool loads"],
+    "cda_kw": [3500, "kW", "E", null, "Compressed dry air plant"],
+    "house_vacuum_kw": [900, "kW", "E"],
+    "ups_critical_fraction": [0.35, "-", "E", null, "Share of load on static UPS"]
+  },
+  "cooling": {
+    "chiller_capacity_mw": [7.0, "MW", "E", null, "About 2,000 refrigeration tons each (1 RT = 3.517 kW)"],
+    "chiller_count": [30, "units", "E"],
+    "chiller_cop": [6.0, "-", "E"],
+    "chiller_max_load_fraction": [0.9, "-", "E"],
+    "redundancy_units": [1, "units", "E", null, "N+1 standby"],
+    "pump_kw_per_mw": [18.0, "kW/MW", "E", null, "Chilled + condenser water pumping per MW of cooling"],
+    "tower_fan_kw_per_mw": [8.0, "kW/MW", "E"],
+    "cycles_of_concentration": [5.0, "-", "E"],
+    "latent_heat_mj_per_kg": [2.43, "MJ/kg", "R", "PHYSICAL_CONSTANTS", "Water near 30 C"],
+    "drift_fraction": [2e-05, "-", "E", null, "Drift loss as a fraction of circulating water (modern drift eliminators)"],
+    "pcw_supply_c": [18.0, "degC", "E"]
+  },
+  "hvac": {
+    "mau_supply_c": [16.0, "degC", "E"],
+    "mau_fan_pressure_pa": [1500, "Pa", "E"],
+    "fan_efficiency": [0.65, "-", "E"],
+    "exhaust_fan_pressure_pa": [2000, "Pa", "E"],
+    "heating_cop": [0.95, "-", "E", null, "Boiler / heat-recovery efficiency for outdoor-air heating"],
+    "air_density_kg_m3": [1.2, "kg/m3", "R", "PHYSICAL_CONSTANTS"],
+    "air_cp_j_kgk": [1005, "J/(kg K)", "R", "PHYSICAL_CONSTANTS"]
+  },
+  "upw": {
+    "plant_recovery": [0.7, "-", "E", null, "UPW produced per unit of industrial water fed (RO reject, EDI, regeneration)"],
+    "kwh_per_m3": [2.0, "kWh/m3", "E"],
+    "capacity_m3h": [1600, "m3/h", "E"],
+    "resistivity_mohm_cm": [18.2, "MOhm-cm", "R", "UPW", "At 25 C; theoretical limit about 18.2-18.25"],
+    "toc_ppb_target": [1.0, "ppb", "E", "UPW"],
+    "toc_ppb_nominal": [0.5, "ppb", "E"],
+    "baseline_m3h": [120, "m3/h", "E", null, "Loop bleed, tool idle flushes and quality monitoring"]
+  },
+  "water": {
+    "reclaim_fraction": [0.45, "-", "E", null, "Share of used UPW (rinse) recovered by the reclaim system"],
+    "domestic_m3_per_day": [600, "m3/d", "E"],
+    "wwt_kwh_per_m3": [1.0, "kWh/m3", "E"]
+  },
+  "gases": {
+    "n2_baseline_nm3h": [9000, "Nm3/h", "E", null, "Purges, FOUP/EFEM nitrogen, idle tool purges"],
+    "asu_capacity_nm3h": [40000, "Nm3/h", "E"],
+    "asu_kwh_per_nm3": [0.25, "kWh/Nm3", "E"]
+  },
+  "chemicals": [
+    {
+      "id": "SC1",
+      "name": "SC-1 (NH4OH/H2O2/H2O blend)",
+      "capacity_l": [80000, "L", "E"],
+      "reorder_fraction": [0.35, "-", "E"],
+      "delivery_lead_h": [8, "h", "E"],
+      "price_usd_per_l": [0.9, "USD/L", "F"]
+    },
+    {
+      "id": "SC2",
+      "name": "SC-2 (HCl/H2O2/H2O blend)",
+      "capacity_l": [60000, "L", "E"],
+      "reorder_fraction": [0.35, "-", "E"],
+      "delivery_lead_h": [8, "h", "E"],
+      "price_usd_per_l": [0.9, "USD/L", "F"]
+    },
+    {
+      "id": "DHF",
+      "name": "Dilute HF",
+      "capacity_l": [30000, "L", "E"],
+      "reorder_fraction": [0.35, "-", "E"],
+      "delivery_lead_h": [12, "h", "E"],
+      "price_usd_per_l": [1.5, "USD/L", "F"]
+    },
+    {
+      "id": "TMAH",
+      "name": "TMAH 2.38 % developer",
+      "capacity_l": [60000, "L", "E"],
+      "reorder_fraction": [0.35, "-", "E"],
+      "delivery_lead_h": [12, "h", "E"],
+      "price_usd_per_l": [2.0, "USD/L", "F"]
+    },
+    {
+      "id": "RESIST",
+      "name": "Photoresists (all types)",
+      "capacity_l": [2000, "L", "E"],
+      "reorder_fraction": [0.4, "-", "E"],
+      "delivery_lead_h": [24, "h", "E"],
+      "price_usd_per_l": [2500, "USD/L", "F"]
+    },
+    {
+      "id": "SLURRY_OX",
+      "name": "Oxide CMP slurry",
+      "capacity_l": [60000, "L", "E"],
+      "reorder_fraction": [0.35, "-", "E"],
+      "delivery_lead_h": [12, "h", "E"],
+      "price_usd_per_l": [6.0, "USD/L", "F"]
+    },
+    {
+      "id": "SLURRY_CU",
+      "name": "Copper CMP slurry",
+      "capacity_l": [60000, "L", "E"],
+      "reorder_fraction": [0.35, "-", "E"],
+      "delivery_lead_h": [12, "h", "E"],
+      "price_usd_per_l": [9.0, "USD/L", "F"]
+    },
+    {
+      "id": "CU_BATH",
+      "name": "Cu plating chemistry make-up",
+      "capacity_l": [8000, "L", "E"],
+      "reorder_fraction": [0.35, "-", "E"],
+      "delivery_lead_h": [24, "h", "E"],
+      "price_usd_per_l": [12.0, "USD/L", "F"]
+    }
+  ],
+  "costs": {
+    "electricity_usd_per_kwh": [0.08, "USD/kWh", "F"],
+    "water_usd_per_m3": [1.6, "USD/m3", "F"],
+    "n2_usd_per_nm3": [0.03, "USD/Nm3", "F"],
+    "raw_wafer_usd": [130, "USD/wafer", "F"],
+    "labor_usd_per_day": [1500000, "USD/day", "F"],
+    "depreciation_years": [5, "years", "E", null, "Straight-line equipment depreciation commonly used for fab tools"],
+    "facility_capex_musd": [6000, "MUSD", "F", null, "Buildings, cleanroom and utility plants (demonstration value)"],
+    "facility_depreciation_years": [15, "years", "E"],
+    "maintenance_fraction_of_tool_capex_per_year": [0.06, "1/year", "E", null, "Spares, service contracts and consumable kits"]
+  }
+}

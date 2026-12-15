@@ -1,0 +1,525 @@
+{
+  "_comment": "Detailed cleanroom architecture and systems (roadmap Phase 2). Plan coordinates in metres (x east, y north, z up). Design values are ESTIMATED unless tagged; standard formulas and class limits are REAL with citations; model assumptions are SIMPLIFIED. See docs/09_cleanroom_architecture.md.",
+  "building": "FAB1",
+  "structure": {
+    "subfab_column_grid_m": [12.0, "m", "E", null, "Column grid carrying the waffle slab"],
+    "column_size_m": [0.9, "m", "E"],
+    "cleanroom_level_column_free": true,
+    "note": "Cleanroom level modelled as column-free (long-span trusses in the interstitial carry the plenum and roof)."
+  },
+  "design": {
+    "supply_temp_setpoint_c": [21.0, "degC", "E"],
+    "room_temp_setpoint_c": [22.0, "degC", "E"],
+    "rh_setpoint_pct": [43.0, "%", "E"],
+    "pressure_deviation_alarm_fraction": [
+      0.3,
+      "-",
+      "E",
+      null,
+      "Facility monitoring alarm when a classified space falls more than this fraction below its set point while its doors are closed"
+    ],
+    "pressure_alarm_band_min_pa": [2.0, "Pa", "E", null, "Smallest alarm band below a set point"],
+    "cascade_alarm_pa": [
+      1.0,
+      "Pa",
+      "E",
+      null,
+      "Minimum pressure step across a closed door or opening from a cleaner to a less-clean space (alarm below)"
+    ],
+    "pressure_alarm_delay_s": [
+      120.0,
+      "s",
+      "E",
+      null,
+      "Alarm delay of the facility monitoring system: a pressure deviation must persist this long (door transients are ignored)"
+    ],
+    "orifice_cd": [0.61, "-", "R", "ORIFICE_LEAKAGE", "Sharp-edged orifice discharge coefficient"],
+    "crack_flow_exponent": [0.65, "-", "E", "AIRFLOW_NETWORK", "Power-law exponent for envelope cracks (0.5 = orifice, 1 = laminar)"],
+    "leakage_reference_pa": [4.0, "Pa", "E", "AIRFLOW_NETWORK", "Reference pressure for effective leakage areas"],
+    "mau_flow_noise": [
+      0.002,
+      "-",
+      "S",
+      null,
+      "Relative random variation of make-up air flow between updates (flow-control tolerance)"
+    ],
+    "outdoor_particles_per_m3": [35000000.0, "particles(>=0.5um)/m3", "E", null, "Typical urban outdoor air, order of magnitude"],
+    "mau_filter_efficiency": [0.9995, "-", "E", null, "Make-up air filter train ending in HEPA"],
+    "tool_particle_emission_per_m2_s": [10.0, "particles(>=0.5um)/s/m2", "E"],
+    "zone_thermal_mass_factor": [
+      25.0,
+      "-",
+      "S",
+      null,
+      "Effective heat capacity of structure+equipment as a multiple of zone air heat capacity"
+    ],
+    "heat_to_air_fraction": [0.25, "-", "E", null, "Share of tool electrical power released to cleanroom air (rest to PCW/exhaust)"],
+    "heat_to_exhaust_fraction": [0.1, "-", "E", null, "Share of tool electrical power leaving with the process exhaust"],
+    "cleanroom_height_m": [7.0, "m", "E"],
+    "backend_ceiling_height_m": [6.0, "m", "E"],
+    "lighting_w_per_m2": [10.0, "W/m2", "E"]
+  },
+  "air_path": {
+    "filters": {
+      "HEPA_H14": {
+        "efficiency": [0.99995, "-", "R", "EN_1822", "Integral efficiency at MPPS"],
+        "initial_dp_pa": [100.0, "Pa", "E", "LBNL_FFU"],
+        "rated_velocity_mps": [0.45, "m/s", "E"]
+      },
+      "ULPA_U15": {
+        "efficiency": [0.999995, "-", "R", "EN_1822", "Integral efficiency at MPPS"],
+        "initial_dp_pa": [130.0, "Pa", "E", "LBNL_FFU"],
+        "rated_velocity_mps": [0.45, "m/s", "E"]
+      }
+    },
+    "amc_filter_dp_pa": [
+      40.0,
+      "Pa",
+      "E",
+      null,
+      "Chemical (AMC) filter layer on lithography FFUs: amines and acids degrade chemically amplified resists"
+    ],
+    "raised_floor": {
+      "tile_m": [0.6, "m", "E"],
+      "tile_open_area": [0.25, "-", "E", "RAISED_FLOOR", "Open area of a perforated floor panel"],
+      "perforated_fraction_by_iso": {"5": [0.7, "-", "E"], "6": [0.5, "-", "E"], "7": [0.35, "-", "E"], "8": [0.3, "-", "E"]}
+    },
+    "waffle_slab": {
+      "depth_m": [0.9, "m", "E", "FAB_CLEANROOM_DESIGN"],
+      "free_area": [0.35, "-", "E", "FAB_CLEANROOM_DESIGN"],
+      "cd": [0.7, "-", "E", null, "Discharge coefficient of the deep slab openings"]
+    },
+    "subfab_dp_pa": [2.0, "Pa", "E", null, "Horizontal return through the sub-fab at design flow"],
+    "chase_dp_pa": [8.0, "Pa", "E", null, "Return chase and plenum distribution at design flow"],
+    "dry_coil": {
+      "design_face_velocity_mps": [2.5, "m/s", "E"],
+      "dp_at_design_pa": [40.0, "Pa", "E"],
+      "dp_exponent": [1.8, "-", "E", null, "Air-side pressure drop ~ v^1.8 for finned coils"],
+      "chw_supply_c": [14.0, "degC", "E", null, "Kept above the room dew point so the coils stay dry (sensible only)"],
+      "chw_dt_k": [5.0, "K", "E"],
+      "module_length_m": [3.0, "m", "E"]
+    },
+    "backend_return_dp_pa": [60.0, "Pa", "E", null, "Back-end buildings: return grilles, ducted return and AHU coil"],
+    "ffu": {
+      "module_m": [1.2, "m", "E", null, "Nominal 1.2 m x 1.2 m FFU module"],
+      "total_efficiency": [0.45, "-", "E", "LBNL_FFU", "Whole-unit (fan + EC motor) efficiency"],
+      "shutoff_to_design_dp": [1.6, "-", "S", null, "Quadratic fan curve: shut-off pressure / design operating pressure"],
+      "mtbf_h": [150000.0, "h", "E"],
+      "repair_h": [24.0, "h", "E"]
+    }
+  },
+  "return_chases": [
+    {
+      "id": "RC_N",
+      "name": "North return-air chase with dry cooling coils",
+      "rect": [428, 632, 852, 640],
+      "side": "N"
+    },
+    {
+      "id": "RC_S1",
+      "name": "South return-air chase (west) with dry cooling coils",
+      "rect": [428, 420, 812, 428],
+      "side": "S"
+    },
+    {
+      "id": "RC_S2",
+      "name": "South return-air chase (east) with dry cooling coils",
+      "rect": [828, 420, 852, 428],
+      "side": "S"
+    }
+  ],
+  "spaces": [
+    {"id": "OUT", "name": "Outdoors", "fixed_pa": 0.0, "rank": 0},
+    {
+      "id": "LOBBY",
+      "name": "Gowning lobby / corridor",
+      "building": "GOWN",
+      "rect": [380, 490, 392, 570],
+      "floor_z": 9.6,
+      "target_pa": [2.5, "Pa", "E"],
+      "rank": 1,
+      "volume_m3": 3000,
+      "envelope_m2": 1800,
+      "exhaust_m3s": [0.5, "m3/s", "E"],
+      "label_xy": [386, 562]
+    },
+    {
+      "id": "PRE",
+      "name": "Pre-gown / shoe change (ISO 8)",
+      "building": "GOWN",
+      "rect": [392, 490, 402, 570],
+      "floor_z": 9.6,
+      "target_pa": [5.0, "Pa", "E"],
+      "rank": 2,
+      "volume_m3": 2400,
+      "envelope_m2": 600,
+      "exhaust_m3s": [0.3, "m3/s", "E"],
+      "label_xy": [397, 546]
+    },
+    {
+      "id": "GOWN",
+      "name": "Gowning room (ISO 7)",
+      "building": "GOWN",
+      "rect": [402, 490, 412, 570],
+      "floor_z": 9.6,
+      "target_pa": [10.0, "Pa", "E"],
+      "rank": 3,
+      "volume_m3": 2400,
+      "envelope_m2": 600,
+      "exhaust_m3s": [0.3, "m3/s", "E"],
+      "label_xy": [407, 512]
+    },
+    {
+      "id": "SHOWER",
+      "name": "Air showers (2 tunnels)",
+      "building": "GOWN",
+      "rect": [412, 518, 420, 542],
+      "floor_z": 9.6,
+      "target_pa": [12.5, "Pa", "E"],
+      "rank": 4,
+      "volume_m3": 500,
+      "envelope_m2": 150,
+      "exhaust_m3s": [0.0, "m3/s", "E"],
+      "label_xy": [416, 531]
+    },
+    {
+      "id": "BALLROOM",
+      "name": "Fab 1 ballroom (ISO 6)",
+      "building": "FAB1",
+      "rect": [428, 428, 852, 632],
+      "floor_z": 9.6,
+      "target_pa": [15.0, "Pa", "E"],
+      "rank": 5,
+      "zones": ["Z_WET", "Z_DIFF", "Z_IMP", "Z_TF", "Z_CMP", "Z_ETCH", "Z_METRO"],
+      "envelope_m2": 136400,
+      "note": "Pressurised envelope includes sub-fab, return chases and plenum",
+      "label_xy": [700, 590]
+    },
+    {
+      "id": "LITHO",
+      "name": "Yellow-light litho enclosure (ISO 5, AMC-filtered)",
+      "building": "FAB1",
+      "rect": [428, 428, 620, 524],
+      "floor_z": 9.6,
+      "target_pa": [20.0, "Pa", "E"],
+      "rank": 6,
+      "zones": ["Z_LITHO"],
+      "envelope_m2": 0
+    },
+    {
+      "id": "MATAL",
+      "name": "Material transfer airlock",
+      "building": "FAB1",
+      "rect": [852, 470, 860, 490],
+      "floor_z": 9.6,
+      "target_pa": [10.0, "Pa", "E"],
+      "rank": 3,
+      "volume_m3": 900,
+      "envelope_m2": 300,
+      "exhaust_m3s": [0.0, "m3/s", "E"],
+      "label_xy": [856, 492]
+    },
+    {
+      "id": "DOCK",
+      "name": "East service corridor / receiving",
+      "building": "FAB1",
+      "rect": [860, 465, 874, 495],
+      "floor_z": 9.6,
+      "target_pa": [1.0, "Pa", "E"],
+      "rank": 1,
+      "volume_m3": 4000,
+      "envelope_m2": 1500,
+      "exhaust_m3s": [0.5, "m3/s", "E"],
+      "label_xy": [867, 466]
+    },
+    {
+      "id": "BRIDGE",
+      "name": "AMHS bridge tunnel to Probe & Test",
+      "building": "FAB1",
+      "rect": [817.5, 390, 822.5, 420],
+      "floor_z": 12.0,
+      "target_pa": [13.0, "Pa", "E"],
+      "rank": 4,
+      "volume_m3": 600,
+      "envelope_m2": 400,
+      "exhaust_m3s": [0.0, "m3/s", "E"]
+    },
+    {
+      "id": "TEST_CR",
+      "name": "Probe & Test cleanroom (ISO 7)",
+      "building": "TEST",
+      "rect": [646, 306, 854, 384],
+      "floor_z": 0.0,
+      "target_pa": [10.0, "Pa", "E"],
+      "rank": 3,
+      "zones": ["Z_PROBE"],
+      "envelope_m2": 31000
+    },
+    {
+      "id": "AP_ASSY",
+      "name": "Assembly cleanroom (ISO 7)",
+      "building": "AP",
+      "rect": [646, 166, 750, 264],
+      "floor_z": 0.0,
+      "target_pa": [10.0, "Pa", "E"],
+      "rank": 3,
+      "zones": ["Z_ASSY"],
+      "envelope_m2": 15000
+    },
+    {
+      "id": "AP_FT",
+      "name": "Final test area (ISO 8)",
+      "building": "AP",
+      "rect": [750, 166, 854, 264],
+      "floor_z": 0.0,
+      "target_pa": [5.0, "Pa", "E"],
+      "rank": 2,
+      "zones": ["Z_FT"],
+      "envelope_m2": 15000
+    }
+  ],
+  "envelope_leakage_m2_per_m2": [5e-05, "m2/m2", "E", null, "Effective leakage area (at the reference pressure) per m2 of wall and roof"],
+  "links": [
+    {
+      "id": "D_LOBBY_OUT",
+      "kind": "door",
+      "a": "LOBBY",
+      "b": "OUT",
+      "open_area_m2": [2.0, "m2", "E"],
+      "closed_area_m2": [0.02, "m2", "E"],
+      "traffic": "personnel",
+      "open_s": [4.0, "s", "E"],
+      "xy": [380, 530]
+    },
+    {
+      "id": "D_PRE_LOBBY",
+      "kind": "door",
+      "a": "PRE",
+      "b": "LOBBY",
+      "open_area_m2": [2.0, "m2", "E"],
+      "closed_area_m2": [0.02, "m2", "E"],
+      "traffic": "personnel",
+      "open_s": [5.0, "s", "E"],
+      "xy": [392, 530]
+    },
+    {
+      "id": "D_GOWN_PRE",
+      "kind": "door",
+      "a": "GOWN",
+      "b": "PRE",
+      "open_area_m2": [2.0, "m2", "E"],
+      "closed_area_m2": [0.02, "m2", "E"],
+      "traffic": "personnel",
+      "open_s": [5.0, "s", "E"],
+      "xy": [402, 530]
+    },
+    {
+      "id": "D_SHOWER_GOWN",
+      "kind": "door",
+      "a": "SHOWER",
+      "b": "GOWN",
+      "open_area_m2": [2.0, "m2", "E"],
+      "closed_area_m2": [0.015, "m2", "E"],
+      "traffic": "personnel",
+      "open_s": [4.0, "s", "E"],
+      "interlock": "SHOWER",
+      "xy": [412, 530]
+    },
+    {
+      "id": "D_BALLROOM_SHOWER",
+      "kind": "door",
+      "a": "BALLROOM",
+      "b": "SHOWER",
+      "open_area_m2": [2.0, "m2", "E"],
+      "closed_area_m2": [0.015, "m2", "E"],
+      "traffic": "personnel",
+      "open_s": [4.0, "s", "E"],
+      "interlock": "SHOWER",
+      "xy": [420, 530]
+    },
+    {
+      "id": "D_MATAL_DOCK",
+      "kind": "door",
+      "a": "MATAL",
+      "b": "DOCK",
+      "open_area_m2": [4.0, "m2", "E"],
+      "closed_area_m2": [0.03, "m2", "E"],
+      "traffic": "material",
+      "open_s": [30.0, "s", "E"],
+      "interlock": "MATAL",
+      "xy": [860, 480]
+    },
+    {
+      "id": "D_BALLROOM_MATAL",
+      "kind": "door",
+      "a": "BALLROOM",
+      "b": "MATAL",
+      "open_area_m2": [4.0, "m2", "E"],
+      "closed_area_m2": [0.03, "m2", "E"],
+      "traffic": "material",
+      "open_s": [30.0, "s", "E"],
+      "interlock": "MATAL",
+      "xy": [852, 480]
+    },
+    {
+      "id": "W_LITHO_BALLROOM",
+      "kind": "opening",
+      "a": "LITHO",
+      "b": "BALLROOM",
+      "area_m2": [9.0, "m2", "E", null, "Enclosure wall leakage + OHT pass-through ports + personnel doors (closed)"],
+      "xy": [620, 476]
+    },
+    {
+      "id": "P_BALLROOM_BRIDGE",
+      "kind": "opening",
+      "a": "BALLROOM",
+      "b": "BRIDGE",
+      "area_m2": [0.5, "m2", "E", null, "OHT port through the fab wall"],
+      "xy": [820, 422]
+    },
+    {
+      "id": "P_BRIDGE_TEST",
+      "kind": "opening",
+      "a": "BRIDGE",
+      "b": "TEST_CR",
+      "area_m2": [0.5, "m2", "E"],
+      "xy": [820, 388]
+    },
+    {
+      "id": "D_TEST_AP",
+      "kind": "door",
+      "a": "TEST_CR",
+      "b": "AP_ASSY",
+      "open_area_m2": [3.0, "m2", "E"],
+      "closed_area_m2": [0.03, "m2", "E"],
+      "traffic": "agv",
+      "open_s": [12.0, "s", "E"],
+      "xy": [750, 285]
+    },
+    {
+      "id": "W_ASSY_FT",
+      "kind": "opening",
+      "a": "AP_ASSY",
+      "b": "AP_FT",
+      "area_m2": [0.6, "m2", "E", null, "Conveyor pass-throughs and partition leakage between assembly and final test"],
+      "xy": [750, 215]
+    },
+    {
+      "id": "D_FT_OUT",
+      "kind": "door",
+      "a": "AP_FT",
+      "b": "OUT",
+      "open_area_m2": [4.0, "m2", "E"],
+      "closed_area_m2": [0.03, "m2", "E"],
+      "traffic": "shipping",
+      "open_s": [20.0, "s", "E"],
+      "xy": [854, 210]
+    }
+  ],
+  "personnel": {
+    "day_shift_start_h": [7.0, "h", "F", null, "Two 12-hour shifts (fictional schedule)"],
+    "shift_length_h": [12.0, "h", "F"],
+    "headcount": {
+      "FAB1": {"day": [130, "persons", "E"], "night": [80, "persons", "E"]},
+      "TEST": {"day": [20, "persons", "E"], "night": [12, "persons", "E"]},
+      "AP": {"day": [40, "persons", "E"], "night": [25, "persons", "E"]}
+    },
+    "passes_per_person_h": [
+      0.35,
+      "1/h",
+      "E",
+      null,
+      "Transits through the gowning chain (in or out) for breaks, meals and meetings; shift changes are added separately"
+    ],
+    "shift_change_window_min": [40.0, "min", "E", null, "Standard deviation of arrivals around the shift change"],
+    "gowning_time_min": [6.0, "min", "E"],
+    "air_shower_cycle_s": [15.0, "s", "E"],
+    "material_deliveries_per_h": [
+      4.0,
+      "1/h",
+      "E",
+      null,
+      "Material airlock cycles: raw-wafer FOUP carts and consumables (AGV and shipping doors use the simulated lot moves)"
+    ],
+    "garment": "Full cleanroom coverall with hood, boots, gloves, face mask and goggles",
+    "particle_emission_per_person_s": [
+      20000.0,
+      "particles(>=0.5um)/s",
+      "E",
+      "WHYTE_CLEANROOM",
+      "Gowned person, moderate activity; order of magnitude only"
+    ],
+    "sensible_heat_w": [75.0, "W", "E", "ASHRAE_OCCUPANT_HEAT"],
+    "latent_heat_w": [55.0, "W", "E", "ASHRAE_OCCUPANT_HEAT"]
+  },
+  "humidity": {
+    "mau_dewpoint_control_lag_s": [600.0, "s", "S"],
+    "humidifier": "Adiabatic UPW atomisers in the MAUs (heat of evaporation from the MAU heating coil)",
+    "outdoor_rh_pct": [55.0, "%", "F", null, "Mean outdoor relative humidity of the fictional site"]
+  },
+  "monitoring": {
+    "particle_counter_spacing_m": [24.0, "m", "E", null, "Facility monitoring system: remote particle-counter sample points on a grid"],
+    "counter_flow_lpm": [28.3, "L/min", "E", null, "1 ft3/min counters are common"]
+  },
+  "certification": {
+    "considered_sizes_um": {"5": [0.2, 0.5], "6": [0.3, 0.5], "7": [0.5, 1.0], "8": [0.5, 5.0]},
+    "min_sample_l": [2.0, "L", "R", "ISO_14644_1"],
+    "min_sample_s": [60.0, "s", "R", "ISO_14644_1"],
+    "min_counts_at_limit": [
+      20.0,
+      "particles",
+      "R",
+      "ISO_14644_1",
+      "Volume such that 20 particles would be counted at the class limit of the largest considered size"
+    ],
+    "spatial_lognormal_sigma": [0.5, "-", "S", null, "Location-to-location variability of concentration around the zone mean"],
+    "move_time_s": [60.0, "s", "E"],
+    "at_rest_factor": [0.3, "-", "E", null, "Concentration at rest (tools on, no personnel) relative to operational"]
+  },
+  "subfab": {
+    "equipment_sizes_m": {
+      "dry_pump": [0.6, 1.0, 1.0],
+      "abatement": [1.2, 1.6, 2.2],
+      "chiller": [0.9, 1.2, 1.6],
+      "rf_rack": [0.8, 0.8, 2.0],
+      "euv_source": [9.0, 4.0, 3.2]
+    },
+    "dry_pump_kw": [4.0, "kW", "E"],
+    "pump_idle_factor": [0.6, "-", "E", null, "Dry pumps in idle mode when the tool is not processing"],
+    "abatement_kw": {
+      "burn_wet": [15.0, "kW", "E"],
+      "plasma": [10.0, "kW", "E"],
+      "wet": [3.0, "kW", "E"],
+      "dry_bed": [0.5, "kW", "E"]
+    },
+    "chiller_kw": [6.0, "kW", "E"],
+    "rf_rack_kw": [2.0, "kW", "E", null, "Standby losses; RF power itself is in the tool power"],
+    "euv_source_kw": [
+      60.0,
+      "kW",
+      "E",
+      null,
+      "Auxiliaries of the sub-fab source modules (hydrogen handling, vacuum, local cooling); the drive laser is part of the cell power"
+    ],
+    "mains": {
+      "pcw_dt_k": [5.0, "K", "E"],
+      "pipe_velocity_mps": [2.5, "m/s", "E"],
+      "upw_velocity_mps": [1.5, "m/s", "E"],
+      "gas_velocity_mps": [15.0, "m/s", "E"],
+      "exhaust_velocity_mps": [10.0, "m/s", "E"],
+      "exhaust_split": {
+        "acid": [0.4, "-", "E"],
+        "alkaline": [0.15, "-", "E"],
+        "solvent": [0.15, "-", "E"],
+        "general": [0.3, "-", "E"]
+      },
+      "pipe_z_m": [6.6, "m", "E"],
+      "duct_z_m": [5.8, "m", "E"],
+      "gas_line_pressure_bar_abs": [9.0, "bar", "E", null, "N2 and CDA distribution pressure (pipe sizing at line conditions)"],
+      "cda_specific_kwh_per_nm3": [0.11, "kWh/Nm3", "E", null, "Specific energy of compressed dry air incl. drying"],
+      "upw_peak_factor": [1.5, "-", "E"],
+      "n2_peak_factor": [1.3, "-", "E"]
+    }
+  },
+  "pressure_design_note": "Space set points are relative to outdoors. Steps of 2-5 Pa between adjacent stages; ISO 14644-4 gives 5-20 Pa as the usual band between rooms of different class (ISO_14644_4)."
+}

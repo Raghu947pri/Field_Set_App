@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 486" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1565c0"/></marker><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#d84315"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#455a64" stroke-width="1.2"/></pattern></defs>
+<rect x="0" y="0" width="1080" height="486" fill="#ffffff"/>
+<rect x="170.0" y="332.8" width="880.0" height="97.2" fill="#eceff1" stroke="#90a4ae" stroke-width="0.5"/>
+<text x="162" y="385.4" font-size="10" text-anchor="end">Sub-fab 0-8.1 m</text>
+<rect x="170.0" y="322.0" width="880.0" height="10.8" fill="url(#hatch)" stroke="#90a4ae" stroke-width="0.5"/>
+<text x="162" y="337.4" font-size="10" text-anchor="end">Waffle slab 8.1-9 m</text>
+<rect x="170.0" y="314.8" width="880.0" height="7.2" fill="#cfd8dc" stroke="#90a4ae" stroke-width="0.5"/>
+<text x="162" y="318.4" font-size="10" text-anchor="end">Raised floor 9-9.6 m</text>
+<rect x="170.0" y="230.8" width="880.0" height="84.0" fill="#ffffff" stroke="#90a4ae" stroke-width="0.5"/>
+<text x="162" y="276.8" font-size="10" text-anchor="end">Cleanroom 9.6-16.6 m</text>
+<rect x="170.0" y="182.8" width="880.0" height="48.0" fill="#e1f5fe" stroke="#90a4ae" stroke-width="0.5"/>
+<text x="162" y="210.8" font-size="10" text-anchor="end">Supply plenum 16.6-20.6 m</text>
+<rect x="170.0" y="70.0" width="880.0" height="112.8" fill="#f5f5f5" stroke="#90a4ae" stroke-width="0.5"/>
+<text x="162" y="130.4" font-size="10" text-anchor="end">Interstitial 20.6-30 m</text>
+<rect x="634.0" y="226.6" width="384.0" height="4.8" fill="#455a64" fill-opacity="0.55"/>
+<text x="826.0" y="224.8" font-size="9" text-anchor="middle">Ion Implantation · ISO 6 · FFU 30% · HEPA</text>
+<rect x="202.0" y="226.6" width="384.0" height="4.8" fill="#455a64" fill-opacity="0.55"/>
+<text x="394.0" y="224.8" font-size="9" text-anchor="middle">Plasma Etch &amp; Strip · ISO 6 · FFU 30% · HEPA</text>
+<rect x="522.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="488.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="454.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="420.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="386.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="352.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="318.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="284.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="250.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="216.0" y="276.4" width="28.0" height="38.4" fill="#78909c" stroke="#263238" stroke-width="0.5"/>
+<rect x="523.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="529.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="534.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="538.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="542.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="546.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="489.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="495.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="500.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="504.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="508.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="512.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="455.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="461.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="466.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="470.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="474.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="478.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="421.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="427.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="432.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="436.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="440.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="444.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="387.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="393.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="398.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="402.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="406.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="410.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="353.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="359.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="364.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="368.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="372.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="376.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="319.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="325.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="330.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="334.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="338.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="342.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="285.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="291.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="296.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="300.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="304.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="308.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="251.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="257.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="262.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="266.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="270.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="274.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="217.2" y="403.6" width="4.8" height="26.4" fill="#ffa726" stroke="#263238" stroke-width="0.4"/>
+<rect x="223.2" y="410.8" width="3.6" height="19.2" fill="#29b6f6" stroke="#263238" stroke-width="0.4"/>
+<rect x="228.0" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="232.4" y="406.0" width="3.2" height="24.0" fill="#455a64" stroke="#263238" stroke-width="0.4"/>
+<rect x="236.8" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="240.4" y="418.0" width="2.4" height="12.0" fill="#5c6bc0" stroke="#263238" stroke-width="0.4"/>
+<rect x="200.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="248.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="296.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="344.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="392.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="440.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="488.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="536.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="584.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="632.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="680.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="728.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="776.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="824.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="872.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="920.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="968.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<rect x="1016.2" y="332.8" width="3.6" height="97.2" fill="#b0bec5" fill-opacity="0.6"/>
+<ellipse cx="596.4" cy="350.8" rx="1.8" ry="5.3" fill="#1e88e5" stroke="#263238" stroke-width="0.4"><title>PCW-S</title></ellipse>
+<ellipse cx="601.1" cy="350.8" rx="1.8" ry="5.3" fill="#90caf9" stroke="#263238" stroke-width="0.4"><title>PCW-R</title></ellipse>
+<ellipse cx="604.5" cy="350.8" rx="0.5" ry="1.6" fill="#00acc1" stroke="#263238" stroke-width="0.4"><title>UPW-S</title></ellipse>
+<ellipse cx="606.8" cy="350.8" rx="0.5" ry="1.6" fill="#80deea" stroke="#263238" stroke-width="0.4"><title>UPW-R</title></ellipse>
+<ellipse cx="609.1" cy="350.8" rx="0.6" ry="1.7" fill="#fdd835" stroke="#263238" stroke-width="0.4"><title>CDA</title></ellipse>
+<ellipse cx="611.2" cy="350.8" rx="0.4" ry="1.1" fill="#66bb6a" stroke="#263238" stroke-width="0.4"><title>N2</title></ellipse>
+<rect x="803.2" y="353.4" width="9.3" height="14.0" fill="#ef5350" stroke="#263238" stroke-width="0.4"><title>EXH-ACID-N</title></rect>
+<rect x="814.9" y="356.1" width="5.7" height="8.5" fill="#ab47bc" stroke="#263238" stroke-width="0.4"><title>EXH-ALKALINE-N</title></rect>
+<rect x="823.0" y="356.1" width="5.7" height="8.5" fill="#8d6e63" stroke="#263238" stroke-width="0.4"><title>EXH-SOLVENT-N</title></rect>
+<rect x="831.1" y="354.4" width="8.1" height="12.1" fill="#9e9e9e" stroke="#263238" stroke-width="0.4"><title>EXH-GENERAL-N</title></rect>
+<rect x="371.2" y="355.3" width="6.7" height="10.1" fill="#ef5350" stroke="#263238" stroke-width="0.4"><title>EXH-ACID-S</title></rect>
+<rect x="380.3" y="357.3" width="4.1" height="6.2" fill="#ab47bc" stroke="#263238" stroke-width="0.4"><title>EXH-ALKALINE-S</title></rect>
+<rect x="386.9" y="357.3" width="4.1" height="6.2" fill="#8d6e63" stroke="#263238" stroke-width="0.4"><title>EXH-SOLVENT-S</title></rect>
+<rect x="393.4" y="356.0" width="5.8" height="8.8" fill="#9e9e9e" stroke="#263238" stroke-width="0.4"><title>EXH-GENERAL-S</title></rect>
+<rect x="1018.0" y="230.8" width="32.0" height="199.2" fill="#ffccbc" fill-opacity="0.8" stroke="#e64a19" stroke-width="0.6"/>
+<rect x="170.0" y="230.8" width="32.0" height="199.2" fill="#ffccbc" fill-opacity="0.8" stroke="#e64a19" stroke-width="0.6"/>
+<rect x="1020.4" y="238.0" width="27.2" height="24.0" fill="#4dd0e1" stroke="#00838f" stroke-width="0.6"/>
+<rect x="172.4" y="238.0" width="27.2" height="24.0" fill="#4dd0e1" stroke="#00838f" stroke-width="0.6"/>
+<line x1="250.0" y1="235.6" x2="250.0" y2="305.2" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="250.0" y1="317.2" x2="250.0" y2="338.8" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="330.0" y1="235.6" x2="330.0" y2="305.2" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="330.0" y1="317.2" x2="330.0" y2="338.8" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="410.0" y1="235.6" x2="410.0" y2="305.2" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="410.0" y1="317.2" x2="410.0" y2="338.8" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="490.0" y1="235.6" x2="490.0" y2="305.2" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="490.0" y1="317.2" x2="490.0" y2="338.8" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="730.0" y1="235.6" x2="730.0" y2="305.2" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="730.0" y1="317.2" x2="730.0" y2="338.8" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="810.0" y1="235.6" x2="810.0" y2="305.2" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="810.0" y1="317.2" x2="810.0" y2="338.8" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="890.0" y1="235.6" x2="890.0" y2="305.2" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="890.0" y1="317.2" x2="890.0" y2="338.8" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="970.0" y1="235.6" x2="970.0" y2="305.2" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="970.0" y1="317.2" x2="970.0" y2="338.8" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="418.0" y1="370.0" x2="202.0" y2="370.0" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="186.0" y1="358.0" x2="186.0" y2="250.0" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="186.0" y1="238.0" x2="186.0" y2="208.0" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="210.0" y1="206.8" x2="418.0" y2="206.8" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="826.0" y1="370.0" x2="1018.0" y2="370.0" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="1034.0" y1="358.0" x2="1034.0" y2="250.0" stroke="#d84315" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="1034.0" y1="238.0" x2="1034.0" y2="208.0" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="1010.0" y1="206.8" x2="826.0" y2="206.8" stroke="#1565c0" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="172.0" y="160.0" font-size="9" fill="#bf360c">▾ return chase with dry cooling coils (both sides)</text>
+<text x="170" y="18" font-size="13" font-weight="bold">Fab 1 north-south section at x = 645.4 m (south left, north right)</text>
+<text x="170" y="460" font-size="10">Vertical scale x3. Blue: filtered supply air; orange: return air through raised floor, waffle slab, sub-fab and return chases (dry coils in cyan) to the supply plenum.</text>
+<text x="170" y="474" font-size="10">Sub-fab: dry pumps (indigo), abatement (orange), chillers (cyan), RF racks (grey), EUV source modules (purple); utility mains and exhaust ducts in section. Design levels ESTIMATED.</text>
+</svg>

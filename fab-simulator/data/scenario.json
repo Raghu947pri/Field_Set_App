@@ -1,0 +1,19 @@
+{
+  "_comment": "Default simulation scenario. Override any key with a JSON file passed via --scenario or the FABSIM_SCENARIO environment variable.",
+  "name": "VF-1 reference scenario",
+  "seed": 20261215,
+  "epoch_utc": "2027-03-01T08:00:00Z",
+  "wafer_starts_per_day": [3000, "wafers/day", "F", null, "About 90,000 wafer starts per month"],
+  "tool_sizing": {
+    "mode": "auto",
+    "target_utilization": {"default": 0.85, "LITHO-EUV": 0.92, "LITHO-ARFI": 0.9, "LITHO-KRF": 0.88},
+    "minimum_tools": 2,
+    "overrides": {}
+  },
+  "dispatch_rule": "CR",
+  "initial_wip": {"enabled": true, "x_factor": 2.6},
+  "warmup_days": 8.0,
+  "kpi_sample_interval_s": 900,
+  "utility_update_interval_s": 300,
+  "telemetry": {"frame_hz": 4, "default_speed": 600, "max_speed": 7200, "max_transport_paths_per_frame": 400}
+}

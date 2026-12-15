@@ -1,0 +1,201 @@
+{
+  "_comment": "Interior zoning of the production buildings. Zones are rectangles in campus plan coordinates (m). Tools are placed procedurally inside each zone (fabsim/layout/placement.py) in aisles perpendicular to the AMHS spine. Cleanroom class, FFU coverage, face velocity and leakage are ESTIMATED design inputs unless tagged otherwise. Cleanroom system design values live in cleanroom.json.",
+  "amhs": {
+    "fab_building": "FAB1",
+    "floor_z_m": 9.6,
+    "rail_height_above_floor_m": [5.0, "m", "E", null, "OHT rail elevation above the cleanroom floor"],
+    "spine": {"y": 530, "x0": 432, "x1": 848, "lane_offset_m": 2.0, "crossover_spacing_m": 40},
+    "vehicle_count": [
+      160,
+      "vehicles",
+      "E",
+      null,
+      "Sized for roughly 25-35 % average vehicle utilisation at the reference start rate"
+    ],
+    "vehicle_speed_mps": [
+      4.0,
+      "m/s",
+      "E",
+      null,
+      "Cruise speed on straight track; acceleration/curves folded into an overhead per move"
+    ],
+    "move_overhead_s": [
+      10.0,
+      "s",
+      "S",
+      null,
+      "Acceleration, curve slow-downs and merge waits lumped per move (no congestion model)"
+    ],
+    "hoist_time_s": [15.0, "s", "E", null, "Hoist down/up + gripper at a load port or stocker port"],
+    "stocker_capacity_foups": [600, "FOUPs", "E"],
+    "agv_speed_mps": [1.2, "m/s", "E", null, "Back-end AGVs / bridges"],
+    "agv_handling_s": [60.0, "s", "E"],
+    "bridge": {"x": 820, "y_fab_wall": 424, "y_outside": 395, "zone": "Z_PROBE", "end_z": 1.5},
+    "airlock_xy": [856, 480]
+  },
+  "zones": [
+    {
+      "id": "Z_WET",
+      "building": "FAB1",
+      "name": "Wet Clean",
+      "rect": [428, 536, 500, 632],
+      "side": "N",
+      "iso_class": [6, "ISO", "E"],
+      "groups": ["WET-SWC", "SORT-MARK"],
+      "ffu_coverage": [0.35, "-", "E"],
+      "face_velocity_mps": [0.4, "m/s", "E"],
+      "color": "#4aa3df"
+    },
+    {
+      "id": "Z_DIFF",
+      "building": "FAB1",
+      "name": "Diffusion & Thermal",
+      "rect": [500, 536, 580, 632],
+      "side": "N",
+      "iso_class": [6, "ISO", "E"],
+      "groups": ["FUR-OX", "FUR-LPCVD", "RTP"],
+      "ffu_coverage": [0.3, "-", "E"],
+      "face_velocity_mps": [0.4, "m/s", "E"],
+      "color": "#e67e22"
+    },
+    {
+      "id": "Z_IMP",
+      "building": "FAB1",
+      "name": "Ion Implantation",
+      "rect": [580, 536, 650, 632],
+      "side": "N",
+      "iso_class": [6, "ISO", "E"],
+      "groups": ["IMP-HC", "IMP-MC"],
+      "ffu_coverage": [0.3, "-", "E"],
+      "face_velocity_mps": [0.4, "m/s", "E"],
+      "color": "#9b59b6"
+    },
+    {
+      "id": "Z_TF",
+      "building": "FAB1",
+      "name": "Thin Film (CVD / ALD / PVD / ECP)",
+      "rect": [650, 536, 770, 632],
+      "side": "N",
+      "iso_class": [6, "ISO", "E"],
+      "groups": ["CVD-PE", "CVD-MET", "ALD", "PVD", "ECP"],
+      "ffu_coverage": [0.3, "-", "E"],
+      "face_velocity_mps": [0.4, "m/s", "E"],
+      "color": "#1abc9c"
+    },
+    {
+      "id": "Z_CMP",
+      "building": "FAB1",
+      "name": "Chemical Mechanical Planarization",
+      "rect": [770, 536, 852, 632],
+      "side": "N",
+      "iso_class": [6, "ISO", "E"],
+      "groups": ["CMP-DIEL", "CMP-METAL"],
+      "ffu_coverage": [0.3, "-", "E"],
+      "face_velocity_mps": [0.4, "m/s", "E"],
+      "color": "#95a5a6"
+    },
+    {
+      "id": "Z_LITHO",
+      "building": "FAB1",
+      "name": "Photolithography (yellow-light)",
+      "rect": [428, 428, 620, 524],
+      "side": "S",
+      "iso_class": [5, "ISO", "E"],
+      "groups": ["LITHO-EUV", "LITHO-ARFI", "LITHO-KRF"],
+      "ffu_coverage": [0.6, "-", "E"],
+      "face_velocity_mps": [0.45, "m/s", "E"],
+      "yellow_light": true,
+      "vibration_criterion": ["VC-D", "", "E", "VC_CRITERIA", "Design target for scanner pedestals"],
+      "color": "#f1c40f"
+    },
+    {
+      "id": "Z_ETCH",
+      "building": "FAB1",
+      "name": "Plasma Etch & Strip",
+      "rect": [620, 428, 740, 524],
+      "side": "S",
+      "iso_class": [6, "ISO", "E"],
+      "groups": ["ETCH-COND", "ETCH-DIEL", "ASH"],
+      "ffu_coverage": [0.3, "-", "E"],
+      "face_velocity_mps": [0.4, "m/s", "E"],
+      "color": "#e74c3c"
+    },
+    {
+      "id": "Z_METRO",
+      "building": "FAB1",
+      "name": "Metrology, Inspection & Parametric Test",
+      "rect": [740, 428, 852, 524],
+      "side": "S",
+      "iso_class": [6, "ISO", "E"],
+      "groups": ["MET-CD", "MET-OVL", "MET-FILM", "INSP-DEF", "WAT"],
+      "ffu_coverage": [0.35, "-", "E"],
+      "face_velocity_mps": [0.4, "m/s", "E"],
+      "color": "#3498db"
+    },
+    {
+      "id": "Z_PROBE",
+      "building": "TEST",
+      "name": "Wafer Sort (Probe)",
+      "rect": [646, 306, 854, 384],
+      "side": "S",
+      "iso_class": [7, "ISO", "E"],
+      "groups": ["PROBE"],
+      "ffu_coverage": [0.2, "-", "E"],
+      "face_velocity_mps": [0.35, "m/s", "E"],
+      "floor_z_m": 0.0,
+      "color": "#2ecc71"
+    },
+    {
+      "id": "Z_ASSY",
+      "building": "AP",
+      "name": "Backgrind, Dicing & Assembly",
+      "rect": [646, 166, 750, 264],
+      "side": "S",
+      "iso_class": [7, "ISO", "E"],
+      "groups": ["GRIND", "DICE", "BOND", "MOLD"],
+      "ffu_coverage": [0.2, "-", "E"],
+      "face_velocity_mps": [0.35, "m/s", "E"],
+      "floor_z_m": 0.0,
+      "color": "#16a085"
+    },
+    {
+      "id": "Z_FT",
+      "building": "AP",
+      "name": "Final Test & Final Visual Inspection",
+      "rect": [750, 166, 854, 264],
+      "side": "S",
+      "iso_class": [8, "ISO", "E"],
+      "groups": ["FT", "FVI"],
+      "ffu_coverage": [0.15, "-", "E"],
+      "face_velocity_mps": [0.3, "m/s", "E"],
+      "floor_z_m": 0.0,
+      "color": "#27ae60"
+    }
+  ],
+  "airlocks": [
+    {
+      "id": "AL_PERS",
+      "name": "Personnel air shower / gowning exit",
+      "building": "FAB1",
+      "kind": "personnel",
+      "rect": [420, 520, 428, 540],
+      "door_area_m2": 2.0
+    },
+    {
+      "id": "AL_MAT",
+      "name": "Material transfer airlock (consumables, raw-wafer FOUPs)",
+      "building": "FAB1",
+      "kind": "material",
+      "rect": [852, 470, 860, 490],
+      "door_area_m2": 4.0
+    },
+    {
+      "id": "AL_BRIDGE",
+      "name": "AMHS bridge interface to Probe & Test",
+      "building": "FAB1",
+      "kind": "amhs",
+      "rect": [814, 420, 826, 428],
+      "door_area_m2": 0.5
+    }
+  ]
+}

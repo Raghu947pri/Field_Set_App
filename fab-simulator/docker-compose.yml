@@ -1,0 +1,25 @@
+# Local stack: simulation service (+ web UI) and PostgreSQL for telemetry history.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: fabsim
+      POSTGRES_USER: fabsim
+      POSTGRES_PASSWORD: fabsim-local-only
+    volumes:
+      - fabsim-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fabsim -d fabsim"]
+      interval: 5s
+      retries: 10
+  sim:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FABSIM_DATABASE_URL: postgresql://fabsim:fabsim-local-only@db:5432/fabsim
+    ports:
+      - "8000:8000"
+volumes:
+  fabsim-db:
