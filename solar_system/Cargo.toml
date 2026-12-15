@@ -1,0 +1,39 @@
+[package]
+name = "solar_system"
+version = "0.1.0"
+edition = "2021"
+description = "Real-time interactive 3D Solar System simulation with procedural visuals (Bevy + bevy_egui)"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# Only the Bevy features this app needs: no audio/gamepad crates, so no ALSA
+# or libudev headers are required to build on Linux.
+bevy = { version = "0.15.3", default-features = false, features = [
+    "bevy_asset",
+    "bevy_color",
+    "bevy_core_pipeline",
+    "bevy_gizmos",
+    "bevy_pbr",
+    # Registers the picking events bevy_egui's pointer-capture system writes.
+    "bevy_picking",
+    "bevy_render",
+    "bevy_window",
+    "bevy_winit",
+    "multi_threaded",
+    "tonemapping_luts",
+    "x11",
+] }
+bevy_egui = { version = "0.33", default-features = false, features = ["render", "default_fonts"] }
+rand = "0.8"
+
+[features]
+# Native Wayland support on Linux: `cargo run --release --features wayland`.
+wayland = ["bevy/wayland"]
+
+# Light optimisation for our own crate in debug builds (texture generation).
+[profile.dev]
+opt-level = 1
+
+# Fully optimise all dependencies (Bevy, wgpu, egui) even in debug builds.
+[profile.dev.package."*"]
+opt-level = 3
