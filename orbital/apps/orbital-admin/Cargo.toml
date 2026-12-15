@@ -1,0 +1,26 @@
+[package]
+name = "orbital-admin"
+description = "ORBITAL administration CLI: migrations, seed data, user and role management, integrity checks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+orbital-core.workspace = true
+orbital-security.workspace = true
+orbital-store.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+
+
+[[bin]]
+name = "orbital-admin"
+path = "src/main.rs"
