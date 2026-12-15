@@ -1,0 +1,452 @@
+/* Data Analysis workspace (module 10). Uses the shared tokens from theme.css.
+   Plot colour roles: categorical slots and the sequential ramp below pass the dataviz palette
+   checks (lightness band, chroma, CVD/normal-vision separation, contrast) on the #131a21 panel. */
+
+.aw-root {
+  --plot-surface: var(--panel, #131a21);
+  --plot-grid: #222c36;
+  --plot-axis: #3a4652;
+  --plot-ink: var(--text, #e3e9ef);
+  --plot-ink-2: var(--muted, #8d9aa7);
+  --plot-s1: #338ced;
+  --plot-s2: #e76624;
+  --plot-s3: #00a888;
+  --plot-seq-0: #1757ac;
+  --plot-seq-1: #2370cd;
+  --plot-seq-2: #338ced;
+  --plot-seq-3: #6aabf1;
+  --plot-seq-4: #9dc8f7;
+  --plot-seq-5: #cce3fd;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 20px;
+  min-height: 100%;
+  background: var(--bg-0, #0a0d11);
+  color: var(--text, #e3e9ef);
+  font: 14px/1.45 var(--font-ui, system-ui, sans-serif);
+}
+.aw-root *,
+.aw-root *::before,
+.aw-root *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.aw-root [hidden] {
+  display: none !important;
+}
+
+/* ── Toolbar: one row of controls that scope everything below ── */
+.aw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding: 8px 10px;
+  background: var(--bg-1, #10151b);
+  border: 1px solid var(--line, #24303b);
+  border-radius: 8px;
+}
+.aw-range,
+.aw-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.aw-label {
+  color: var(--muted, #8d9aa7);
+  font-size: 13px;
+}
+.aw-range-val {
+  font: 500 13.5px/1 var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #e3e9ef);
+}
+.aw-range-note {
+  color: var(--muted, #8d9aa7);
+  font-size: 13px;
+}
+.aw-hint {
+  color: var(--faint, #5d6a76);
+  font-size: 13px;
+}
+.aw-status {
+  flex-basis: 100%;
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--muted, #8d9aa7);
+  font-size: 13px;
+}
+.aw-status:empty {
+  display: none;
+}
+
+.aw-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2, #33424f);
+  border-radius: var(--radius, 6px);
+  background: var(--panel-2, #18212a);
+  color: var(--text, #e3e9ef);
+  font: 500 13px/1 var(--font-ui, system-ui, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.aw-btn:hover:not([disabled]) {
+  border-color: var(--accent, #46c2e8);
+}
+.aw-btn:focus-visible,
+.aw-field select:focus-visible,
+.aw-subset input:focus-visible {
+  outline: 2px solid var(--accent, #46c2e8);
+  outline-offset: 2px;
+}
+.aw-btn[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.aw-btn--primary {
+  background: #123447;
+  border-color: #1f6788;
+}
+.aw-btn--small {
+  min-height: 28px;
+  padding: 0 9px;
+  font-size: 12.5px;
+}
+.aw-btn[aria-pressed='true'] {
+  border-color: var(--accent, #46c2e8);
+  box-shadow: inset 0 -2px 0 var(--accent, #46c2e8);
+}
+
+.aw-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted, #8d9aa7);
+  font-size: 13px;
+}
+.aw-field select {
+  min-height: 34px;
+  max-width: 260px;
+  padding: 0 8px;
+  border: 1px solid var(--line-2, #33424f);
+  border-radius: var(--radius, 6px);
+  background: var(--panel-2, #18212a);
+  color: var(--text, #e3e9ef);
+  font: 13px var(--font-ui, system-ui, sans-serif);
+}
+
+@media (pointer: coarse) {
+  .aw-btn,
+  .aw-field select {
+    min-height: 44px;
+  }
+  .aw-btn--small {
+    min-height: 40px;
+  }
+}
+
+/* ── Channel subset popover ── */
+.aw-subset {
+  position: relative;
+}
+.aw-subset > summary {
+  list-style: none;
+}
+.aw-subset > summary::-webkit-details-marker {
+  display: none;
+}
+.aw-subset[open] > summary {
+  border-color: var(--accent, #46c2e8);
+}
+.aw-subset-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  width: min(640px, 92vw);
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  padding: 10px 12px 12px;
+  background: var(--panel-2, #18212a);
+  border: 1px solid var(--line-2, #33424f);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.aw-subset-head,
+.aw-subset-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.aw-subset-head strong {
+  font-weight: 600;
+  margin-right: auto;
+}
+.aw-subset-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+.aw-subset-foot {
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line, #24303b);
+}
+.aw-subset-foot .aw-sub {
+  margin-right: auto;
+}
+.aw-subset-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+.aw-subset fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.aw-subset legend {
+  padding: 0 0 4px;
+  color: var(--muted, #8d9aa7);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.aw-subset label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+.aw-subset input[type='checkbox'] {
+  accent-color: var(--accent, #46c2e8);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+/* ── Recording metadata ── */
+.aw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0 2px;
+  font-size: 13px;
+}
+.aw-meta > div {
+  display: flex;
+  gap: 6px;
+}
+.aw-meta dt {
+  color: var(--muted, #8d9aa7);
+}
+.aw-meta dd {
+  margin: 0;
+  color: var(--text, #e3e9ef);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Empty state ── */
+.aw-empty {
+  padding: 48px 20px;
+  text-align: center;
+  background: var(--panel, #131a21);
+  border: 1px dashed var(--line-2, #33424f);
+  border-radius: 8px;
+}
+.aw-empty h3 {
+  margin: 0 0 6px;
+  font: 600 17px/1.3 var(--font-ui, system-ui, sans-serif);
+}
+.aw-empty p {
+  margin: 0 auto;
+  max-width: 60ch;
+  color: var(--muted, #8d9aa7);
+}
+
+/* ── Grid of cards ── */
+.aw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 1200px) {
+  .aw-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .aw-card--wide {
+    grid-column: 1 / -1;
+  }
+}
+.aw-grid[hidden],
+.aw-empty[hidden] {
+  display: none;
+}
+.aw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  background: var(--panel, #131a21);
+  border: 1px solid var(--line, #24303b);
+  border-radius: 8px;
+}
+.aw-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 28px;
+}
+.aw-card-head h3 {
+  margin: 0;
+  font: 600 14.5px/1.3 var(--font-ui, system-ui, sans-serif);
+  color: var(--text, #e3e9ef);
+}
+.aw-sub {
+  color: var(--muted, #8d9aa7);
+  font-size: 13px;
+}
+.aw-tbl-btn {
+  margin-left: auto;
+}
+
+.aw-plot {
+  position: relative;
+  height: 260px;
+}
+.aw-plot--tracks2 {
+  height: 320px;
+}
+.aw-plot--tracks4 {
+  height: 520px;
+}
+.aw-plot--track {
+  height: 320px;
+}
+.aw-plot--profile {
+  height: 190px;
+}
+.aw-plot--scatter {
+  height: 300px;
+}
+.aw-plot--custom {
+  height: 300px;
+}
+
+.aw-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+/* ── Table views (accessible twin of each chart) ── */
+.aw-table-wrap {
+  max-height: 340px;
+  overflow: auto;
+  border-top: 1px solid var(--line, #24303b);
+}
+.aw-table-wrap[hidden] {
+  display: none;
+}
+.aw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 12.5px/1.4 var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+.aw-table caption {
+  padding: 6px 0;
+  text-align: left;
+  color: var(--muted, #8d9aa7);
+  font: 13px/1.4 var(--font-ui, system-ui, sans-serif);
+}
+.aw-table th,
+.aw-table td {
+  padding: 3px 10px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line, #24303b);
+}
+.aw-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-2, #18212a);
+  color: var(--muted, #8d9aa7);
+  font: 500 12.5px/1.4 var(--font-ui, system-ui, sans-serif);
+}
+
+/* ── Summary statistics ── */
+.aw-stats-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 6px 28px;
+}
+.aw-stats {
+  width: 100%;
+  align-self: start;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.aw-stats caption {
+  padding: 4px 0 4px;
+  text-align: left;
+  color: var(--muted, #8d9aa7);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.aw-stats th {
+  padding: 4px 8px 4px 0;
+  text-align: left;
+  font-weight: 400;
+  color: var(--text, #e3e9ef);
+}
+.aw-stats td {
+  padding: 4px 0 4px 8px;
+  text-align: right;
+  font: 500 13.5px/1.3 var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.aw-stats td.aw-unit {
+  width: 3.6em;
+  padding-left: 6px;
+  text-align: left;
+  color: var(--muted, #8d9aa7);
+  font: 12.5px/1.3 var(--font-ui, system-ui, sans-serif);
+}
+.aw-stats tr + tr th,
+.aw-stats tr + tr td {
+  border-top: 1px solid var(--line, #24303b);
+}
+.aw-note {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  color: var(--muted, #8d9aa7);
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .aw-root {
+    padding: 10px 8px 16px;
+  }
+  .aw-hint {
+    display: none;
+  }
+  .aw-plot--tracks4 {
+    height: 560px;
+  }
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis workspace harness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0a0d11; }
+    .harness-bar { display: flex; gap: 8px; align-items: center; padding: 6px 14px; font: 13px system-ui, sans-serif; color: #8d9aa7; border-bottom: 1px solid #24303b; }
+    .harness-bar button { font: inherit; color: #e3e9ef; background: #18212a; border: 1px solid #33424f; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="harness-bar">Dev harness (synthetic data, not physics)
+    <button type="button" id="h-append">Append 30 s</button>
+    <button type="button" id="h-live">Live stream</button>
+    <button type="button" id="h-clear">Clear</button>
+    <span id="h-info"></span>
+  </div>
+  <div id="ws"></div>
+  <script type="module" src="./analysis.ts"></script>
+</body>
+</html>
