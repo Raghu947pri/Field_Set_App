@@ -1,0 +1,42 @@
+%% UNTE · Data flow across divisions through the group platform · v1.0 · 2026-12-15
+%% Solid arrows: business events (outbox → NATS JetStream). Dotted: telemetry streams. All PROPOSED.
+flowchart LR
+  subgraph C["Division C"]
+    FAB["Fab MES and twin<br/>fabsim → semi-*"]
+    QL["Reliability and<br/>radiation lab"]
+  end
+  subgraph G["Group platform"]
+    EV[("Event backbone")]
+    GEN[("Genealogy and<br/>inventory")]
+    LED[("Ledgers ·<br/>consolidation")]
+    LAKE[("Data lake")]
+    APR["Approvals and<br/>safety holds"]
+    KPI["KPI engine and<br/>dashboards"]
+  end
+  subgraph B["Division B"]
+    INF["Infrastructure assets"]
+    NET["Ground network"]
+    HPC["Data centres and HPC"]
+  end
+  subgraph A["Division A"]
+    MIS["Missions and<br/>launch campaigns"]
+    OPS["Mission operations"]
+  end
+  FAB -- "lot fab-out · part-lot release" --> EV
+  QL -- "qualification evidence" --> EV
+  MIS -- "manifest · demand forecast" --> EV
+  OPS -- "anomalies · data products" --> EV
+  NET -- "pass schedules" --> EV
+  HPC -- "allocations" --> EV
+  INF -- "asset states" --> EV
+  EV --> GEN
+  EV --> LED
+  EV --> KPI
+  EV --> LAKE
+  GEN -- "hold impact" --> APR
+  APR -- "holds · decisions" --> EV
+  EV --> MIS
+  EV --> OPS
+  EV --> FAB
+  FAB -. "telemetry 4 Hz" .-> LAKE
+  OPS -. "spacecraft telemetry" .-> LAKE

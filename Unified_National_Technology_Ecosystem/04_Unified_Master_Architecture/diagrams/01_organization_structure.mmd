@@ -1,0 +1,65 @@
+%% UNTE · Organisation structure · v1.0 · 2026-12-15
+%% Green = preserved from the ORBITAL plan (EV), blue = proposed (P), red = blocked (B)
+flowchart TB
+  BOARD["Group Board of Directors<br/>8 seats · committees ARC, TIC, NRC<br/>(ORBITAL board model, P)"]:::p
+  CEO["GRP-EXE-01<br/>Group Chairman and CEO"]:::p
+  BOARD --> CEO
+  CQSO["GRP-EXE-10 Group CQSO<br/>independent quality and safety"]:::p
+  CQSO -. "independent escalation to ARC" .-> BOARD
+
+  subgraph GEC["Group Executive Committee (P)"]
+    direction LR
+    COO["GRP-EXE-02<br/>COO"]:::p
+    CTO["GRP-EXE-03<br/>CTO"]:::p
+    CFO["GRP-EXE-04<br/>CFO"]:::p
+    CIO["GRP-EXE-05<br/>CIO"]:::p
+    CSA["GRP-EXE-06<br/>Chief Systems Architect"]:::p
+    CMO["GRP-EXE-07<br/>Chief Manufacturing Officer"]:::p
+    CRO["GRP-EXE-08<br/>Chief Research Officer"]:::p
+    CENG["GRP-EXE-09<br/>Chief Engineering Officer"]:::p
+  end
+  CEO --> GEC
+  CEO --> CQSO
+
+  FUNC["Group functional heads GRP-EXE-11 … -19<br/>CISO · CHRO · CPSCO · CLRAO · CSBDO<br/>CICO · CIFO · CDAIO · CSO"]:::p
+  CEO --> FUNC
+
+  PA["ISRO-EXE-01<br/>President, Division A (ISRO)"]:::p
+  PB["ORB-EXE-01<br/>ORBITAL Chairman and CEO<br/>= President, Division B"]:::e
+  PC["SEMI-EXE-01<br/>President, Division C (Semiconductor)"]:::p
+  CEO --> PA
+  CEO --> PB
+  CEO --> PC
+
+  OBOARD["ORBITAL Board (preserved)<br/>Institutional seat nominated by the group"]:::e
+  OBOARD --> PB
+
+  subgraph DA["Division A: ISRO"]
+    SMD["Space Mission Directors<br/>Launch Director"]:::p
+    ADEP["Departments, centres, people<br/>from the ISRO plan (not found)"]:::b
+  end
+  PA --> SMD
+  PA --> ADEP
+
+  subgraph DB["Division B: ORBITAL"]
+    OEX["17 ORBITAL executive offices<br/>ORB-EXE-02 … -18 (preserved)"]:::e
+    ODEP["Departments ORB-A … ORB-L<br/>80 divisions · 20 facilities (preserved)"]:::e
+    OINF["ORBITAL Infrastructure Directors<br/>new departments ORB-M … ORB-T"]:::p
+  end
+  PB --> OEX
+  OEX --> ODEP
+  OEX --> OINF
+
+  subgraph DC["Division C: Semiconductor (VF-1)"]
+    SEX["Division executives<br/>SEMI-EXE-02 … -09"]:::p
+    SDEP["Semiconductor Division Directors<br/>departments SEMI-D01 … D14"]:::p
+  end
+  PC --> SEX
+  SEX --> SDEP
+
+  CFO -. "solid line for control functions" .-> OEX
+  CQSO -. "solid line for quality and safety" .-> SEX
+
+  classDef e fill:#e3f4e1,stroke:#3a7d34,color:#1b3d18
+  classDef p fill:#e4edfb,stroke:#3d63a8,color:#17284a
+  classDef b fill:#fbe4e4,stroke:#a83d3d,color:#4a1717

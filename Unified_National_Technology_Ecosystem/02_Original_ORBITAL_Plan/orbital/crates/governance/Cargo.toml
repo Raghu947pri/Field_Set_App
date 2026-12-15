@@ -1,0 +1,21 @@
+[package]
+name = "orbital-governance"
+description = "Corporate governance: board seats, committees, meetings, resolutions, voting, conflicts of interest and decisions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+orbital-core.workspace = true
+serde.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+

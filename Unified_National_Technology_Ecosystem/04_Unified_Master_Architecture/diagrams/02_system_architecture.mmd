@@ -1,0 +1,59 @@
+%% UNTE · System architecture (layers) · v1.0 · 2026-12-15
+%% Green = existing and verified (EV), grey = existing stub (ES), blue = proposed (P), red = blocked (B)
+flowchart TB
+  subgraph PRES["Presentation"]
+    direction LR
+    TWIN["unte-twin<br/>Bevy 3D, native + WASM"]:::p
+    WEBUI["Server-rendered web UI<br/>dashboards"]:::p
+    THREE["VF-1 Three.js control centre<br/>(kept)"]:::e
+    UE5["UE5 client<br/>(optional)"]:::p
+  end
+  subgraph API["API"]
+    SRV["unte-server (Axum)<br/>REST /api/v1 · WebSocket telemetry · OIDC<br/>grows from the orbital-server stub"]:::s
+  end
+  subgraph APP["Application services"]
+    APPS["Use cases per context:<br/>transaction · authorisation · audit entry · outbox row"]:::p
+  end
+  subgraph DOM["Domain crates (pure Rust)"]
+    direction LR
+    KERNEL["ORBITAL kernel<br/>core · security · organisation · governance<br/>executive · approvals · finance · programmes<br/>simulation · mechanics · propulsion<br/>175 tests pass"]:::e
+    GRPD["Group crates<br/>unte-org · workforce · ledger · procurement<br/>inventory · genealogy · engineering · research<br/>manufacturing · dashboard · ai · federation"]:::p
+    ISROD["isro-* crates"]:::b
+    ORBD["orbital-* new crates<br/>infrastructure · network · compute<br/>logistics · economy · robotics"]:::p
+    SEMID["semi-* crates<br/>staged Rust port of fabsim"]:::p
+  end
+  subgraph INT["Integration"]
+    direction LR
+    EVT["unte-events<br/>outbox → NATS JetStream"]:::p
+    CON["unte-contracts<br/>(reference crate compiles)"]:::p
+    BRIDGE["semi-fabsim-bridge"]:::p
+    FABSIM["fabsim (Python)<br/>REST + WebSocket v1<br/>56 tests pass, 1 needs PostgreSQL"]:::e
+    ADP["Adaptors: SECS/GEM · OPC UA · CCSDS · ERP/PLM"]:::p
+  end
+  subgraph DATA["Data"]
+    direction LR
+    PG[("PostgreSQL 16<br/>schemas grp · isro · orbital · fab")]:::p
+    TS[("TimescaleDB<br/>telemetry")]:::p
+    OBJ[("Object store")]:::p
+    LAKE[("Parquet lake")]:::p
+    JS[("NATS JetStream")]:::p
+  end
+  subgraph INFRA["Infrastructure"]
+    direction LR
+    WS["Windows 11 workstation"]:::p
+    K8S["On-premises cluster"]:::p
+    HPC["HPC (Slurm)"]:::p
+    OTEL["OpenTelemetry"]:::p
+  end
+  PRES --> API --> APP --> DOM
+  APP --> INT
+  BRIDGE --> FABSIM
+  THREE --> FABSIM
+  INT --> DATA
+  APP --> DATA
+  DATA --> INFRA
+
+  classDef e fill:#e3f4e1,stroke:#3a7d34,color:#1b3d18
+  classDef s fill:#eeeeee,stroke:#777777,color:#333333
+  classDef p fill:#e4edfb,stroke:#3d63a8,color:#17284a
+  classDef b fill:#fbe4e4,stroke:#a83d3d,color:#4a1717

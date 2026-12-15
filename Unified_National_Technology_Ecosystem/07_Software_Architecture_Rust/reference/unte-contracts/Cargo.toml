@@ -1,0 +1,20 @@
+[package]
+name = "unte-contracts"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+description = "Reference version of the UNTE cross-division contract vocabulary: divisions, qualified codes, the interface catalogue, actor rules and event naming. Types only; no runtime integration."
+license = "MIT OR Apache-2.0"
+
+# Deliberately no dependencies, so the crate builds offline on Windows and Linux.
+# The production crate in the unified workspace will use the workspace's uuid,
+# chrono and serde versions (see RUST_SOFTWARE_ARCHITECTURE.md section 7).
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

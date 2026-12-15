@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="800" fill="#eef3e8" stroke="#555" stroke-width="2"/>
+<polyline points="16.0,784.0 1184.0,784.0 1184.0,16.0 16.0,16.0 16.0,784.0" fill="none" stroke="#9e9e9e" stroke-width="8.0" stroke-linejoin="round"/>
+<polyline points="284.0,784.0 284.0,16.0" fill="none" stroke="#9e9e9e" stroke-width="11.2" stroke-linejoin="round"/>
+<polyline points="284.0,720.0 1184.0,720.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<polyline points="284.0,476.0 704.0,476.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<polyline points="500.0,720.0 500.0,476.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<polyline points="704.0,720.0 704.0,16.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<polyline points="872.0,784.0 872.0,464.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<polyline points="704.0,464.0 1184.0,464.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<polyline points="972.0,464.0 972.0,16.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<polyline points="284.0,264.0 1184.0,264.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<polyline points="704.0,144.0 1184.0,144.0" fill="none" stroke="#9e9e9e" stroke-width="9.6" stroke-linejoin="round"/>
+<rect x="336.0" y="288.0" width="352.0" height="176.0" fill="#3b6ea8" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Fab 1 - Main Semiconductor Fabrication Building</title></rect>
+<text x="512.0" y="376.0" font-size="9" text-anchor="middle" fill="#111">FAB1</text>
+<rect x="336.0" y="64.0" width="352.0" height="176.0" fill="#dfe6ee" fill-opacity="0.9" stroke="#333" stroke-width="1" stroke-dasharray="6 4"><title>Fab 2 Expansion Pad (future phase)</title></rect>
+<text x="512.0" y="152.0" font-size="9" text-anchor="middle" fill="#111">FAB2_PAD</text>
+<rect x="304.0" y="344.0" width="32.0" height="64.0" fill="#8aa1b8" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Fab Personnel Entry, Gowning &amp; Air Showers</title></rect>
+<text x="320.0" y="376.0" font-size="7" text-anchor="middle" fill="#111">GOWN</text>
+<rect x="120.0" y="336.0" width="144.0" height="80.0" fill="#b39ddb" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Engineering Offices &amp; Fab Operations Centre (FOC)</title></rect>
+<text x="192.0" y="376.0" font-size="9" text-anchor="middle" fill="#111">ENG</text>
+<rect x="120.0" y="248.0" width="144.0" height="64.0" fill="#7e57c2" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Quality, Metrology &amp; Failure Analysis Laboratories</title></rect>
+<text x="192.0" y="280.0" font-size="9" text-anchor="middle" fill="#111">QAFA</text>
+<rect x="120.0" y="80.0" width="144.0" height="136.0" fill="#7e57c2" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>R&amp;D Centre &amp; Pilot Line</title></rect>
+<text x="192.0" y="148.0" font-size="9" text-anchor="middle" fill="#111">RND</text>
+<rect x="120.0" y="464.0" width="144.0" height="96.0" fill="#b39ddb" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Administration Headquarters</title></rect>
+<text x="192.0" y="512.0" font-size="9" text-anchor="middle" fill="#111">ADMIN</text>
+<rect x="512.0" y="488.0" width="176.0" height="72.0" fill="#2e9e77" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Wafer Probe &amp; Test Building</title></rect>
+<text x="600.0" y="524.0" font-size="9" text-anchor="middle" fill="#111">TEST</text>
+<rect x="512.0" y="584.0" width="176.0" height="88.0" fill="#2e9e77" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Assembly &amp; Packaging (Back-End) Building</title></rect>
+<text x="600.0" y="628.0" font-size="9" text-anchor="middle" fill="#111">AP</text>
+<rect x="720.0" y="592.0" width="144.0" height="88.0" fill="#c58f3d" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Automated Warehouse &amp; Logistics Centre (AS/RS)</title></rect>
+<text x="792.0" y="636.0" font-size="9" text-anchor="middle" fill="#111">WH</text>
+<rect x="720.0" y="288.0" width="112.0" height="160.0" fill="#e08a3c" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Central Utility Building (CUB)</title></rect>
+<text x="776.0" y="368.0" font-size="9" text-anchor="middle" fill="#111">CUB</text>
+<rect x="848.0" y="288.0" width="96.0" height="160.0" fill="#e08a3c" fill-opacity="0.35" stroke="#333" stroke-width="1"><title>Cooling Tower Yard</title></rect>
+<text x="896.0" y="368.0" font-size="9" text-anchor="middle" fill="#111">CT</text>
+<rect x="720.0" y="472.0" width="128.0" height="88.0" fill="#e08a3c" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Ultrapure Water (UPW) Plant</title></rect>
+<text x="784.0" y="516.0" font-size="9" text-anchor="middle" fill="#111">UPW</text>
+<rect x="888.0" y="480.0" width="72.0" height="88.0" fill="#d9534f" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Bulk Chemical Storage &amp; Distribution</title></rect>
+<text x="924.0" y="524.0" font-size="9" text-anchor="middle" fill="#111">BCD</text>
+<rect x="992.0" y="496.0" width="64.0" height="64.0" fill="#d9534f" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Specialty Gas Building &amp; Silane Bunker</title></rect>
+<text x="1024.0" y="528.0" font-size="9" text-anchor="middle" fill="#111">SGAS</text>
+<rect x="1072.0" y="496.0" width="72.0" height="64.0" fill="#d9534f" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Hazardous Waste Storage</title></rect>
+<text x="1108.0" y="528.0" font-size="9" text-anchor="middle" fill="#111">HAZW</text>
+<rect x="992.0" y="288.0" width="176.0" height="160.0" fill="#e08a3c" fill-opacity="0.35" stroke="#333" stroke-width="1"><title>Wastewater Treatment Plant</title></rect>
+<rect x="992.0" y="288.0" width="176.0" height="40.0" fill="#e08a3c" stroke="#333" stroke-width="1"/>
+<text x="1080.0" y="368.0" font-size="9" text-anchor="middle" fill="#111">WWT</text>
+<rect x="992.0" y="160.0" width="160.0" height="88.0" fill="#e08a3c" fill-opacity="0.35" stroke="#333" stroke-width="1"><title>Bulk Gas Yard (N2 plant / ASU, O2, Ar, H2)</title></rect>
+<rect x="992.0" y="224.0" width="80.0" height="24.0" fill="#e08a3c" stroke="#333" stroke-width="1"/>
+<text x="1072.0" y="204.0" font-size="9" text-anchor="middle" fill="#111">BGAS</text>
+<rect x="992.0" y="592.0" width="176.0" height="104.0" fill="#e08a3c" fill-opacity="0.35" stroke="#333" stroke-width="1"><title>Raw Water Intake, Industrial Water Treatment &amp; Storage</title></rect>
+<rect x="992.0" y="672.0" width="176.0" height="24.0" fill="#e08a3c" stroke="#333" stroke-width="1"/>
+<text x="1080.0" y="644.0" font-size="9" text-anchor="middle" fill="#111">RAWW</text>
+<rect x="848.0" y="48.0" width="96.0" height="80.0" fill="#f0c419" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Emergency Generator Plant &amp; UPS/Battery Building</title></rect>
+<text x="896.0" y="88.0" font-size="9" text-anchor="middle" fill="#111">GEN</text>
+<rect x="1040.0" y="24.0" width="128.0" height="104.0" fill="#f0c419" fill-opacity="0.35" stroke="#333" stroke-width="1"><title>Main HV Substation (GIS) &amp; Switchyard</title></rect>
+<rect x="1104.0" y="24.0" width="64.0" height="32.0" fill="#f0c419" stroke="#333" stroke-width="1"/>
+<text x="1104.0" y="76.0" font-size="9" text-anchor="middle" fill="#111">SUB</text>
+<rect x="720.0" y="176.0" width="80.0" height="64.0" fill="#8aa1b8" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Fire Station &amp; Emergency Response Centre</title></rect>
+<text x="760.0" y="208.0" font-size="9" text-anchor="middle" fill="#111">FIRE</text>
+<rect x="32.0" y="592.0" width="232.0" height="176.0" fill="#cfd8dc" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Staff Parking</title></rect>
+<text x="148.0" y="680.0" font-size="9" text-anchor="middle" fill="#111">PARK</text>
+<rect x="292.0" y="768.0" width="16.0" height="9.6" fill="#cfd8dc" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Staff &amp; Visitor Security Gate</title></rect>
+<text x="300.0" y="772.8" font-size="7" text-anchor="middle" fill="#111">GATE_MAIN</text>
+<rect x="880.0" y="768.0" width="16.0" height="9.6" fill="#cfd8dc" fill-opacity="0.9" stroke="#333" stroke-width="1"><title>Truck Gate &amp; Hazmat Inspection</title></rect>
+<text x="888.0" y="772.8" font-size="7" text-anchor="middle" fill="#111">GATE_TRUCK</text>
+<circle cx="1040.0" cy="644.0" r="14.4" fill="#cfd8dc" stroke="#455a64"><title>Raw water storage</title></circle>
+<circle cx="1120.0" cy="644.0" r="14.4" fill="#cfd8dc" stroke="#455a64"><title>Raw water storage</title></circle>
+<circle cx="824.0" cy="208.0" r="7.2" fill="#cfd8dc" stroke="#455a64"><title>Fire water</title></circle>
+<circle cx="1120.0" cy="228.0" r="2.4" fill="#cfd8dc" stroke="#455a64"><title>Liquid N2 back-up</title></circle>
+<circle cx="1136.0" cy="192.0" r="2.4" fill="#cfd8dc" stroke="#455a64"><title>Liquid N2 back-up</title></circle>
+<circle cx="1104.0" cy="184.0" r="1.6" fill="#cfd8dc" stroke="#455a64"><title>Liquid O2</title></circle>
+<circle cx="1032.0" cy="204.0" r="3.2" fill="#cfd8dc" stroke="#455a64"><title>ASU cold box</title></circle>
+<circle cx="1040.0" cy="384.0" r="10.4" fill="#cfd8dc" stroke="#455a64"><title>Fluoride clarifier</title></circle>
+<circle cx="1120.0" cy="384.0" r="10.4" fill="#cfd8dc" stroke="#455a64"><title>Neutralisation</title></circle>
+<polyline points="720.0,368.0 688.0,368.0" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-dasharray="5 2"><title>CUB -&gt; Fab 1 utility rack</title></polyline>
+<polyline points="1032.0,496.0 1032.0,454.4 692.8,454.4 692.8,432.0 688.0,432.0" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-dasharray="5 2"><title>Main pipe rack (chemicals, specialty gas, UPW, drains)</title></polyline>
+<polyline points="784.0,472.0 784.0,454.4" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-dasharray="5 2"><title>UPW plant tie-in</title></polyline>
+<polyline points="920.0,480.0 920.0,454.4" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-dasharray="5 2"><title>Bulk chemical tie-in</title></polyline>
+<polyline points="988.8,454.4 988.8,432.0 992.0,432.0" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-dasharray="5 2"><title>Drain lines to WWT</title></polyline>
+<polyline points="992.0,204.0 964.0,204.0 964.0,252.8 696.0,252.8 696.0,320.0 688.0,320.0" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-dasharray="5 2"><title>Bulk gas line (N2, O2, Ar, H2)</title></polyline>
+<polyline points="832.0,368.0 848.0,368.0" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-dasharray="5 2"><title>Condenser water</title></polyline>
+<polyline points="992.0,640.0 960.0,640.0 960.0,576.0 856.0,576.0 856.0,512.0 848.0,512.0" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-dasharray="5 2"><title>Industrial water to UPW / cooling towers</title></polyline>
+<polyline points="264.0,376.0 304.0,376.0" fill="none" stroke="#00838f" stroke-width="3"><title>Personnel bridge ENG -&gt; gowning</title></polyline>
+<polyline points="656.0,464.0 656.0,488.0" fill="none" stroke="#00838f" stroke-width="3"><title>Enclosed AMHS bridge Fab 1 -&gt; Probe &amp; Test</title></polyline>
+<polyline points="600.0,560.0 600.0,584.0" fill="none" stroke="#00838f" stroke-width="3"><title>Enclosed AGV bridge Probe &amp; Test -&gt; Assembly &amp; Packaging</title></polyline>
+<polyline points="688.0,632.0 720.0,632.0" fill="none" stroke="#00838f" stroke-width="3"><title>Finished-goods conveyor AP -&gt; Warehouse</title></polyline>
+<g transform="translate(1170,822)"><polygon points="0,-14 6,6 0,2 -6,6" fill="#222"/><text x="12" y="4" font-size="11">N</text></g>
+<g transform="translate(1000,818)"><line x1="0" y1="0" x2="30" y2="0" stroke="#1565c0" stroke-width="3"/><polygon points="30,-5 40,0 30,5" fill="#1565c0"/><text x="46" y="4" font-size="10">prevailing wind (fictional)</text></g>
+<g transform="translate(20,780)"><rect x="0" y="-6" width="160.0" height="6" fill="#222"/><text x="80.0" y="-10" font-size="10" text-anchor="middle">200 m</text></g>
+<rect x="10" y="812" width="12" height="12" fill="#3b6ea8" stroke="#333"/><text x="26" y="822" font-size="11">fab</text>
+<rect x="53" y="812" width="12" height="12" fill="#dfe6ee" stroke="#333"/><text x="69" y="822" font-size="11">expansion</text>
+<rect x="138" y="812" width="12" height="12" fill="#8aa1b8" stroke="#333"/><text x="154" y="822" font-size="11">support</text>
+<rect x="209" y="812" width="12" height="12" fill="#b39ddb" stroke="#333"/><text x="225" y="822" font-size="11">office</text>
+<rect x="273" y="812" width="12" height="12" fill="#7e57c2" stroke="#333"/><text x="289" y="822" font-size="11">lab</text>
+<rect x="316" y="812" width="12" height="12" fill="#2e9e77" stroke="#333"/><text x="332" y="822" font-size="11">backend</text>
+<rect x="387" y="812" width="12" height="12" fill="#c58f3d" stroke="#333"/><text x="403" y="822" font-size="11">logistics</text>
+<rect x="472" y="812" width="12" height="12" fill="#e08a3c" stroke="#333"/><text x="488" y="822" font-size="11">utility</text>
+<rect x="543" y="812" width="12" height="12" fill="#d9534f" stroke="#333"/><text x="559" y="822" font-size="11">hazmat</text>
+<rect x="607" y="812" width="12" height="12" fill="#f0c419" stroke="#333"/><text x="623" y="822" font-size="11">power</text>
+<rect x="664" y="812" width="12" height="12" fill="#cfd8dc" stroke="#333"/><text x="680" y="822" font-size="11">site</text>
+</svg>

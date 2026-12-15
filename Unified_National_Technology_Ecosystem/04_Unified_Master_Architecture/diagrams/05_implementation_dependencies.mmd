@@ -1,0 +1,75 @@
+%% UNTE · Implementation dependencies (work packages) · v1.0 · 2026-12-15
+%% Green = done, amber = open owner action, red = blocked, blue = planned
+flowchart LR
+  subgraph P1["Phase 1 · Audit"]
+    W11["WP-1.1–1.3<br/>locate · examine · verify"]:::done
+    W14["WP-1.4<br/>re-snapshot"]:::open
+    W15["WP-1.5<br/>ISRO plan (DEP-001)"]:::blocked
+    W16["WP-1.6<br/>owner decisions Q-01…Q-13"]:::open
+  end
+  subgraph P2["Phase 2 · Architecture"]
+    W21["WP-2.1 approve UADRs"]:::plan
+    W22["WP-2.2 workspace +<br/>unte-contracts"]:::plan
+    W23["WP-2.3 orbital-store<br/>(DEP-003)"]:::plan
+    W24["WP-2.4 unte-server"]:::plan
+    W25["WP-2.5 unte-events"]:::plan
+    W26["WP-2.6 unte-identity"]:::plan
+    W27["WP-2.7 multi-division org"]:::plan
+  end
+  subgraph P3["Phase 3 · Enterprise"]
+    W31["WP-3.1 seed org"]:::plan
+    W32["WP-3.2 scoped approvals"]:::plan
+    W33["WP-3.3 ledger (Q-04)"]:::plan
+    W36["WP-3.6 dashboards"]:::plan
+  end
+  subgraph P4["Phase 4 · Industrial"]
+    W41["WP-4.1 fab bridge"]:::plan
+    W42["WP-4.2 inventory +<br/>genealogy"]:::plan
+    W43["WP-4.3 space-grade<br/>line (Q-09)"]:::plan
+    W44["WP-4.4 IF-CA-*"]:::plan
+    W49["WP-4.9 cross-division<br/>holds"]:::plan
+  end
+  subgraph P5["Phase 5 · ORBITAL"]
+    W55["WP-5.5 compute"]:::plan
+    W56["WP-5.6 ground network"]:::plan
+    W51["WP-5.1–5.3 satellites ·<br/>mission control · launch"]:::blocked
+  end
+  subgraph P6["Phase 6 · 3D"]
+    W61["WP-6.1 twin skeleton"]:::plan
+    W62["WP-6.2 VF-1 campus"]:::plan
+    W67["WP-6.7 live states"]:::plan
+  end
+  P7["Phase 7 · system validation gate"]:::plan
+  W11 --> W14
+  W15 --> W16
+  W14 --> W16
+  W16 --> W21 --> W22
+  W22 --> W23 --> W24
+  W22 --> W25
+  W22 --> W26
+  W22 --> W27
+  W27 --> W31 --> W32
+  W23 --> W33 --> W36
+  W24 --> W36
+  W25 --> W41
+  W26 --> W41
+  W23 --> W42 --> W44
+  W43 --> W44
+  W42 --> W49
+  W32 --> W49
+  W33 --> W55
+  W25 --> W56
+  W15 --> W51
+  W22 --> W61 --> W62
+  W41 --> W62
+  W62 --> W67
+  W49 --> P7
+  W51 --> P7
+  W67 --> P7
+  W55 --> P7
+  W56 --> P7
+
+  classDef done fill:#e3f4e1,stroke:#3a7d34,color:#1b3d18
+  classDef open fill:#fdf1d6,stroke:#a8822d,color:#4a3a14
+  classDef blocked fill:#fbe4e4,stroke:#a83d3d,color:#4a1717
+  classDef plan fill:#e4edfb,stroke:#3d63a8,color:#17284a
