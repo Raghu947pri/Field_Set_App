@@ -1,0 +1,961 @@
+{
+  "_comment": "Manufacturing process definition. 'stages' is the 18-stage taxonomy of the project brief. 'modules' are reusable step templates ($name = variable). 'flow' expands into the route every lot follows. The route is a representative, simplified 15-mask CMOS logic flow built from textbook CMOS process structure; it is NOT any company's proprietary flow, and recipe values are ESTIMATED illustrative settings unless tagged otherwise.",
+  "route_id": "VF1-CMOS15",
+  "route_name": "Representative 15-mask CMOS logic flow (3 Cu metal levels) + sort + on-site packaging",
+  "route_provenance": "SIMPLIFIED",
+  "stages": [
+    {
+      "n": 1,
+      "code": "WAFER_PREP",
+      "name": "Silicon wafer preparation",
+      "groups": ["SORT-MARK"],
+      "inputs": ["Prime 300 mm Si(100) wafers, 775 um nominal (SEMI M1)", "FOUP carriers (SEMI E47.1)"],
+      "outputs": ["Laser-scribed, ID-tracked wafers in a production FOUP"],
+      "quality": "Incoming flatness / particle check; wafer ID read-back",
+      "model": "Fixed per-wafer handling time"
+    },
+    {
+      "n": 2,
+      "code": "CLEAN",
+      "name": "Wafer cleaning",
+      "groups": ["WET-SWC"],
+      "inputs": ["UPW", "SC-1 (NH4OH/H2O2/H2O)", "SC-2 (HCl/H2O2/H2O)", "dilute HF"],
+      "outputs": ["Particle- and metal-free surface"],
+      "quality": "Particle adders per wafer (inspection sampling)",
+      "model": "Single-wafer multi-chamber spin processor; per-wafer cycle + lot overhead"
+    },
+    {
+      "n": 3,
+      "code": "OXIDATION",
+      "name": "Thermal oxidation",
+      "groups": ["FUR-OX"],
+      "inputs": ["O2 (dry) or H2+O2 pyrogenic steam (wet)", "N2 purge"],
+      "outputs": ["Thermal SiO2 film"],
+      "quality": "Oxide thickness by ellipsometry",
+      "model": "Deal-Grove linear-parabolic kinetics (REAL constants) + furnace ramp/batch timing"
+    },
+    {
+      "n": 4,
+      "code": "DEPOSITION",
+      "name": "Thin-film deposition",
+      "groups": ["FUR-LPCVD", "CVD-PE", "CVD-MET", "ALD", "PVD", "ECP"],
+      "inputs": ["Precursors (e.g. SiH4, TEOS, NH3, WF6, metal-organics)", "Sputter targets", "Cu plating bath"],
+      "outputs": ["Dielectric, barrier, seed and metal films"],
+      "quality": "Film thickness / uniformity, sheet resistance",
+      "model": "Thickness / deposition rate (ALD: cycles x growth-per-cycle)"
+    },
+    {
+      "n": 5,
+      "code": "RESIST_COAT",
+      "name": "Photoresist coating",
+      "groups": ["LITHO-EUV", "LITHO-ARFI", "LITHO-KRF"],
+      "inputs": ["Photoresist", "BARC / adhesion promoter", "Edge-bead-removal solvent"],
+      "outputs": ["Uniform resist film after soft bake"],
+      "quality": "Resist thickness",
+      "model": "Track module inside the litho cell (pipeline latency)"
+    },
+    {
+      "n": 6,
+      "code": "LITHO",
+      "name": "Photolithography (litho cell & reticle management)",
+      "groups": ["LITHO-EUV", "LITHO-ARFI", "LITHO-KRF"],
+      "inputs": ["Reticles (photomasks)", "Track-scanner inline cell"],
+      "outputs": ["Exposed and developed resist pattern"],
+      "quality": "Reticle qualification; cell dispatch with reticle setup",
+      "model": "Inline litho cell: coat -> align/expose -> develop; reticle change = SEMI E10 setup (scheduled downtime)"
+    },
+    {
+      "n": 7,
+      "code": "EXPOSURE",
+      "name": "Mask alignment and exposure",
+      "groups": ["LITHO-EUV", "LITHO-ARFI", "LITHO-KRF"],
+      "inputs": ["Exposure dose", "Alignment marks"],
+      "outputs": ["Latent image"],
+      "quality": "Overlay (nm) and focus",
+      "model": "Rayleigh resolution CD = k1 lambda/NA, DOF = k2 lambda/NA^2; scanner wafers/hour"
+    },
+    {
+      "n": 8,
+      "code": "DEVELOP",
+      "name": "Development",
+      "groups": ["LITHO-EUV", "LITHO-ARFI", "LITHO-KRF"],
+      "inputs": ["TMAH 2.38 % developer (industry-standard concentration)", "Post-exposure bake"],
+      "outputs": ["Developed resist pattern"],
+      "quality": "After-develop inspection (ADI) CD and overlay -> rework loop",
+      "model": "Track module inside the litho cell"
+    },
+    {
+      "n": 9,
+      "code": "ETCH",
+      "name": "Etching",
+      "groups": ["ETCH-COND", "ETCH-DIEL", "ASH"],
+      "inputs": ["Fluorocarbon / Cl2 / HBr / O2 / Ar plasma chemistries"],
+      "outputs": ["Pattern transferred into film; resist stripped"],
+      "quality": "After-etch inspection (AEI) CD, etch depth",
+      "model": "Depth / etch rate x (1 + over-etch) per chamber"
+    },
+    {
+      "n": 10,
+      "code": "IMPLANT",
+      "name": "Ion implantation",
+      "groups": ["IMP-HC", "IMP-MC"],
+      "inputs": ["Dopant source gases (e.g. BF3, PH3, AsH3)", "Beam tune per species/energy"],
+      "outputs": ["Implanted dopant profile"],
+      "quality": "Dose monitor; sheet resistance after anneal",
+      "model": "Charge counting: t = q x dose x area / (I_beam x scan efficiency)"
+    },
+    {
+      "n": 11,
+      "code": "ANNEAL",
+      "name": "Annealing",
+      "groups": ["RTP", "FUR-OX"],
+      "inputs": ["N2 / forming gas ambient"],
+      "outputs": ["Activated dopants, densified films, stabilised Cu grain"],
+      "quality": "Sheet resistance (four-point probe)",
+      "model": "RTP ramp/soak/cool cycle; furnace anneal; Arrhenius thermal budget sqrt(Dt)"
+    },
+    {
+      "n": 12,
+      "code": "CMP",
+      "name": "Chemical mechanical planarization",
+      "groups": ["CMP-DIEL", "CMP-METAL"],
+      "inputs": ["Slurry", "Polishing pads", "Post-CMP clean chemistry", "UPW"],
+      "outputs": ["Planarised surface"],
+      "quality": "Post-CMP thickness, dishing/erosion",
+      "model": "Preston equation MRR = kp P V (multi-platen pipeline)"
+    },
+    {
+      "n": 13,
+      "code": "METROLOGY",
+      "name": "Metrology and inspection",
+      "groups": ["MET-CD", "MET-OVL", "MET-FILM", "INSP-DEF"],
+      "inputs": ["Sampling plan", "SPC limits"],
+      "outputs": ["Measurements, defect counts, SPC signals"],
+      "quality": "Shewhart control charts; out-of-spec -> rework or hold",
+      "model": "Sampled wafers x sites x time per site; Gaussian measurement + tool drift"
+    },
+    {
+      "n": 14,
+      "code": "MULTILAYER",
+      "name": "Repeated multilayer processing",
+      "groups": [],
+      "inputs": ["Re-entrant routing through the same tool groups"],
+      "outputs": ["Stacked interconnect levels"],
+      "quality": "Layer-to-layer overlay",
+      "model": "Route expansion of the dual-damascene module per metal level (re-entrant flow)"
+    },
+    {
+      "n": 15,
+      "code": "WAFER_TEST",
+      "name": "Wafer electrical testing",
+      "groups": ["WAT", "PROBE"],
+      "inputs": ["Probe cards", "Test programs"],
+      "outputs": ["Parametric (WAT) data, die bin maps"],
+      "quality": "Die yield (negative-binomial defect model), parametric pass",
+      "model": "Gross dies per wafer, multi-site touchdown time"
+    },
+    {
+      "n": 16,
+      "code": "DICING",
+      "name": "Dicing",
+      "groups": ["GRIND", "DICE"],
+      "inputs": ["Backgrind tape, dicing tape/frames, blades"],
+      "outputs": ["Thinned wafer, singulated die"],
+      "quality": "Chipping / kerf inspection",
+      "model": "Total street length / feed speed"
+    },
+    {
+      "n": 17,
+      "code": "PACKAGING",
+      "name": "Packaging",
+      "groups": ["BOND", "MOLD"],
+      "inputs": ["Substrates, underfill, mould compound"],
+      "outputs": ["Packaged units"],
+      "quality": "X-ray / acoustic inspection (sampled)",
+      "model": "Units per hour"
+    },
+    {
+      "n": 18,
+      "code": "FINAL_QA",
+      "name": "Final quality inspection",
+      "groups": ["FT", "FVI"],
+      "inputs": ["Final test programs, handlers"],
+      "outputs": ["Shippable units"],
+      "quality": "Final test yield, outgoing visual inspection",
+      "model": "Multi-site test time per unit; units per hour"
+    }
+  ],
+  "products": [
+    {
+      "id": "AX9",
+      "name": "AX9 application processor (fictional demo product)",
+      "provenance": "FICTIONAL",
+      "mix": 0.7,
+      "die_area_cm2": 1.1,
+      "onsite_packaging_fraction": 0.25,
+      "probe_test_s_per_die": 2.0,
+      "probe_sites": 8,
+      "ft_test_s_per_unit": 6.0,
+      "ft_sites": 4,
+      "negative_binomial_alpha": 2.0
+    },
+    {
+      "id": "MC4",
+      "name": "MC4 microcontroller (fictional demo product)",
+      "provenance": "FICTIONAL",
+      "mix": 0.3,
+      "die_area_cm2": 0.2,
+      "onsite_packaging_fraction": 0.0,
+      "probe_test_s_per_die": 0.8,
+      "probe_sites": 16,
+      "ft_test_s_per_unit": 2.0,
+      "ft_sites": 8,
+      "negative_binomial_alpha": 3.0
+    }
+  ],
+  "lot": {
+    "wafers_per_lot": [25, "wafers", "R", "SEMI_E47_1", "Standard 25-slot FOUP"],
+    "wafer_diameter_mm": [300, "mm", "R", "SEMI_M1"],
+    "wafer_thickness_um": [775, "um", "R", "SEMI_M1", "Nominal"],
+    "edge_exclusion_mm": [3, "mm", "E"],
+    "hot_lot_fraction": [0.02, "-", "F"],
+    "due_date_x_factor": [3.0, "-", "E", "FACTORY_PHYSICS", "Due date = release + factor x raw process time"]
+  },
+  "modules": {
+    "LOT_START": [
+      {
+        "op": "WAFER_PREP",
+        "group": "SORT-MARK",
+        "recipe": "LASERMARK-SORT",
+        "name": "Laser mark, ID read and incoming inspection"
+      }
+    ],
+    "PRE_CLEAN": [
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "$clean", "name": "$clean_name"}
+    ],
+    "PAD_STACK": [
+      {
+        "op": "CLEAN",
+        "group": "WET-SWC",
+        "recipe": "RCA-PREFURNACE",
+        "name": "Pre-furnace RCA clean (SC-1 / SC-2 / DHF)"
+      },
+      {
+        "op": "OXIDATION",
+        "group": "FUR-OX",
+        "recipe": "OX-PAD-10NM",
+        "name": "Pad oxide 10 nm (dry O2)",
+        "params": {"ambient": "dry", "temperature_c": [900, "degC", "E"], "target_nm": [10, "nm", "E"]}
+      },
+      {
+        "op": "DEPOSITION",
+        "group": "FUR-LPCVD",
+        "recipe": "LPCVD-SIN-80NM",
+        "name": "LPCVD Si3N4 hard mask 80 nm",
+        "params": {"thickness_nm": [80, "nm", "E"], "temperature_c": [780, "degC", "E"]}
+      },
+      {
+        "op": "METROLOGY",
+        "group": "MET-FILM",
+        "recipe": "FILM-PADSTACK",
+        "name": "Pad stack thickness",
+        "sampling": 0.5,
+        "spc": {
+          "name": "Nitride thickness",
+          "unit": "nm",
+          "target": 80,
+          "sigma": 0.8,
+          "lsl": 76,
+          "usl": 84,
+          "on_fail": "hold"
+        }
+      }
+    ],
+    "PATTERN_ETCH": [
+      {
+        "op": "LITHO",
+        "group": "$litho",
+        "recipe": "LITHO-$layer",
+        "setup_family": "RETICLE-$layer",
+        "name": "$layer litho (coat / align-expose / develop)",
+        "layer": "$layer",
+        "params": {"cd_target_nm": ["$cd_nm", "nm", "E"]}
+      },
+      {
+        "op": "METROLOGY",
+        "group": "MET-OVL",
+        "recipe": "OVL-$layer",
+        "name": "$layer overlay (ADI)",
+        "sampling": "$ovl_sampling",
+        "spc": {
+          "name": "$layer overlay |x|+3s",
+          "unit": "nm",
+          "target": "$ovl_target",
+          "sigma": "$ovl_sigma",
+          "lsl": 0,
+          "usl": "$ovl_usl",
+          "on_fail": "rework"
+        }
+      },
+      {
+        "op": "METROLOGY",
+        "group": "MET-CD",
+        "recipe": "ADI-$layer",
+        "name": "$layer CD (ADI)",
+        "sampling": "$cd_sampling",
+        "spc": {
+          "name": "$layer ADI CD",
+          "unit": "nm",
+          "target": "$cd_nm",
+          "sigma": "$cd_sigma",
+          "lsl": "$cd_lsl",
+          "usl": "$cd_usl",
+          "on_fail": "rework"
+        }
+      },
+      {
+        "op": "ETCH",
+        "group": "$etch",
+        "recipe": "ETCH-$layer",
+        "name": "$layer pattern etch",
+        "params": {"depth_nm": ["$depth_nm", "nm", "E"]}
+      },
+      {"op": "ETCH", "group": "ASH", "recipe": "ASH-STD", "name": "Resist strip (plasma ash)"},
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "POST-ETCH-CLEAN", "name": "Post-etch residue clean"},
+      {
+        "op": "METROLOGY",
+        "group": "MET-CD",
+        "recipe": "AEI-$layer",
+        "name": "$layer CD (AEI)",
+        "sampling": 0.25,
+        "spc": {
+          "name": "$layer AEI CD",
+          "unit": "nm",
+          "target": "$cd_nm",
+          "sigma": "$cd_sigma",
+          "lsl": "$cd_lsl",
+          "usl": "$cd_usl",
+          "on_fail": "hold"
+        }
+      }
+    ],
+    "STI_FILL": [
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "RCA-PREFURNACE", "name": "Pre-liner clean"},
+      {
+        "op": "OXIDATION",
+        "group": "FUR-OX",
+        "recipe": "OX-LINER-5NM",
+        "name": "Trench liner oxide 5 nm",
+        "params": {"ambient": "dry", "temperature_c": [1000, "degC", "E"], "target_nm": [5, "nm", "E"]}
+      },
+      {
+        "op": "DEPOSITION",
+        "group": "CVD-PE",
+        "recipe": "CVD-OX-GAPFILL",
+        "name": "Gap-fill oxide 450 nm",
+        "params": {"thickness_nm": [450, "nm", "E"]}
+      },
+      {
+        "op": "ANNEAL",
+        "group": "FUR-OX",
+        "recipe": "ANL-DENSIFY",
+        "name": "Gap-fill densification anneal (N2)",
+        "params": {"ambient": "anneal", "temperature_c": [1000, "degC", "E"], "anneal_min": [30, "min", "E"]}
+      },
+      {
+        "op": "CMP",
+        "group": "CMP-DIEL",
+        "recipe": "CMP-STI",
+        "name": "STI oxide CMP (stop on nitride)",
+        "params": {"removal_nm": [420, "nm", "E"]}
+      },
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "NITRIDE-STRIP", "name": "Nitride strip + clean"},
+      {
+        "op": "METROLOGY",
+        "group": "MET-FILM",
+        "recipe": "FILM-STI-STEP",
+        "name": "STI step height",
+        "sampling": 0.5,
+        "spc": {
+          "name": "STI step height",
+          "unit": "nm",
+          "target": 15,
+          "sigma": 2.0,
+          "lsl": 8,
+          "usl": 22,
+          "on_fail": "hold"
+        }
+      },
+      {
+        "op": "METROLOGY",
+        "group": "INSP-DEF",
+        "recipe": "INSP-STI",
+        "name": "STI-level defect inspection",
+        "sampling": 0.5,
+        "inspection": true
+      }
+    ],
+    "IMPLANT_LAYER": [
+      {
+        "op": "LITHO",
+        "group": "LITHO-KRF",
+        "recipe": "LITHO-$layer",
+        "setup_family": "RETICLE-$layer",
+        "name": "$layer implant mask litho",
+        "layer": "$layer",
+        "params": {"cd_target_nm": [250, "nm", "E"]}
+      },
+      {
+        "op": "METROLOGY",
+        "group": "MET-OVL",
+        "recipe": "OVL-$layer",
+        "name": "$layer overlay (ADI)",
+        "sampling": 0.25,
+        "spc": {
+          "name": "$layer overlay |x|+3s",
+          "unit": "nm",
+          "target": 18,
+          "sigma": 3,
+          "lsl": 0,
+          "usl": 30,
+          "on_fail": "rework"
+        }
+      },
+      {
+        "op": "IMPLANT",
+        "group": "$implanter",
+        "recipe": "IMP-$layer",
+        "setup_family": "$species-$energy_kev",
+        "name": "$layer implant ($species, $energy_kev keV, $dose cm-2)",
+        "params": {"species": "$species", "energy_kev": ["$energy_kev", "keV", "E"], "dose_cm2": ["$dose", "cm-2", "E"]}
+      },
+      {"op": "ETCH", "group": "ASH", "recipe": "ASH-IMPLANT", "name": "Implanted-resist strip"},
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "POST-ASH-CLEAN", "name": "Post-strip clean"}
+    ],
+    "WELL_ANNEAL": [
+      {
+        "op": "ANNEAL",
+        "group": "FUR-OX",
+        "recipe": "ANL-WELL-DRIVE",
+        "name": "Well drive-in anneal",
+        "params": {"ambient": "anneal", "temperature_c": [1050, "degC", "E"], "anneal_min": [20, "min", "E"]}
+      }
+    ],
+    "GATE_STACK": [
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "PRE-GATE-CLEAN", "name": "Pre-gate critical clean"},
+      {
+        "op": "OXIDATION",
+        "group": "FUR-OX",
+        "recipe": "OX-IL-2NM",
+        "name": "Interfacial oxide 2 nm",
+        "params": {"ambient": "dry", "temperature_c": [800, "degC", "E"], "target_nm": [2, "nm", "E"]}
+      },
+      {
+        "op": "DEPOSITION",
+        "group": "ALD",
+        "recipe": "ALD-HIK-2NM",
+        "name": "High-k dielectric (ALD) 2 nm",
+        "params": {"thickness_nm": [2.0, "nm", "E"]}
+      },
+      {
+        "op": "DEPOSITION",
+        "group": "FUR-LPCVD",
+        "recipe": "LPCVD-POLY-60NM",
+        "name": "Gate poly-Si 60 nm",
+        "params": {"thickness_nm": [60, "nm", "E"], "temperature_c": [620, "degC", "E"]}
+      },
+      {
+        "op": "METROLOGY",
+        "group": "MET-FILM",
+        "recipe": "FILM-GATE",
+        "name": "Gate stack thickness",
+        "sampling": 0.5,
+        "spc": {
+          "name": "Poly thickness",
+          "unit": "nm",
+          "target": 60,
+          "sigma": 0.6,
+          "lsl": 57,
+          "usl": 63,
+          "on_fail": "hold"
+        }
+      }
+    ],
+    "SPACER": [
+      {
+        "op": "DEPOSITION",
+        "group": "ALD",
+        "recipe": "ALD-SPACER-SIN",
+        "name": "Spacer nitride (ALD) 10 nm",
+        "params": {"thickness_nm": [10, "nm", "E"]}
+      },
+      {
+        "op": "ETCH",
+        "group": "ETCH-DIEL",
+        "recipe": "ETCH-SPACER",
+        "name": "Blanket spacer etch",
+        "params": {"depth_nm": [12, "nm", "E"]}
+      },
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "POST-ETCH-CLEAN", "name": "Post-spacer clean"},
+      {
+        "op": "METROLOGY",
+        "group": "INSP-DEF",
+        "recipe": "INSP-GATE",
+        "name": "Gate/spacer-level defect inspection",
+        "sampling": 0.5,
+        "inspection": true
+      }
+    ],
+    "ACTIVATION": [
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "PRE-ANNEAL-CLEAN", "name": "Pre-anneal clean"},
+      {
+        "op": "ANNEAL",
+        "group": "RTP",
+        "recipe": "RTP-SPIKE-1050",
+        "name": "Source/drain spike activation anneal",
+        "params": {"peak_c": [1050, "degC", "E"], "soak_s": [1, "s", "E"]}
+      },
+      {
+        "op": "METROLOGY",
+        "group": "MET-FILM",
+        "recipe": "RS-SD",
+        "name": "S/D sheet resistance",
+        "sampling": 0.5,
+        "spc": {
+          "name": "S/D Rs",
+          "unit": "ohm/sq",
+          "target": 120,
+          "sigma": 3,
+          "lsl": 110,
+          "usl": 130,
+          "on_fail": "hold"
+        }
+      }
+    ],
+    "SILICIDE": [
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "PRE-SILICIDE-CLEAN", "name": "Pre-silicide clean"},
+      {
+        "op": "DEPOSITION",
+        "group": "PVD",
+        "recipe": "PVD-NIPT-10NM",
+        "name": "NiPt sputter 10 nm",
+        "params": {"thickness_nm": [10, "nm", "E"]}
+      },
+      {
+        "op": "ANNEAL",
+        "group": "RTP",
+        "recipe": "RTP-SIL-1",
+        "name": "Silicide formation anneal",
+        "params": {"peak_c": [400, "degC", "E"], "soak_s": [30, "s", "E"]}
+      },
+      {
+        "op": "CLEAN",
+        "group": "WET-SWC",
+        "recipe": "SELECTIVE-STRIP",
+        "name": "Unreacted metal selective strip"
+      },
+      {
+        "op": "ANNEAL",
+        "group": "RTP",
+        "recipe": "RTP-SIL-2",
+        "name": "Silicide phase-conversion anneal",
+        "params": {"peak_c": [500, "degC", "E"], "soak_s": [30, "s", "E"]}
+      }
+    ],
+    "CONTACT_PREP": [
+      {
+        "op": "DEPOSITION",
+        "group": "CVD-PE",
+        "recipe": "CVD-ILD0",
+        "name": "Pre-metal dielectric 300 nm",
+        "params": {"thickness_nm": [300, "nm", "E"]}
+      },
+      {
+        "op": "CMP",
+        "group": "CMP-DIEL",
+        "recipe": "CMP-ILD0",
+        "name": "ILD0 planarisation",
+        "params": {"removal_nm": [120, "nm", "E"]}
+      }
+    ],
+    "CONTACT_FILL": [
+      {
+        "op": "DEPOSITION",
+        "group": "PVD",
+        "recipe": "PVD-TITIN",
+        "name": "Ti/TiN contact liner",
+        "params": {"thickness_nm": [12, "nm", "E"]}
+      },
+      {
+        "op": "DEPOSITION",
+        "group": "CVD-MET",
+        "recipe": "CVD-W-FILL",
+        "name": "CVD tungsten plug fill",
+        "params": {"thickness_nm": [200, "nm", "E"]}
+      },
+      {
+        "op": "CMP",
+        "group": "CMP-METAL",
+        "recipe": "CMP-W",
+        "name": "Tungsten CMP",
+        "params": {"removal_nm": [220, "nm", "E"]}
+      },
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "POST-CMP-CLEAN", "name": "Post-CMP clean"},
+      {
+        "op": "METROLOGY",
+        "group": "INSP-DEF",
+        "recipe": "INSP-CT",
+        "name": "Contact-level defect inspection",
+        "sampling": 0.5,
+        "inspection": true
+      }
+    ],
+    "METAL_LEVEL": [
+      {
+        "op": "DEPOSITION",
+        "group": "CVD-PE",
+        "recipe": "CVD-LOWK-$metal",
+        "name": "$metal low-k ILD + cap 250 nm",
+        "params": {"thickness_nm": [250, "nm", "E"]}
+      }
+    ],
+    "METAL_FILL": [
+      {
+        "op": "DEPOSITION",
+        "group": "PVD",
+        "recipe": "PVD-TAN-CUSEED",
+        "name": "$metal TaN/Ta barrier + Cu seed",
+        "params": {"thickness_nm": [60, "nm", "E"]}
+      },
+      {
+        "op": "DEPOSITION",
+        "group": "ECP",
+        "recipe": "ECP-CU-$metal",
+        "name": "$metal Cu electroplating",
+        "params": {"thickness_nm": [600, "nm", "E"]}
+      },
+      {
+        "op": "ANNEAL",
+        "group": "RTP",
+        "recipe": "RTP-CU-ANNEAL",
+        "name": "$metal Cu grain anneal",
+        "params": {"peak_c": [350, "degC", "E"], "soak_s": [60, "s", "E"]}
+      },
+      {
+        "op": "CMP",
+        "group": "CMP-METAL",
+        "recipe": "CMP-CU-$metal",
+        "name": "$metal Cu CMP",
+        "params": {"removal_nm": [650, "nm", "E"]}
+      },
+      {"op": "CLEAN", "group": "WET-SWC", "recipe": "POST-CMP-CLEAN", "name": "Post-CMP clean"},
+      {
+        "op": "METROLOGY",
+        "group": "INSP-DEF",
+        "recipe": "INSP-$metal",
+        "name": "$metal defect inspection",
+        "sampling": 0.5,
+        "inspection": true
+      }
+    ],
+    "PASSIVATION": [
+      {
+        "op": "DEPOSITION",
+        "group": "CVD-PE",
+        "recipe": "CVD-PASS-SIN",
+        "name": "Passivation nitride 500 nm",
+        "params": {"thickness_nm": [500, "nm", "E"]}
+      }
+    ],
+    "FINAL_ANNEAL": [
+      {
+        "op": "ANNEAL",
+        "group": "FUR-OX",
+        "recipe": "ANL-FORMING-GAS",
+        "name": "Forming-gas alloy anneal",
+        "params": {"ambient": "anneal", "temperature_c": [400, "degC", "E"], "anneal_min": [30, "min", "E"]}
+      }
+    ],
+    "FAB_OUT": [
+      {
+        "op": "METROLOGY",
+        "group": "INSP-DEF",
+        "recipe": "INSP-FINAL",
+        "name": "Final wafer inspection",
+        "sampling": 1.0,
+        "inspection": true
+      },
+      {
+        "op": "WAFER_TEST",
+        "group": "WAT",
+        "recipe": "WAT-STD",
+        "name": "Wafer acceptance (parametric) test",
+        "fab_out": true
+      }
+    ],
+    "SORT": [
+      {
+        "op": "WAFER_TEST",
+        "group": "PROBE",
+        "recipe": "SORT-STD",
+        "name": "Wafer sort (probe test)",
+        "probe": true
+      }
+    ],
+    "BACKEND": [
+      {
+        "op": "DICING",
+        "group": "GRIND",
+        "recipe": "BG-100UM",
+        "name": "Backgrind to 100 um + stress relief",
+        "backend": true
+      },
+      {
+        "op": "DICING",
+        "group": "DICE",
+        "recipe": "DICE-STD",
+        "name": "Wafer dicing (singulation)",
+        "backend": true
+      },
+      {
+        "op": "PACKAGING",
+        "group": "BOND",
+        "recipe": "FC-BOND",
+        "name": "Flip-chip die attach + underfill",
+        "backend": true,
+        "units": true
+      },
+      {
+        "op": "PACKAGING",
+        "group": "MOLD",
+        "recipe": "MOLD-STD",
+        "name": "Moulding, marking, package singulation",
+        "backend": true,
+        "units": true
+      },
+      {
+        "op": "FINAL_QA",
+        "group": "FT",
+        "recipe": "FT-STD",
+        "name": "Final electrical test",
+        "backend": true,
+        "units": true,
+        "final_test": true
+      },
+      {
+        "op": "FINAL_QA",
+        "group": "FVI",
+        "recipe": "FVI-STD",
+        "name": "Final visual inspection + pack",
+        "backend": true,
+        "units": true
+      }
+    ]
+  },
+  "flow": [
+    {"module": "LOT_START"},
+    {"module": "PAD_STACK"},
+    {
+      "module": "PATTERN_ETCH",
+      "vars": {
+        "layer": "STI",
+        "litho": "LITHO-ARFI",
+        "etch": "ETCH-COND",
+        "depth_nm": 300,
+        "cd_nm": 45,
+        "cd_sigma": 1.0,
+        "cd_lsl": 42,
+        "cd_usl": 48,
+        "cd_sampling": 0.5,
+        "ovl_sampling": 1.0,
+        "ovl_target": 4.0,
+        "ovl_sigma": 0.8,
+        "ovl_usl": 7.0
+      }
+    },
+    {"module": "STI_FILL"},
+    {
+      "module": "IMPLANT_LAYER",
+      "vars": {"layer": "NWELL", "implanter": "IMP-MC", "species": "P", "energy_kev": 400, "dose": 10000000000000.0}
+    },
+    {
+      "module": "IMPLANT_LAYER",
+      "vars": {"layer": "PWELL", "implanter": "IMP-MC", "species": "B", "energy_kev": 200, "dose": 10000000000000.0}
+    },
+    {"module": "WELL_ANNEAL"},
+    {"module": "GATE_STACK"},
+    {
+      "module": "PATTERN_ETCH",
+      "vars": {
+        "layer": "GATE",
+        "litho": "LITHO-EUV",
+        "etch": "ETCH-COND",
+        "depth_nm": 62,
+        "cd_nm": 20,
+        "cd_sigma": 0.5,
+        "cd_lsl": 18.5,
+        "cd_usl": 21.5,
+        "cd_sampling": 1.0,
+        "ovl_sampling": 1.0,
+        "ovl_target": 2.0,
+        "ovl_sigma": 0.4,
+        "ovl_usl": 3.5
+      }
+    },
+    {
+      "module": "IMPLANT_LAYER",
+      "vars": {"layer": "NLDD", "implanter": "IMP-HC", "species": "As", "energy_kev": 3, "dose": 1000000000000000.0}
+    },
+    {
+      "module": "IMPLANT_LAYER",
+      "vars": {"layer": "PLDD", "implanter": "IMP-HC", "species": "BF2", "energy_kev": 3, "dose": 1000000000000000.0}
+    },
+    {"module": "SPACER"},
+    {
+      "module": "IMPLANT_LAYER",
+      "vars": {"layer": "NSD", "implanter": "IMP-HC", "species": "As", "energy_kev": 20, "dose": 3000000000000000.0}
+    },
+    {
+      "module": "IMPLANT_LAYER",
+      "vars": {"layer": "PSD", "implanter": "IMP-HC", "species": "B", "energy_kev": 5, "dose": 2000000000000000.0}
+    },
+    {"module": "ACTIVATION"},
+    {"module": "SILICIDE"},
+    {"module": "CONTACT_PREP"},
+    {
+      "module": "PATTERN_ETCH",
+      "vars": {
+        "layer": "CT",
+        "litho": "LITHO-EUV",
+        "etch": "ETCH-DIEL",
+        "depth_nm": 320,
+        "cd_nm": 22,
+        "cd_sigma": 0.6,
+        "cd_lsl": 20,
+        "cd_usl": 24,
+        "cd_sampling": 1.0,
+        "ovl_sampling": 1.0,
+        "ovl_target": 2.0,
+        "ovl_sigma": 0.4,
+        "ovl_usl": 3.5
+      }
+    },
+    {"module": "CONTACT_FILL"},
+    {
+      "label": "BEOL metal levels - repeated multilayer processing (stage 14)",
+      "multilayer": true,
+      "iterations": [
+        {
+          "modules": ["METAL_LEVEL", "PATTERN_ETCH", "METAL_FILL"],
+          "vars": {
+            "metal": "M1",
+            "layer": "M1",
+            "litho": "LITHO-EUV",
+            "etch": "ETCH-DIEL",
+            "depth_nm": 120,
+            "cd_nm": 24,
+            "cd_sigma": 0.6,
+            "cd_lsl": 22,
+            "cd_usl": 26,
+            "cd_sampling": 1.0,
+            "ovl_sampling": 1.0,
+            "ovl_target": 2.2,
+            "ovl_sigma": 0.4,
+            "ovl_usl": 3.8
+          }
+        },
+        {
+          "modules": ["METAL_LEVEL", "PATTERN_ETCH:V", "PATTERN_ETCH", "METAL_FILL"],
+          "vars": {
+            "metal": "M2",
+            "layer": "M2",
+            "litho": "LITHO-ARFI",
+            "etch": "ETCH-DIEL",
+            "depth_nm": 130,
+            "cd_nm": 40,
+            "cd_sigma": 1.0,
+            "cd_lsl": 37,
+            "cd_usl": 43,
+            "cd_sampling": 0.5,
+            "ovl_sampling": 1.0,
+            "ovl_target": 3.5,
+            "ovl_sigma": 0.7,
+            "ovl_usl": 6.0
+          },
+          "via_vars": {
+            "layer": "V1",
+            "litho": "LITHO-EUV",
+            "etch": "ETCH-DIEL",
+            "depth_nm": 110,
+            "cd_nm": 22,
+            "cd_sigma": 0.6,
+            "cd_lsl": 20,
+            "cd_usl": 24,
+            "cd_sampling": 1.0,
+            "ovl_sampling": 1.0,
+            "ovl_target": 2.2,
+            "ovl_sigma": 0.4,
+            "ovl_usl": 3.8
+          }
+        },
+        {
+          "modules": ["METAL_LEVEL", "PATTERN_ETCH:V", "PATTERN_ETCH", "METAL_FILL"],
+          "vars": {
+            "metal": "M3",
+            "layer": "M3",
+            "litho": "LITHO-ARFI",
+            "etch": "ETCH-DIEL",
+            "depth_nm": 140,
+            "cd_nm": 44,
+            "cd_sigma": 1.0,
+            "cd_lsl": 41,
+            "cd_usl": 47,
+            "cd_sampling": 0.5,
+            "ovl_sampling": 1.0,
+            "ovl_target": 3.5,
+            "ovl_sigma": 0.7,
+            "ovl_usl": 6.0
+          },
+          "via_vars": {
+            "layer": "V2",
+            "litho": "LITHO-ARFI",
+            "etch": "ETCH-DIEL",
+            "depth_nm": 120,
+            "cd_nm": 40,
+            "cd_sigma": 1.0,
+            "cd_lsl": 37,
+            "cd_usl": 43,
+            "cd_sampling": 0.5,
+            "ovl_sampling": 1.0,
+            "ovl_target": 3.5,
+            "ovl_sigma": 0.7,
+            "ovl_usl": 6.0
+          }
+        }
+      ]
+    },
+    {"module": "PASSIVATION"},
+    {
+      "module": "PATTERN_ETCH",
+      "vars": {
+        "layer": "PAD",
+        "litho": "LITHO-KRF",
+        "etch": "ETCH-DIEL",
+        "depth_nm": 520,
+        "cd_nm": 3000,
+        "cd_sigma": 30,
+        "cd_lsl": 2900,
+        "cd_usl": 3100,
+        "cd_sampling": 0.25,
+        "ovl_sampling": 0.25,
+        "ovl_target": 18,
+        "ovl_sigma": 3,
+        "ovl_usl": 30
+      }
+    },
+    {"module": "FINAL_ANNEAL"},
+    {"module": "FAB_OUT"},
+    {"module": "SORT"},
+    {"module": "BACKEND"}
+  ]
+}

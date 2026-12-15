@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VF-1 Semiconductor Fab Digital Twin</title>
+  </head>
+  <body data-mode="exploration">
+    <div id="viewport"></div>
+    <header id="topbar">
+      <div class="brand"><b>VF-1</b> Fab Digital Twin</div>
+      <nav id="modes"></nav>
+      <div id="clock"></div>
+      <div id="speed" class="seg"></div>
+    </header>
+    <div id="toolbar">
+      <select id="viz" title="Visualisation mode">
+        <option value="normal">Normal view</option>
+        <option value="technical">Technical: ISO + airflow</option>
+        <option value="engineering">Engineering: E10 + util.</option>
+      </select>
+      <button id="t-cutaway" title="Remove roofs and ghost the walls of production buildings">Cutaway</button>
+      <button id="t-labels" title="Building, zone and equipment labels">Labels</button>
+      <button id="t-airflow" title="Cleanroom airflow (schematic)">Airflow</button>
+      <span class="sep"></span>
+      <button id="v-overview">Overview</button>
+      <button id="v-top">Top view</button>
+      <button id="v-fab">Fab 1</button>
+      <button id="v-walk" title="First-person walk on the cleanroom floor">Walk</button>
+    </div>
+    <aside id="left"></aside>
+    <aside id="right"></aside>
+    <section id="dash"></section>
+    <footer id="status">
+      <span id="conn">connecting…</span>
+      <span class="legend">Data provenance:
+        <span class="prov prov-REAL">R</span> real/published
+        <span class="prov prov-ESTIMATED">E</span> estimated
+        <span class="prov prov-SIMPLIFIED">S</span> simplified model
+        <span class="prov prov-FICTIONAL">F</span> fictional demo
+      </span>
+    </footer>
+    <div id="toast"></div>
+    <div id="loading">Connecting to the simulation service…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

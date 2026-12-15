@@ -1,0 +1,44 @@
+%% UNTE · Industrial and operational connections between divisions · v1.0 · 2026-12-15
+%% Every connection here is PROPOSED: none is implemented.
+flowchart LR
+  subgraph C["Division C · Semiconductor (VF-1)"]
+    FAB["Fab 1 · leading-edge route<br/>163 steps · 269 tools (EV model)"]
+    RH["Space-grade line<br/>mature-node SOI (P)"]
+    DES["Design centre (P)"]
+    BE["Probe · test · packaging<br/>+ advanced packaging (P)"]
+    RAD["Reliability · FA ·<br/>radiation laboratory (P)"]
+  end
+  subgraph A["Division A · ISRO"]
+    AV["Avionics and<br/>flight computers"]
+    PL["Payloads: comms,<br/>navigation, EO"]
+    LV["Launch vehicles and<br/>launch campaigns"]
+    MOPS["Mission operations"]
+  end
+  subgraph B["Division B · ORBITAL"]
+    DC["Data centres and HPC"]
+    ROB["Robotics"]
+    NET["Ground network and<br/>satellite networks"]
+    INF["Stations · habitats ·<br/>lunar infrastructure"]
+    PORT["Spaceport and<br/>test facilities"]
+    LOG["Logistics"]
+  end
+  DES --> FAB
+  DES --> RH
+  FAB --> BE
+  RH --> BE
+  BE --> RAD
+  RAD -- "IF-CA-01..05<br/>space-grade parts + evidence" --> AV
+  RAD -- "IF-CA-03/04" --> PL
+  RAD -- "IF-CA-01" --> LV
+  MOPS -- "IF-AC-01<br/>requirements, demand, anomalies" --> RAD
+  BE -- "IF-CB-01 accelerators" --> DC
+  BE -- "IF-CB-02" --> ROB
+  BE -- "IF-CB-03" --> NET
+  RAD -- "IF-CB-04" --> INF
+  DC -- "IF-BC-01 compute" --> DES
+  LOG -- "IF-BC-02 materials" --> FAB
+  LV -- "IF-AB-01 launch services" --> INF
+  MOPS -- "IF-AB-02/03 operations, data" --> NET
+  PORT -- "IF-BA-05/06 spaceport, test" --> LV
+  NET -- "IF-BA-03 ground passes" --> MOPS
+  DC -- "IF-BA-02 compute" --> AV

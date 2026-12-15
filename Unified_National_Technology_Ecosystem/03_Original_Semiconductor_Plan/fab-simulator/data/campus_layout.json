@@ -1,0 +1,455 @@
+{
+  "_comment": "Campus master plan for the simulator. Plan coordinates in metres: x = east, y = north, z = up, origin at the south-west corner of the site. The arrangement is a FICTIONAL design that follows public fab-campus design practice (see docs/03_factory_master_plan.md). Numeric tuples follow [value, unit, provenance, source?, note?] with provenance R=REAL, E=ESTIMATED, S=SIMPLIFIED, F=FICTIONAL.",
+  "site": {
+    "id": "VF1",
+    "name": "VF-1 Virtual Semiconductor Campus (fictional)",
+    "provenance": "FICTIONAL",
+    "extent_m": [1500, 1000],
+    "latitude_deg": [33.5, "deg", "F", null, "Fictional site latitude used only for sun position"],
+    "prevailing_wind_from": ["W", "", "F", null, "Drives placement of exhaust, chemical and gas yards downwind (east)"],
+    "climate": {
+      "annual_mean_c": [21.0, "degC", "F"],
+      "seasonal_amplitude_c": [8.0, "degC", "F"],
+      "diurnal_amplitude_c": [6.0, "degC", "F"],
+      "outdoor_rh_pct": [50.0, "%", "F"]
+    },
+    "ground_elevation_m": 0.0
+  },
+  "buildings": [
+    {
+      "id": "FAB1",
+      "name": "Fab 1 - Main Semiconductor Fabrication Building",
+      "category": "fab",
+      "rect": [420, 420, 860, 640],
+      "height_m": [30, "m", "E"],
+      "description": "300 mm front-end fab. Ballroom cleanroom on a waffle slab above a full-height sub-fab; supply plenum and interstitial mechanical level above. Hosts wafer preparation, cleaning, thermal, thin film, lithography, etch, implant, CMP and in-line metrology.",
+      "levels": [
+        {
+          "id": "SUBFAB",
+          "name": "Sub-fab (pumps, abatement, power & utility distribution)",
+          "z0": 0.0,
+          "z1": 8.1
+        },
+        {"id": "WAFFLE", "name": "Waffle slab (return-air openings)", "z0": 8.1, "z1": 9.0},
+        {"id": "RAISED", "name": "Raised-floor air space", "z0": 9.0, "z1": 9.6},
+        {"id": "CLEANROOM", "name": "Cleanroom (ballroom) level", "z0": 9.6, "z1": 16.6},
+        {"id": "PLENUM", "name": "Supply plenum above FFU ceiling grid", "z0": 16.6, "z1": 20.6},
+        {
+          "id": "INTERSTITIAL",
+          "name": "Interstitial / truss level (ducts, cable trays, MAU distribution)",
+          "z0": 20.6,
+          "z1": 30.0
+        }
+      ],
+      "level_provenance": [
+        "E",
+        "Level heights are design estimates; waffle depth follows a published modelling study",
+        "FAB_CLEANROOM_DESIGN"
+      ],
+      "roof_equipment": [
+        {"type": "mau", "label": "Make-up air units", "count": 8, "rect": [440, 600, 600, 632], "height": 6},
+        {
+          "type": "scrubber",
+          "label": "Acid / alkaline exhaust scrubbers",
+          "count": 6,
+          "rect": [700, 600, 850, 630],
+          "height": 9
+        },
+        {
+          "type": "voc",
+          "label": "VOC concentrator + thermal oxidiser",
+          "count": 2,
+          "rect": [760, 430, 850, 455],
+          "height": 8
+        }
+      ]
+    },
+    {
+      "id": "FAB2_PAD",
+      "name": "Fab 2 Expansion Pad (future phase)",
+      "category": "expansion",
+      "rect": [420, 700, 860, 920],
+      "height_m": [0.5, "m", "F"],
+      "description": "Reserved, graded pad for a second fab module of equal size; utilities stubbed from the CUB and main pipe rack."
+    },
+    {
+      "id": "GOWN",
+      "name": "Fab Personnel Entry, Gowning & Air Showers",
+      "category": "support",
+      "rect": [380, 490, 420, 570],
+      "height_m": [18, "m", "E"],
+      "description": "Staged gowning (ISO 8 -> ISO 7 -> air shower) into the cleanroom level; links to the engineering building by an elevated bridge."
+    },
+    {
+      "id": "ENG",
+      "name": "Engineering Offices & Fab Operations Centre (FOC)",
+      "category": "office",
+      "rect": [150, 480, 330, 580],
+      "height_m": [24, "m", "E"],
+      "description": "Process/equipment/industrial engineering offices and the 24x7 Fab Operations Centre that hosts the MES, AMHS and facility monitoring (the simulator's Control Centre)."
+    },
+    {
+      "id": "QAFA",
+      "name": "Quality, Metrology & Failure Analysis Laboratories",
+      "category": "lab",
+      "rect": [150, 610, 330, 690],
+      "height_m": [18, "m", "E"],
+      "description": "Off-line metrology, physical failure analysis (SEM/FIB/TEM sample prep), reliability test and incoming material QA."
+    },
+    {
+      "id": "RND",
+      "name": "R&D Centre & Pilot Line",
+      "category": "lab",
+      "rect": [150, 730, 330, 900],
+      "height_m": [22, "m", "E"],
+      "description": "Process development pilot cleanroom (ISO 5 bays) and device/process integration labs."
+    },
+    {
+      "id": "ADMIN",
+      "name": "Administration Headquarters",
+      "category": "office",
+      "rect": [150, 300, 330, 420],
+      "height_m": [28, "m", "E"],
+      "description": "Site management, finance, HR, visitor reception."
+    },
+    {
+      "id": "TEST",
+      "name": "Wafer Probe & Test Building",
+      "category": "backend",
+      "rect": [640, 300, 860, 390],
+      "height_m": [18, "m", "E"],
+      "description": "Wafer sort (probers + ATE) and parametric test overflow. Connected to Fab 1 by an enclosed AMHS bridge."
+    },
+    {
+      "id": "AP",
+      "name": "Assembly & Packaging (Back-End) Building",
+      "category": "backend",
+      "rect": [640, 160, 860, 270],
+      "height_m": [20, "m", "E"],
+      "description": "Backgrind, dicing, flip-chip assembly, moulding, final test and final visual inspection for the share of output packaged on site."
+    },
+    {
+      "id": "WH",
+      "name": "Automated Warehouse & Logistics Centre (AS/RS)",
+      "category": "logistics",
+      "rect": [900, 150, 1080, 260],
+      "height_m": [30, "m", "E"],
+      "description": "High-bay automated storage for raw wafers, consumables and finished goods; shipping/receiving docks on the truck route."
+    },
+    {
+      "id": "CUB",
+      "name": "Central Utility Building (CUB)",
+      "category": "utility",
+      "rect": [900, 440, 1040, 640],
+      "height_m": [26, "m", "E"],
+      "description": "Chillers, process cooling water (PCW), hot water boilers/heat recovery, compressed dry air (CDA), house vacuum and main pumps."
+    },
+    {
+      "id": "CT",
+      "name": "Cooling Tower Yard",
+      "category": "utility",
+      "rect": [1060, 440, 1180, 640],
+      "height_m": [14, "m", "E"],
+      "description": "Induced-draft cooling tower cells rejecting chiller condenser heat.",
+      "cells": {"rows": 2, "cols": 6},
+      "yard": true
+    },
+    {
+      "id": "UPW",
+      "name": "Ultrapure Water (UPW) Plant",
+      "category": "utility",
+      "rect": [900, 300, 1060, 410],
+      "height_m": [16, "m", "E"],
+      "description": "Pretreatment, two-pass RO, EDI, 185 nm UV TOC reduction, polishing loop with mixed-bed polishers, membrane degasifier and final ultrafiltration."
+    },
+    {
+      "id": "BCD",
+      "name": "Bulk Chemical Storage & Distribution",
+      "category": "hazmat",
+      "rect": [1110, 290, 1200, 400],
+      "height_m": [12, "m", "E"],
+      "description": "Bulk acids, bases, solvents, H2O2, developer (TMAH) and CMP slurry blending/distribution to the sub-fab."
+    },
+    {
+      "id": "SGAS",
+      "name": "Specialty Gas Building & Silane Bunker",
+      "category": "hazmat",
+      "rect": [1240, 300, 1320, 380],
+      "height_m": [10, "m", "E"],
+      "description": "Gas cabinets / bulk specialty gas systems (e.g. SiH4, NH3, NF3, WF6) with segregated, ventilated enclosures."
+    },
+    {
+      "id": "HAZW",
+      "name": "Hazardous Waste Storage",
+      "category": "hazmat",
+      "rect": [1340, 300, 1430, 380],
+      "height_m": [8, "m", "E"],
+      "description": "Segregated storage of spent solvents, acids and solid hazardous waste prior to licensed off-site treatment."
+    },
+    {
+      "id": "WWT",
+      "name": "Wastewater Treatment Plant",
+      "category": "utility",
+      "rect": [1240, 440, 1460, 640],
+      "height_m": [12, "m", "E"],
+      "description": "Fluoride (CaF2 precipitation), acid/alkali neutralisation, CMP slurry wastewater and ammonia streams; reclaim of lightly used rinse water.",
+      "yard": true,
+      "block": [1240, 590, 1460, 640]
+    },
+    {
+      "id": "BGAS",
+      "name": "Bulk Gas Yard (N2 plant / ASU, O2, Ar, H2)",
+      "category": "utility",
+      "rect": [1240, 690, 1440, 800],
+      "height_m": [12, "m", "E"],
+      "description": "On-site nitrogen generation (air separation unit) with liquid back-up tanks; bulk O2, Ar and H2 supply.",
+      "yard": true,
+      "block": [1240, 690, 1340, 720]
+    },
+    {
+      "id": "RAWW",
+      "name": "Raw Water Intake, Industrial Water Treatment & Storage",
+      "category": "utility",
+      "rect": [1240, 130, 1460, 260],
+      "height_m": [10, "m", "E"],
+      "description": "Municipal/raw water reception, clarification and filtration, storage tanks feeding UPW, cooling towers and fire water.",
+      "yard": true,
+      "block": [1240, 130, 1460, 160]
+    },
+    {
+      "id": "GEN",
+      "name": "Emergency Generator Plant & UPS/Battery Building",
+      "category": "power",
+      "rect": [1060, 840, 1180, 940],
+      "height_m": [12, "m", "E"],
+      "description": "Diesel generators for life-safety and critical loads; static UPS and batteries for tools/controls ride-through."
+    },
+    {
+      "id": "SUB",
+      "name": "Main HV Substation (GIS) & Switchyard",
+      "category": "power",
+      "rect": [1300, 840, 1460, 970],
+      "height_m": [12, "m", "E"],
+      "description": "Dual incoming high-voltage feeders, gas-insulated switchgear and step-down transformers to the MV campus ring.",
+      "yard": true,
+      "block": [1380, 930, 1460, 970]
+    },
+    {
+      "id": "FIRE",
+      "name": "Fire Station & Emergency Response Centre",
+      "category": "support",
+      "rect": [900, 700, 1000, 780],
+      "height_m": [10, "m", "E"],
+      "description": "On-site emergency response, hazmat team and fire water pump house."
+    },
+    {
+      "id": "PARK",
+      "name": "Staff Parking",
+      "category": "site",
+      "rect": [40, 40, 330, 260],
+      "height_m": [0.2, "m", "F"],
+      "description": "Surface parking next to the staff gate."
+    },
+    {
+      "id": "GATE_MAIN",
+      "name": "Staff & Visitor Security Gate",
+      "category": "site",
+      "rect": [365, 28, 385, 40],
+      "height_m": [5, "m", "F"],
+      "description": "Badge control for staff and visitors."
+    },
+    {
+      "id": "GATE_TRUCK",
+      "name": "Truck Gate & Hazmat Inspection",
+      "category": "site",
+      "rect": [1100, 28, 1120, 40],
+      "height_m": [5, "m", "F"],
+      "description": "Separate gate for chemical, gas and logistics traffic."
+    }
+  ],
+  "roads": [
+    {
+      "id": "RING",
+      "name": "Perimeter road",
+      "width_m": 10,
+      "points": [[20, 20], [1480, 20], [1480, 980], [20, 980], [20, 20]]
+    },
+    {
+      "id": "AVE",
+      "name": "Main avenue (staff)",
+      "width_m": 14,
+      "points": [[355, 20], [355, 980]]
+    },
+    {
+      "id": "SOUTH",
+      "name": "South service road",
+      "width_m": 12,
+      "points": [[355, 100], [1480, 100]]
+    },
+    {
+      "id": "FABSOUTH",
+      "name": "Fab south road",
+      "width_m": 12,
+      "points": [[355, 405], [880, 405]]
+    },
+    {
+      "id": "BACKEND",
+      "name": "Back-end access road",
+      "width_m": 12,
+      "points": [[625, 100], [625, 405]]
+    },
+    {
+      "id": "EAST",
+      "name": "East service road",
+      "width_m": 12,
+      "points": [[880, 100], [880, 980]]
+    },
+    {
+      "id": "TRUCK",
+      "name": "Truck route (hazmat & logistics)",
+      "width_m": 12,
+      "points": [[1090, 20], [1090, 420]]
+    },
+    {
+      "id": "UTIL",
+      "name": "Utility road",
+      "width_m": 12,
+      "points": [[880, 420], [1480, 420]]
+    },
+    {
+      "id": "NE",
+      "name": "North-east utility road",
+      "width_m": 12,
+      "points": [[1215, 420], [1215, 980]]
+    },
+    {
+      "id": "NORTH",
+      "name": "North road",
+      "width_m": 12,
+      "points": [[355, 670], [1480, 670]]
+    },
+    {
+      "id": "NORTH2",
+      "name": "Power road",
+      "width_m": 12,
+      "points": [[880, 820], [1480, 820]]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "BR_ENG_GOWN",
+      "name": "Personnel bridge ENG -> gowning",
+      "kind": "personnel",
+      "points": [[330, 530], [380, 530]],
+      "z_m": 12,
+      "width_m": 6
+    },
+    {
+      "id": "BR_FAB_TEST",
+      "name": "Enclosed AMHS bridge Fab 1 -> Probe & Test",
+      "kind": "amhs",
+      "points": [[820, 420], [820, 390]],
+      "z_m": 14.6,
+      "width_m": 5
+    },
+    {
+      "id": "BR_TEST_AP",
+      "name": "Enclosed AGV bridge Probe & Test -> Assembly & Packaging",
+      "kind": "amhs",
+      "points": [[750, 300], [750, 270]],
+      "z_m": 6,
+      "width_m": 5
+    },
+    {
+      "id": "BR_AP_WH",
+      "name": "Finished-goods conveyor AP -> Warehouse",
+      "kind": "conveyor",
+      "points": [[860, 210], [900, 210]],
+      "z_m": 6,
+      "width_m": 4
+    }
+  ],
+  "pipe_racks": [
+    {
+      "id": "PR_CUB",
+      "name": "CUB -> Fab 1 utility rack",
+      "services": ["PCW supply/return", "chilled water", "hot water", "CDA", "house vacuum", "MV power"],
+      "points": [[900, 540], [860, 540]],
+      "z_m": 10
+    },
+    {
+      "id": "PR_MAIN",
+      "name": "Main pipe rack (chemicals, specialty gas, UPW, drains)",
+      "services": [
+        "bulk chemicals",
+        "specialty gases",
+        "UPW supply/return",
+        "acid/alkali/fluoride drains",
+        "reclaim water"
+      ],
+      "points": [[1290, 380], [1290, 432], [866, 432], [866, 460], [860, 460]],
+      "z_m": 8
+    },
+    {
+      "id": "PR_UPW",
+      "name": "UPW plant tie-in",
+      "services": ["UPW supply/return"],
+      "points": [[980, 410], [980, 432]],
+      "z_m": 8
+    },
+    {
+      "id": "PR_BCD",
+      "name": "Bulk chemical tie-in",
+      "services": ["bulk chemicals"],
+      "points": [[1150, 400], [1150, 432]],
+      "z_m": 8
+    },
+    {
+      "id": "PR_WWT",
+      "name": "Drain lines to WWT",
+      "services": ["acid/alkali/fluoride/CMP drains"],
+      "points": [[1236, 432], [1236, 460], [1240, 460]],
+      "z_m": 8
+    },
+    {
+      "id": "PR_GAS",
+      "name": "Bulk gas line (N2, O2, Ar, H2)",
+      "services": ["N2", "O2", "Ar", "H2"],
+      "points": [[1240, 745], [1205, 745], [1205, 684], [870, 684], [870, 600], [860, 600]],
+      "z_m": 9
+    },
+    {
+      "id": "PR_CT",
+      "name": "Condenser water",
+      "services": ["condenser water supply/return"],
+      "points": [[1040, 540], [1060, 540]],
+      "z_m": 6
+    },
+    {
+      "id": "PR_RAW",
+      "name": "Industrial water to UPW / cooling towers",
+      "services": ["filtered industrial water"],
+      "points": [[1240, 200], [1200, 200], [1200, 280], [1070, 280], [1070, 360], [1060, 360]],
+      "z_m": 5
+    }
+  ],
+  "tanks": [
+    {"id": "TK_RAW1", "label": "Raw water storage", "center": [1300, 195], "diameter_m": 36, "height_m": 14},
+    {"id": "TK_RAW2", "label": "Raw water storage", "center": [1400, 195], "diameter_m": 36, "height_m": 14},
+    {"id": "TK_FIRE", "label": "Fire water", "center": [1030, 740], "diameter_m": 18, "height_m": 12},
+    {"id": "TK_LN2_1", "label": "Liquid N2 back-up", "center": [1400, 715], "diameter_m": 6, "height_m": 22},
+    {"id": "TK_LN2_2", "label": "Liquid N2 back-up", "center": [1420, 760], "diameter_m": 6, "height_m": 22},
+    {"id": "TK_LOX", "label": "Liquid O2", "center": [1380, 770], "diameter_m": 4, "height_m": 16},
+    {"id": "TK_ASU", "label": "ASU cold box", "center": [1290, 745], "diameter_m": 8, "height_m": 40},
+    {"id": "TK_CLAR1", "label": "Fluoride clarifier", "center": [1300, 520], "diameter_m": 26, "height_m": 6},
+    {"id": "TK_CLAR2", "label": "Neutralisation", "center": [1400, 520], "diameter_m": 26, "height_m": 6}
+  ],
+  "boxes": [
+    {"id": "XFMR1", "label": "Main transformer T1", "rect": [1310, 850, 1340, 875], "height_m": 9},
+    {"id": "XFMR2", "label": "Main transformer T2", "rect": [1350, 850, 1380, 875], "height_m": 9},
+    {"id": "XFMR3", "label": "Main transformer T3", "rect": [1390, 850, 1420, 875], "height_m": 9},
+    {"id": "XFMR4", "label": "Main transformer T4", "rect": [1310, 890, 1340, 915], "height_m": 9},
+    {"id": "HVTOWER1", "label": "HV line terminal", "rect": [1440, 880, 1450, 890], "height_m": 30},
+    {"id": "HVTOWER2", "label": "HV line terminal", "rect": [1440, 900, 1450, 910], "height_m": 30}
+  ]
+}
